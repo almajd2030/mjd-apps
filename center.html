@@ -77,6 +77,10 @@ const VALUES=[
  ['check','بياناتك على جهازك','مفيش تسجيل ومفيش حساب. طلباتك بتتخزن على تليفونك إنت.']
 ];
 
+/* ---- إعدادات المركز (بتتخزن على الجهاز) ---- */
+const cfg=()=>Object.assign({address:DEFAULT_ADDRESS,email:DEFAULT_EMAIL,phone:'',whatsapp:'',hours:''},store.get('cfg',{}));
+const setCfg=p=>store.set('cfg',Object.assign(cfg(),p));
+
 const views={};
 
 /* ============ home ============ */
