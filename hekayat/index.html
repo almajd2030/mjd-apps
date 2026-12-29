@@ -412,6 +412,7 @@ function openStory(s){
     $("plBg").style.backgroundImage="url('"+s.cover+"')";
     $("plSeekBox").classList.remove("hide");
     $("plCtrl").classList.remove("hide");
+    $("btnSpeed").classList.remove("hide");
     var startAt=POS[s.id]||0;
     au.src=s.audio;
     au.addEventListener("loadedmetadata", function once(){
@@ -427,9 +428,11 @@ function openStory(s){
     $("plBg").style.backgroundImage="url('"+s.cover+"')";
     $("plSeekBox").classList.add("hide");
     $("plCtrl").classList.add("hide");
+    $("btnSpeed").classList.add("hide");
     try{ au.pause(); }catch(e){}
     $("player").classList.add("on");
   }
+  $("plS").textContent = s.summary + (s.offline ? "" : " · بتتشغّل من يوتيوب (محتاجة نت)");
   paintPlay(); renderHome();
 }
 
