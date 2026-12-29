@@ -518,6 +518,26 @@ views.home=(el)=>{
     </div>
   </section>
 
+
+
+
+  ${nx?`<div class="next" data-go="times" role="button" tabindex="0">
+    <span class="glow" aria-hidden="true"></span>
+    <div class="mini-dial">${miniRing(pct)}<b>${IC('clock',15)}</b></div>
+    <div class="grow">
+      <div class="lbl">الصلاة القادمة · ${esc(PTIMES.city||'طنطا')}</div>
+      <div class="nm">${nx.name} <span class="hm">${ar(nx.hm)}${nx.tomorrow?' · بكرة':''}</span></div>
+      <div class="cd" id="cd">${fmtLeft(nx.at-Date.now())}</div>
+    </div>
+    ${IC('chev',18)}
+  </div>`:''}
+
+  <div class="stat2 stagger">
+    <div><b>${ar(QURAN.surahs.length)}</b><span>سورة</span></div>
+    <div><b>${ar(AYAHS_TOTAL)}</b><span>آية</span></div>
+    <div><b>${ar(ADH_TOTAL)}</b><span>ذكر ودعاء</span></div>
+  </div>
+
   ${nx?`<div class="next" data-go="times" role="button" tabindex="0">
     <span class="glow" aria-hidden="true"></span>
     <div class="mini-dial">${miniRing(pct)}<b>${IC('clock',15)}</b></div>
