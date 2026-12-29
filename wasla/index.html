@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060a12">
+<meta name="color-scheme" content="dark">
+<title>وصلة</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23060a12'/%3E%3Ccircle cx='14' cy='20' r='4' fill='%2367e8f9'/%3E%3Ccircle cx='26' cy='20' r='4' fill='%23a78bfa'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"AmiriMJD";src:url("./assets/amiri-700.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{
+  --bg:#060a12; --panel:rgba(255,255,255,.042); --panel2:rgba(255,255,255,.075);
+  --line:rgba(120,200,255,.13); --line2:rgba(120,200,255,.28);
+  --cyan:#22d3ee; --cyan2:#67e8f9; --purple:#a78bfa;
+  --text:#eaf1fa; --muted:#93a6bf; --muted2:#6b7f99;
+  --ok:#34d399; --warn:#fbbf24; --bad:#f87171;
+  --nav:calc(64px + env(safe-area-inset-bottom));
+  --ease:cubic-bezier(.22,.72,.2,1);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(70% 34% at 80% -6%, rgba(167,139,250,.16), rgba(6,10,18,0) 62%),
+    radial-gradient(90% 40% at 16% -4%, rgba(34,211,238,.13), rgba(6,10,18,0) 60%),
+    radial-gradient(80% 40% at 92% 104%, rgba(139,92,246,.13), rgba(6,10,18,0) 58%),
+    var(--bg);
+  color:var(--text);
+  font-family:"Noto Kufi Arabic","Noto Sans Arabic",system-ui,-apple-system,Roboto,sans-serif;
+  font-size:16px;line-height:1.65;min-height:100vh;
+  padding-bottom:calc(var(--nav) + 14px);overflow-x:hidden;
+}
+h1,h2,h3,p,ul,li{margin:0;padding:0}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font-family:inherit}
+.hide{display:none !important}
+.wrap{max-width:620px;margin:0 auto;padding:0 14px}
+.top{position:sticky;top:0;z-index:30;padding:12px 0 10px;
+  background:linear-gradient(180deg,rgba(6,10,18,.97),rgba(6,10,18,.86) 66%,rgba(6,10,18,0));
+  -webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2)}
+.top-in{display:flex;align-items:center;gap:11px}
+.mark{width:38px;height:38px;flex:0 0 38px;display:block;filter:drop-shadow(0 4px 14px rgba(34,211,238,.45))}
+.brand{flex:1;min-width:0}
+.brand b{display:block;font-family:"AmiriMJD","Noto Naskh Arabic",serif;font-size:25px;font-weight:700;line-height:1.2;
+  background:linear-gradient(180deg,#f4fbff,#9fd8ea 72%,#7ec8de);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.brand span{display:block;font-size:11px;color:var(--muted2);margin-top:-1px}
+.iconbtn{width:40px;height:40px;flex:0 0 40px;border-radius:13px;display:grid;place-items:center;
+  background:var(--panel);border:1px solid var(--line);color:var(--text);transition:transform .16s var(--ease)}
+.iconbtn:active{transform:scale(.94)}
+
+.card{border-radius:20px;padding:16px;margin-top:12px;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.06);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 22px 44px -34px #000;
+  animation:rise .45s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card h3{font-family:"AmiriMJD",serif;font-size:19px;font-weight:700;margin-bottom:6px}
+.card p{font-size:12.5px;color:var(--muted);line-height:1.9}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;margin:20px 2px 10px}
+.sec-h h2{font-family:"AmiriMJD",serif;font-size:19px;font-weight:700}
+.sec-h .cnt{font-size:11.5px;color:var(--muted2);font-weight:600}
+
+/* status hero */
+.status{border-radius:22px;padding:16px;margin-top:6px;position:relative;overflow:hidden;
+  border:1px solid var(--line);
+  background:linear-gradient(150deg,rgba(34,211,238,.1),rgba(139,92,246,.1) 58%,rgba(255,255,255,.03));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 28px 54px -40px #000}
+.status:after{content:"";position:absolute;left:-40px;bottom:-70px;width:190px;height:190px;border-radius:50%;
+  background:radial-gradient(circle,rgba(34,211,238,.22),transparent 70%);pointer-events:none}
+.st-row{display:flex;align-items:center;gap:9px}
+.st-dot{width:9px;height:9px;border-radius:50%;background:var(--muted2);flex:0 0 9px}
+.st-dot.on{background:var(--ok);box-shadow:0 0 12px var(--ok)}
+.st-dot.wait{background:var(--warn);box-shadow:0 0 12px var(--warn);animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.st-t{font-size:15px;font-weight:800;font-family:"AmiriMJD",serif;font-size:19px}
+.st-s{font-size:11.5px;color:var(--muted2);margin-top:3px}
+.st-acts{display:flex;gap:8px;margin-top:13px;position:relative;z-index:2;flex-wrap:wrap}
+
+.btn{height:46px;padding:0 16px;border-radius:14px;font-size:13.5px;font-weight:800;
+  background:linear-gradient(180deg,var(--cyan2),var(--cyan));color:#04222a;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 16px 32px -18px rgba(34,211,238,.95), inset 0 1px 0 rgba(255,255,255,.4);
+  transition:transform .16s var(--ease)}
+.btn.ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--text);box-shadow:none}
+.btn.purple{background:linear-gradient(180deg,#c4b5fd,#8b5cf6);color:#160c2e;
+  box-shadow:0 16px 32px -18px rgba(139,92,246,.95), inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.wide{width:100%}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.45}
+
+/* devices */
+.dev{display:flex;gap:11px;align-items:center;padding:12px;border-radius:16px;width:100%;text-align:right;
+  margin-bottom:8px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.055);transition:transform .15s var(--ease),border-color .2s}
+.dev:active{transform:scale(.985);border-color:rgba(34,211,238,.4)}
+.dev .av{width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:grid;place-items:center;
+  background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.24);color:var(--cyan)}
+.dev .av svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dev .db{flex:1;min-width:0}
+.dev .dn{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dev .dm{font-size:11px;color:var(--muted2);margin-top:2px;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.dev .go{font-size:11.5px;font-weight:800;color:var(--cyan2)}
+.empty{padding:24px 18px;text-align:center;border-radius:18px;background:var(--panel);
+  border:1px dashed rgba(120,200,255,.2);margin-top:8px}
+.empty h3{font-size:14px;font-weight:800;margin-bottom:4px}
+.empty p{font-size:12px;color:var(--muted2);line-height:1.8}
+.hint{font-size:11.5px;color:var(--muted2);line-height:1.85;margin-top:8px}
+.src{font-size:11px;color:var(--muted2);margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.06);line-height:1.9}
+.src b{color:var(--muted)}
+
+/* chat */
+.chat{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,#080e18,#05080f 70%);
+  transform:translateY(102%);transition:transform .32s var(--ease)}
+.chat.on{transform:none}
+.ch-top{display:flex;align-items:center;gap:10px;padding:12px;
+  padding-top:calc(12px + env(safe-area-inset-top));
+  border-bottom:1px solid rgba(120,200,255,.1);
+  background:rgba(8,14,24,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.ch-peer{flex:1;min-width:0}
+.ch-peer b{display:block;font-family:"AmiriMJD",serif;font-size:18px;font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-peer span{display:block;font-size:10.5px;color:var(--muted2)}
+.msgs{flex:1;overflow-y:auto;padding:14px 12px 8px;display:flex;flex-direction:column;gap:8px}
+.bub{max-width:78%;padding:9px 13px;border-radius:16px;font-size:14px;line-height:1.7;position:relative;
+  animation:pop .25s var(--ease) both;word-break:break-word}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+.bub.me{align-self:flex-end;background:linear-gradient(180deg,rgba(34,211,238,.95),rgba(14,165,183,.95));
+  color:#04222a;border-bottom-left-radius:6px;box-shadow:0 12px 26px -18px rgba(34,211,238,.9)}
+.bub.them{align-self:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);
+  border-bottom-right-radius:6px}
+.bub .t{display:block;font-size:9.5px;opacity:.65;margin-top:3px;font-variant-numeric:tabular-nums}
+.ch-in{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  border-top:1px solid rgba(120,200,255,.1);background:rgba(8,14,24,.95)}
+.ch-in input{flex:1;min-width:0;height:46px;border-radius:14px;background:rgba(255,255,255,.06);
+  border:1px solid var(--line);color:var(--text);padding:0 14px;font-size:14px;outline:none}
+.ch-in input:focus{border-color:rgba(34,211,238,.55)}
+.ch-in button{width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(180deg,var(--cyan2),var(--cyan));color:#04222a;
+  box-shadow:0 14px 28px -16px rgba(34,211,238,.95)}
+.ch-in button svg{width:20px;height:20px;fill:currentColor;transform:scaleX(-1)}
+.banner{display:flex;gap:9px;align-items:flex-start;padding:11px 12px;border-radius:14px;
+  background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.3);font-size:11.5px;color:#ddd6fe;line-height:1.8}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;height:var(--nav);
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+  background:rgba(7,12,20,.95);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  border-top:1px solid rgba(120,200,255,.11);display:flex;gap:4px}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  color:var(--muted2);font-size:10px;font-weight:700;border-radius:14px;position:relative;transition:color .2s}
+.nav button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nav button.on{color:var(--cyan)}
+.nav button.on:before{content:"";position:absolute;top:0;width:24px;height:3px;border-radius:0 0 4px 4px;
+  background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav) + 18px);transform:translate(-50%,14px);
+  background:rgba(12,20,34,.97);border:1px solid var(--line2);color:var(--text);
+  padding:9px 16px;border-radius:12px;font-size:13px;font-weight:700;z-index:80;
+  opacity:0;pointer-events:none;transition:.22s;max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.screen{animation:fade .3s var(--ease)}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap top-in">
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+      <defs>
+        <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#12233c"/><stop offset="1" stop-color="#0a1424"/></linearGradient>
+      </defs>
+      <rect x="1" y="1" width="38" height="38" rx="13" fill="url(#mg)" stroke="rgba(120,200,255,.32)" stroke-width="1.2"/>
+      <circle cx="13.5" cy="20" r="3.6" fill="#67e8f9"/>
+      <circle cx="26.5" cy="20" r="3.6" fill="#a78bfa"/>
+      <path d="M17 17.5a4 4 0 0 1 0 5M23 17.5a4 4 0 0 0 0 5" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    <div class="brand">
+      <b>وصلة</b>
+      <span id="brandSub">شات من غير إنترنت · بالبلوتوث</span>
+    </div>
+    <button class="iconbtn" id="btnInfo" aria-label="عن التطبيق">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="wrap">
+  <section id="scr-home" class="screen">
+    <div id="webBanner" class="banner hide" style="margin-bottom:10px">
+      <span>ℹ️</span><span><b>دي نسخة العرض:</b> المحادثة بالبلوتوث بتشتغل في تطبيق الأندرويد. هنا بتشوف الشكل بس.</span>
+    </div>
+
+    <div class="status" id="statusCard">
+      <div class="st-row"><span class="st-dot" id="stDot"></span><div class="st-t" id="stT">البلوتوث مقفول</div></div>
+      <div class="st-s" id="stS">افتح البلوتوث عشان تقدر تتصل</div>
+      <div class="st-acts">
+        <button class="btn" id="btnEnable">افتح البلوتوث</button>
+        <button class="btn ghost" id="btnVisible">خلّي جهازك ظاهر</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>استقبل محادثة</h3>
+      <p>دوس «استنى حد يتصل»، وسيب الشاشة مفتوحة. صاحبك من الجهاز التاني يختارك من قائمة الأجهزة.</p>
+      <div style="margin-top:12px"><button class="btn purple wide" id="btnListen">استنى حد يتصل</button></div>
+      <div class="hint">لازم يكون الجهازين عليهما تطبيق وصلة، والبلوتوث شغال في الاتنين.</div>
+    </div>
+
+    <div class="sec-h"><h2>أجهزة متزاوجة</h2><span class="cnt" id="pairedCnt"></span></div>
+    <div id="pairedList"></div>
+
+    <div class="sec-h"><h2>أجهزة قريبة</h2><span class="cnt" id="foundCnt"></span></div>
+    <div class="card" style="margin-top:0">
+      <p>البحث بياخد حوالي ١٢ ثانية، وبيحتاج إذن «الأجهزة القريبة».</p>
+      <div style="margin-top:10px"><button class="btn ghost wide" id="btnScan">ابحث عن أجهزة</button></div>
+    </div>
+    <div id="foundList"></div>
+  </section>
+
+  <section id="scr-about" class="hide">
+    <div class="sec-h"><h2>عن وصلة</h2></div>
+    <div class="card">
+      <h3>إيه ده؟</h3>
+      <p>شات بين تليفونين على البلوتوث مباشرة — من غير إنترنت ولا سيرفر ولا حساب. الرسايل بتعدّي من تليفونك لتليفون صاحبك في نطاق حوالي ١٠ متر.</p>
+    </div>
+    <div class="card">
+      <h3>إزاي تشغّل محادثة</h3>
+      <p>١) افتح البلوتوث في الجهازين. ٢) في جهاز دوس «استنى حد يتصل». ٣) في الجهاز التاني اختار الجهاز الأول من «الأجهزة المتزاوجة» أو ابحث عنه في «أجهزة قريبة» ودوس عليه.</p>
+      <p style="margin-top:8px">لو مش لاقي الجهاز: اتأكد إنه ظاهر (دوس «خلّي جهازك ظاهر») واقرب من بعض.</p>
+    </div>
+    <div class="card">
+      <h3>الخصوصية</h3>
+      <p>الرسايل بتتخزن على تليفونك بس. مفيش أي حاجة بتطلع على النت، ومفيش تسجيل دخول.</p>
+      <div class="src">البلوتوث بيشتغل على مسافة قصيرة — لو بعدتوا الرسالة مش هتوصل، وده طبيعي.</div>
+      <div class="src" style="border:0;padding-top:6px">الإصدار <b id="verTxt">١.٠</b></div>
+    </div>
+  </section>
+</div>
+
+<nav class="nav">
+  <button data-tab="home" class="on">
+    <svg viewBox="0 0 24 24"><path d="M12 3l7 7-7 7V3z"/><path d="M12 21l-7-7 7-7"/></svg><span>الأجهزة</span>
+  </button>
+  <button data-tab="about">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/></svg><span>عن التطبيق</span>
+  </button>
+</nav>
+
+<div class="chat" id="chat">
+  <div class="ch-top">
+    <button class="iconbtn" id="chClose" aria-label="رجوع">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="ch-peer"><b id="peerName">—</b><span id="peerState">متصل</span></div>
+    <button class="iconbtn" id="chDisc" aria-label="اقفل الاتصال">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/><circle cx="12" cy="12" r="9"/></svg>
+    </button>
+  </div>
+  <div class="msgs" id="msgs"></div>
+  <div class="ch-in">
+    <input id="msgInput" placeholder="اكتب رسالة…" autocomplete="off">
+    <button id="btnSend" aria-label="ابعت">
+      <svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+var BRIDGE = (typeof MJD !== "undefined" && MJD) ? MJD : null;
+var AR="٠١٢٣٤٥٦٧٨٩";
+function ad(n){ return String(n==null?"":n).replace(/[0-9]/g,function(d){return AR[+d];}); }
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function hhmm(ts){ var d=new Date(ts); return ad(String(d.getHours()).padStart(2,"0"))+":"+ad(String(d.getMinutes()).padStart(2,"0")); }
+var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},
+        set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+
+var S = {
+  state:"idle",       // idle | listening | connected
+  peer:{name:"", address:""},
+  paired:[], found:{}, msgs: LS.get("wasla.msgs", {}),
+  live: !!BRIDGE
+};
+function toast(m){ var t=$("toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("on");},2200); }
+
+/* ---------- status ---------- */
+function setStatus(){
+  var dot=$("stDot"), t=$("stT"), s=$("stS");
+  if (S.state==="connected"){
+    dot.className="st-dot on"; t.textContent="متصل بـ "+(S.peer.name||"جهاز");
+    s.textContent="الرسايل بتعدّي مباشرة من غير إنترنت";
+    $("btnListen").textContent="اقفل الاتصال";
+  } else if (S.state==="listening"){
+    dot.className="st-dot wait"; t.textContent="مستني حد يتصل…";
+    s.textContent="سيب الشاشة مفتوحة، والجهاز التاني يختارك";
+    $("btnListen").textContent="بطّل الاستقبال";
+  } else {
+    dot.className="st-dot"; t.textContent="جاهز";
+    s.textContent="اختار جهاز من تحت، أو استقبل اتصال";
+    $("btnListen").textContent="استنى حد يتصل";
+  }
+}
+
+/* ---------- devices ---------- */
+function renderPaired(){
+  var arr=S.paired||[];
+  $("pairedCnt").textContent = arr.length ? ad(arr.length)+" جهاز" : "";
+  $("pairedList").innerHTML = arr.length ? arr.map(function(d){
+    return devHtml(d,"متزاوج");
+  }).join("") : '<div class="empty"><h3>مفيش أجهزة متزاوجة</h3><p>زاوج التليفونين من إعدادات البلوتوث مرة واحدة، وبعدها هيظهروا هنا.</p></div>';
+  bindDevs($("pairedList"));
+}
+function renderFound(){
+  var arr=Object.keys(S.found).map(function(k){ return S.found[k]; });
+  $("foundCnt").textContent = arr.length ? ad(arr.length)+" جهاز" : "";
+  $("foundList").innerHTML = arr.length ? arr.map(function(d){
+    return devHtml(d,"قريب");
+  }).join("") : "";
+  bindDevs($("foundList"));
+}
+function devHtml(d,tag){
+  return '<button class="dev" data-addr="'+esc(d.address)+'" data-name="'+esc(d.name)+'">'+
+    '<div class="av"><svg viewBox="0 0 24 24"><path d="M7 7l10 10-5 4V3l5 4L7 17"/></svg></div>'+
+    '<div class="db"><div class="dn">'+esc(d.name)+'</div><div class="dm">'+esc(d.address)+' · '+tag+'</div></div>'+
+    '<div class="go">اتصل</div></button>';
+}
+function bindDevs(root){
+  Array.prototype.forEach.call(root.querySelectorAll(".dev"), function(b){
+    b.onclick=function(){
+      if(!S.live){ toast("الاتصال بالبلوتوث في تطبيق الأندرويد"); return; }
+      var addr=b.getAttribute("data-addr"), name=b.getAttribute("data-name");
+      connectTo(addr,name);
+    };
+  });
+}
+function connectTo(addr,name){
+  S.peer={address:addr, name:name};
+  S.state="connecting";
+  $("stT").textContent="بيتصل بـ "+name+"…";
+  $("stDot").className="st-dot wait";
+  try{ BRIDGE.connect(addr); }catch(e){ toast("مش قادر يبدأ الاتصال"); }
+}
+function loadPaired(){
+  if(!S.live) return;
+  try{ S.paired = JSON.parse(BRIDGE.paired()||"[]"); }catch(e){ S.paired=[]; }
+  renderPaired();
+}
+
+/* ---------- chat ---------- */
+function openChat(){
+  $("peerName").textContent = S.peer.name || "جهاز";
+  $("peerState").textContent = "متصل · بالبلوتوث";
+  paintMsgs();
+  $("chat").classList.add("on");
+}
+function closeChat(){ $("chat").classList.remove("on"); }
+function keyOf(){ return S.peer.address || "peer"; }
+function paintMsgs(){
+  var list = S.msgs[keyOf()] || [];
+  $("msgs").innerHTML = list.map(function(m){
+    return '<div class="bub '+(m.mine?"me":"them")+'">'+esc(m.text)+'<span class="t">'+hhmm(m.ts)+'</span></div>';
+  }).join("") || '<div class="empty" style="margin-top:20px"><h3>ابدأ الكلام</h3><p>الرسايل هنا مش بتطلع على النت.</p></div>';
+  var box=$("msgs"); box.scrollTop=box.scrollHeight;
+}
+function addMsg(text, mine){
+  var k=keyOf();
+  S.msgs[k] = S.msgs[k] || [];
+  S.msgs[k].push({text:text, mine:mine, ts:Date.now()});
+  if (S.msgs[k].length>300) S.msgs[k]=S.msgs[k].slice(-300);
+  LS.set("wasla.msgs", S.msgs);
+  paintMsgs();
+}
+function sendMsg(){
+  var v=$("msgInput").value.trim();
+  if(!v) return;
+  if(!S.live){ toast("الإرسال بيشتغل في تطبيق الأندرويد"); return; }
+  if(S.state!=="connected"){ toast("مفيش اتصال"); return; }
+  try{ BRIDGE.send(v); }catch(e){ toast("مش قادر يبعت"); return; }
+  addMsg(v,true);
+  $("msgInput").value="";
+}
+
+/* ---------- bridge callbacks ---------- */
+window.MJD_BT = function(event, payload){
+  if(event==="state"){
+    if(payload.state==="listening"){ S.state="listening"; setStatus(); toast("مستني حد يتصل"); }
+    else if(payload.state==="connected"){
+      S.state="connected";
+      S.peer={name:payload.peer||"جهاز", address:S.peer.address};
+      setStatus(); openChat();
+    }
+    else if(payload.state==="closed"){
+      S.state="idle"; setStatus();
+      if($("chat").classList.contains("on")) $("peerState").textContent="الاتصال اتقفل";
+    }
+  } else if(event==="msg"){
+    addMsg(payload.text||"", false);
+    if(!$("chat").classList.contains("on")) openChat();
+  } else if(event==="device"){
+    if(payload.address){ S.found[payload.address]=payload; renderFound(); }
+  } else if(event==="discoverEnd"){
+    $("btnScan").textContent="ابحث عن أجهزة";
+    if(!Object.keys(S.found).length) toast("مفيش أجهزة ظهرت — اتأكد إن الجهاز التاني ظاهر");
+  } else if(event==="error"){
+    toast(payload.message||"حصلت مشكلة");
+    if(S.state==="connecting"){ S.state="idle"; setStatus(); }
+  } else if(event==="adapter"){
+    loadInfo();
+  }
+};
+
+/* ---------- actions ---------- */
+$("btnEnable").onclick=function(){
+  if(!S.live){ toast("البلوتوث في تطبيق الأندرويد"); return; }
+  BRIDGE.enable();
+};
+$("btnVisible").onclick=function(){
+  if(!S.live){ toast("الظهور للبلوتوث في تطبيق الأندرويد"); return; }
+  BRIDGE.makeVisible(); toast("خلي جهازك ظاهر لمدة ٥ دقايق");
+};
+$("btnListen").onclick=function(){
+  if(!S.live){ toast("الاستقبال بيشتغل في تطبيق الأندرويد"); return; }
+  if(S.state==="listening" || S.state==="connected"){
+    BRIDGE.disconnect(); S.state="idle"; setStatus(); return;
+  }
+  BRIDGE.startServer();
+};
+$("btnScan").onclick=function(){
+  if(!S.live){ toast("البحث بيشتغل في تطبيق الأندرويد"); return; }
+  S.found={}; renderFound();
+  $("btnScan").textContent="بيدوّر…";
+  var ok=BRIDGE.discover(true);
+  if(!ok) toast("فعّل إذن الأجهزة القريبة من إعدادات التليفون");
+  setTimeout(function(){ $("btnScan").textContent="ابحث عن أجهزة"; }, 14000);
+};
+$("chClose").onclick=closeChat;
+$("chDisc").onclick=function(){
+  if(S.live) BRIDGE.disconnect();
+  S.state="idle"; setStatus(); closeChat();
+};
+$("btnSend").onclick=sendMsg;
+$("msgInput").addEventListener("keydown", function(e){ if(e.key==="Enter") sendMsg(); });
+$("btnInfo").onclick=function(){ go("about"); };
+
+function go(t){
+  ["home","about"].forEach(function(x){ $("scr-"+x).classList.toggle("hide", x!==t); });
+  Array.prototype.forEach.call(document.querySelectorAll(".nav button"),function(b){
+    b.classList.toggle("on", b.getAttribute("data-tab")===t); });
+  window.scrollTo({top:0});
+}
+Array.prototype.forEach.call(document.querySelectorAll(".nav button"),function(b){
+  b.onclick=function(){ go(b.getAttribute("data-tab")); };
+});
+window.MJD_BACK=function(){
+  if($("chat").classList.contains("on")){ closeChat(); return true; }
+  var cur=null;
+  Array.prototype.forEach.call(document.querySelectorAll(".nav button"),function(b){ if(b.classList.contains("on")) cur=b.getAttribute("data-tab"); });
+  if(cur && cur!=="home"){ go("home"); return true; }
+  return false;
+};
+
+function loadInfo(){
+  if(!S.live){ $("webBanner").classList.remove("hide"); setStatus(); return; }
+  try{
+    var i=JSON.parse(BRIDGE.info());
+    if(i.version) $("verTxt").textContent=ad(i.version);
+    if(i.supported===false){
+      $("stT").textContent="الجهاز مش بيدعم البلوتوث"; $("stS").textContent="التطبيق محتاج بلوتوث كلاسيك";
+      return;
+    }
+    if(i.enabled===false){
+      $("stT").textContent="البلوتوث مقفول"; $("stS").textContent="افتحه عشان تقدر تتصل";
+      $("btnListen").disabled=true; $("btnScan").disabled=true;
+    } else {
+      $("btnListen").disabled=false; $("btnScan").disabled=false;
+      $("brandSub").textContent = i.name ? ("جهازك: "+i.name) : "شات من غير إنترنت · بالبلوتوث";
+      setStatus(); loadPaired();
+    }
+  }catch(e){}
+}
+(function boot(){
+  loadInfo();
+  setStatus();
+  renderPaired(); renderFound();
+})();
+</script>
+</body>
+</html>
