@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<meta name="color-scheme" content="dark">
+<title>قناة</title>
+<style>
+:root{
+  --bg:#070b14; --bg2:#0a1020; --bg3:#0d1526;
+  --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.07);
+  --line:rgba(120,200,255,.14); --line2:rgba(120,200,255,.26);
+  --cyan:#22d3ee; --cyan2:#67e8f9; --purple:#a78bfa; --purple2:#c4b5fd;
+  --text:#e9f0f9; --muted:#93a6bf; --muted2:#6b7f99;
+  --ok:#34d399; --warn:#fbbf24; --bad:#f87171;
+  --r:18px; --nav:calc(66px + env(safe-area-inset-bottom));
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(90% 46% at 50% -8%, rgba(34,211,238,.13), rgba(7,11,20,0) 62%),
+    radial-gradient(80% 40% at 92% 104%, rgba(139,92,246,.15), rgba(7,11,20,0) 60%),
+    var(--bg);
+  color:var(--text);
+  font-family:"Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  font-size:16px; line-height:1.65; min-height:100vh;
+  padding-bottom:calc(var(--nav) + 12px);
+  overflow-x:hidden;
+}
+h1,h2,h3,p,ul,li{margin:0;padding:0}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font-family:inherit}
+.hide{display:none !important}
+.wrap{max-width:620px;margin:0 auto;padding:0 14px}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:30;padding:10px 0 8px;
+  background:linear-gradient(180deg,rgba(7,11,20,.96),rgba(7,11,20,.82) 70%,rgba(7,11,20,0));
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.top-in{display:flex;align-items:center;gap:10px}
+.mark{width:34px;height:34px;flex:0 0 34px;border-radius:11px;position:relative;
+  background:linear-gradient(150deg,#0d1c30,#0a1424);border:1px solid var(--line2);
+  box-shadow:0 0 18px -6px rgba(34,211,238,.6), inset 0 1px 0 rgba(255,255,255,.08)}
+.mark:before{content:"";position:absolute;top:9px;bottom:9px;right:9px;width:11px;
+  clip-path:polygon(0 0,0 100%,100% 50%);background:linear-gradient(180deg,var(--cyan2),var(--cyan));
+  filter:drop-shadow(0 0 5px rgba(34,211,238,.8))}
+.mark:after{content:"";position:absolute;top:12px;bottom:12px;left:7px;width:7px;border-radius:50%;
+  border:1.6px solid transparent;border-left-color:var(--purple);border-top-color:rgba(167,139,250,.55)}
+.brand{flex:1;min-width:0}
+.brand b{display:block;font-size:19px;font-weight:800;letter-spacing:0}
+.brand span{display:block;font-size:11.5px;color:var(--muted2);margin-top:-2px}
+.iconbtn{width:40px;height:40px;flex:0 0 40px;border-radius:13px;display:grid;place-items:center;
+  background:var(--panel);border:1px solid var(--line);color:var(--text)}
+.iconbtn:active{transform:scale(.96)}
+.iconbtn.busy{color:var(--cyan)}
+.iconbtn.busy svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- status strip ---------- */
+.strip{display:flex;align-items:center;gap:8px;margin:2px 0 10px;font-size:12px;color:var(--muted2)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--muted2)}
+.dot.live{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.strip b{color:var(--muted);font-weight:600}
+
+/* ---------- hero ---------- */
+.hero{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(160deg,#0e1a2c,#0a1220);box-shadow:0 24px 50px -30px #000}
+.hero-thumb{position:relative;aspect-ratio:16/9;background:#0a1120}
+.hero-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-thumb:after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(7,11,20,.05) 30%,rgba(7,11,20,.86) 100%)}
+.hero-play{position:absolute;inset:0;display:grid;place-items:center;z-index:2}
+.hero-play i{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(34,211,238,.16);border:1px solid rgba(103,232,249,.55);
+  box-shadow:0 0 34px -4px rgba(34,211,238,.75);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hero-play svg{width:24px;height:24px;fill:#eafcff;margin-right:-3px}
+.hero-body{position:relative;padding:12px 14px 14px;margin-top:-46px;z-index:3}
+.hero-ch{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;
+  color:var(--cyan);background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);
+  border-radius:999px;padding:3px 9px;margin-bottom:7px}
+.hero-t{font-size:17.5px;font-weight:800;line-height:1.45;display:-webkit-box;
+  -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hero-m{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--muted2)}
+.hero-m .new{color:var(--cyan2);font-weight:700}
+
+/* ---------- chips ---------- */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;
+  border-radius:999px;background:var(--panel);border:1px solid var(--line);
+  color:var(--muted);font-size:13.5px;font-weight:600;white-space:nowrap}
+.chip .n{font-size:11px;color:var(--muted2);font-variant-numeric:tabular-nums}
+.chip.on{background:rgba(34,211,238,.13);border-color:rgba(34,211,238,.45);color:#dffbff;
+  box-shadow:0 0 20px -8px rgba(34,211,238,.8)}
+.chip.on .n{color:var(--cyan)}
+
+/* ---------- list ---------- */
+.sec-h{display:flex;align-items:center;justify-content:space-between;margin:14px 2px 8px}
+.sec-h h2{font-size:15px;font-weight:800;color:var(--text)}
+.sec-h .cnt{font-size:12px;color:var(--muted2);font-variant-numeric:tabular-nums}
+.list{display:flex;flex-direction:column;gap:8px}
+.vrow{display:flex;gap:11px;padding:9px;border-radius:16px;background:var(--panel);
+  border:1px solid rgba(255,255,255,.05);align-items:flex-start;text-align:right;width:100%}
+.vrow:active{background:var(--panel2)}
+.vrow .th{position:relative;width:112px;flex:0 0 112px;aspect-ratio:16/9;border-radius:11px;
+  overflow:hidden;background:linear-gradient(140deg,#12213a,#0c1626);border:1px solid rgba(255,255,255,.06)}
+.vrow .th img{width:100%;height:100%;object-fit:cover;display:block}
+.vrow .th .ph{position:absolute;inset:0;display:grid;place-items:center;color:rgba(103,232,249,.45)}
+.vrow .th .ph svg{width:22px;height:22px;fill:currentColor}
+.vrow .th .badge{position:absolute;bottom:4px;right:4px;font-size:9.5px;font-weight:800;
+  padding:1px 6px;border-radius:6px;background:rgba(7,11,20,.82);color:var(--cyan2);
+  border:1px solid rgba(34,211,238,.35)}
+.vrow .info{flex:1;min-width:0}
+.vrow .tt{font-size:14px;font-weight:700;line-height:1.5;display:-webkit-box;
+  -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vrow .mt{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:11.5px;color:var(--muted2);flex-wrap:wrap}
+.vrow .mt .ch{color:var(--muted)}
+.vrow.watched .tt{color:var(--muted)}
+.vrow .kebab{width:28px;height:28px;flex:0 0 28px;display:grid;place-items:center;border-radius:9px;
+  color:var(--muted2);margin-top:2px}
+.vrow .kebab svg{width:16px;height:16px;fill:currentColor}
+
+/* ---------- channel cards ---------- */
+.chcard{display:flex;align-items:center;gap:11px;padding:12px;border-radius:16px;
+  background:var(--panel);border:1px solid rgba(255,255,255,.05)}
+.chcard .av{width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:grid;place-items:center;
+  background:linear-gradient(150deg,rgba(34,211,238,.18),rgba(139,92,246,.18));
+  border:1px solid var(--line2);font-weight:800;font-size:16px;color:#dffbff}
+.chcard .cb{flex:1;min-width:0}
+.chcard .cn{font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chcard .cs{font-size:11.5px;color:var(--muted2);margin-top:2px}
+.sw{width:46px;height:27px;flex:0 0 46px;border-radius:999px;background:rgba(255,255,255,.1);
+  border:1px solid var(--line);position:relative;transition:background .18s}
+.sw:after{content:"";position:absolute;top:2.5px;right:2.5px;width:20px;height:20px;border-radius:50%;
+  background:#c9d6e6;transition:transform .18s,background .18s}
+.sw.on{background:rgba(34,211,238,.32);border-color:rgba(34,211,238,.6)}
+.sw.on:after{transform:translateX(-19px);background:var(--cyan2)}
+
+/* ---------- empty ---------- */
+.empty{padding:34px 18px;text-align:center;border-radius:18px;background:var(--panel);
+  border:1px dashed rgba(120,200,255,.2)}
+.empty .ic{width:52px;height:52px;margin:0 auto 10px;border-radius:16px;display:grid;place-items:center;
+  background:rgba(34,211,238,.09);border:1px solid rgba(34,211,238,.24);color:var(--cyan)}
+.empty h3{font-size:15px;font-weight:800;margin-bottom:5px}
+.empty p{font-size:12.5px;color:var(--muted2);line-height:1.8}
+
+/* ---------- inputs ---------- */
+.field{display:flex;gap:8px;margin-top:10px}
+.field input{flex:1;min-width:0;height:46px;border-radius:13px;background:rgba(255,255,255,.05);
+  border:1px solid var(--line);color:var(--text);padding:0 13px;font-size:14px;outline:none}
+.field input:focus{border-color:rgba(34,211,238,.55);box-shadow:0 0 0 3px rgba(34,211,238,.1)}
+.field input::placeholder{color:var(--muted2)}
+.btn{height:46px;padding:0 16px;border-radius:13px;font-size:14px;font-weight:700;
+  background:linear-gradient(180deg,rgba(34,211,238,.9),rgba(14,165,183,.95));color:#04222a;
+  box-shadow:0 12px 26px -16px rgba(34,211,238,.9)}
+.btn.ghost{background:var(--panel);border:1px solid var(--line);color:var(--text);box-shadow:none}
+.btn:active{transform:scale(.98)}
+.btn.wide{width:100%;display:block}
+
+/* ---------- settings ---------- */
+.card{border-radius:18px;background:var(--panel);border:1px solid rgba(255,255,255,.055);padding:14px;margin-top:10px}
+.card h3{font-size:14px;font-weight:800;margin-bottom:4px}
+.card p{font-size:12.5px;color:var(--muted2);line-height:1.85}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0}
+.row+.row{border-top:1px solid rgba(255,255,255,.05)}
+.row .lbl{font-size:13.5px;font-weight:600}
+.row .sub{font-size:11.5px;color:var(--muted2);margin-top:1px}
+.hint{font-size:11.5px;color:var(--muted2);line-height:1.8;margin-top:8px}
+.src{font-size:11px;color:var(--muted2);margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.06)}
+.src b{color:var(--muted)}
+
+/* ---------- bottom nav ---------- */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;height:var(--nav);
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+  background:rgba(8,13,23,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border-top:1px solid rgba(120,200,255,.12);display:flex;gap:4px}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  color:var(--muted2);font-size:10.5px;font-weight:700;border-radius:14px;position:relative}
+.nav button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round}
+.nav button.on{color:var(--cyan)}
+.nav button.on:before{content:"";position:absolute;top:0;width:26px;height:3px;border-radius:0 0 4px 4px;
+  background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.nav .pip{position:absolute;top:6px;right:calc(50% - 18px);min-width:15px;height:15px;border-radius:8px;
+  background:var(--purple);color:#140b2b;font-size:9.5px;font-weight:800;display:grid;place-items:center;
+  padding:0 3px}
+
+/* ---------- player overlay ---------- */
+.player{position:fixed;inset:0;z-index:60;background:#04070d;display:flex;flex-direction:column;
+  transform:translateY(100%);transition:transform .26s cubic-bezier(.22,.7,.2,1)}
+.player.on{transform:none}
+.pl-top{display:flex;align-items:center;gap:8px;padding:12px 12px 8px;padding-top:calc(12px + env(safe-area-inset-top))}
+.pl-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-top:1px solid rgba(255,255,255,.06);
+  border-bottom:1px solid rgba(255,255,255,.06)}
+.pl-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pl-body{flex:1;overflow-y:auto;padding:14px}
+.pl-t{font-size:16px;font-weight:800;line-height:1.5}
+.pl-m{font-size:12px;color:var(--muted2);margin-top:6px}
+.pl-acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:12px;
+  background:var(--panel);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--text)}
+.pill svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pill.on{background:rgba(34,211,238,.14);border-color:rgba(34,211,238,.45);color:#dffbff}
+.pl-note{margin-top:14px;font-size:11.5px;color:var(--muted2);line-height:1.8;
+  border-top:1px solid rgba(255,255,255,.06);padding-top:12px}
+
+/* ---------- toast / sheet ---------- */
+.toast{position:fixed;left:50%;bottom:calc(var(--nav) + 18px);transform:translate(-50%,14px);
+  background:rgba(12,20,34,.97);border:1px solid var(--line2);color:var(--text);
+  padding:9px 16px;border-radius:12px;font-size:13px;font-weight:600;z-index:80;
+  opacity:0;pointer-events:none;transition:.2s;max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;z-index:70;background:rgba(4,7,13,.62);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:none}
+.sheet.on{display:block}
+.sheet-in{position:absolute;left:0;right:0;bottom:0;background:#0b1322;border-radius:22px 22px 0 0;
+  border-top:1px solid var(--line2);padding:16px 16px calc(18px + env(safe-area-inset-bottom));
+  max-height:78vh;overflow-y:auto;animation:up .22s ease}
+@keyframes up{from{transform:translateY(20px);opacity:.6}to{transform:none;opacity:1}}
+.sheet-in h3{font-size:15px;font-weight:800;margin-bottom:10px}
+.sheet-act{display:flex;align-items:center;gap:11px;width:100%;padding:13px 4px;border-radius:12px;
+  font-size:14px;font-weight:600;text-align:right}
+.sheet-act+.sheet-act{border-top:1px solid rgba(255,255,255,.06)}
+.sheet-act svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round;flex:0 0 18px;color:var(--muted)}
+.sheet-act.danger{color:#ffb4ae}
+.sheet-act.danger svg{color:#ffb4ae}
+.skel{height:74px;border-radius:16px;background:linear-gradient(100deg,rgba(255,255,255,.04) 30%,rgba(255,255,255,.09) 50%,rgba(255,255,255,.04) 70%);
+  background-size:220% 100%;animation:sk 1.1s infinite}
+@keyframes sk{to{background-position:-120% 0}}
+.banner{display:flex;gap:9px;align-items:flex-start;padding:11px 12px;border-radius:14px;
+  background:rgba(167,139,250,.1);border:1px solid rgba(167,139,250,.3);font-size:12px;color:#ddd6fe;line-height:1.8}
+.banner b{color:#ede9fe}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap top-in">
+    <div class="mark"></div>
+    <div class="brand">
+      <b>قناة</b>
+      <span id="brandSub">آخر الفيديوهات من قنواتك</span>
+    </div>
+    <button class="iconbtn" id="btnRefresh" aria-label="تحديث">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-.7 4.3"/><path d="M20 5v6h-6"/></svg>
+    </button>
+    <button class="iconbtn" id="btnSearch" aria-label="بحث">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="strip">
+    <span class="dot" id="netDot"></span>
+    <span id="netTxt">جاهز</span>
+    <span style="flex:1"></span>
+    <span id="updTxt"></span>
+  </div>
+
+  <div id="searchWrap" class="hide" style="margin-bottom:6px">
+    <div class="field" style="margin-top:0">
+      <input id="searchInput" type="search" placeholder="دوّر على فيديو بالعنوان…" autocomplete="off">
+      <button class="btn ghost" id="btnClearSearch">مسح</button>
+    </div>
+  </div>
+
+  <!-- الشاشة الرئيسية -->
+  <section id="scr-new">
+    <div id="heroSlot"></div>
+    <div class="chips" id="chips"></div>
+    <div class="sec-h">
+      <h2 id="listTitle">آخر اللي نزل</h2>
+      <span class="cnt" id="listCount"></span>
+    </div>
+    <div class="list" id="vlist"></div>
+    <div id="newEmpty" class="empty hide" style="margin-top:10px">
+      <div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="M9 10l5 2-5 2z"/></svg></div>
+      <h3>مفيش فيديوهات هنا</h3>
+      <p>جرّب تشيل فلتر القناة أو اضغط تحديث.</p>
+    </div>
+    <div id="newSkels" class="hide" style="margin-top:10px">
+      <div class="skel" style="margin-bottom:8px"></div>
+      <div class="skel" style="margin-bottom:8px"></div>
+      <div class="skel"></div>
+    </div>
+  </section>
+
+  <!-- القنوات -->
+  <section id="scr-channels" class="hide">
+    <div class="sec-h"><h2>القنوات</h2><span class="cnt" id="chCount"></span></div>
+    <div class="list" id="chlist"></div>
+    <div class="card" style="margin-top:14px">
+      <h3>ضيف قناة</h3>
+      <p>الصق لينك القناة أو الـID بتاعها (بيبدأ بـ UC).</p>
+      <div class="field">
+        <input id="addInput" placeholder="https://youtube.com/channel/UC…" autocomplete="off" dir="ltr">
+        <button class="btn" id="btnAdd">ضيف</button>
+      </div>
+      <div class="hint">بيتقري مباشرة من خلاصة يوتيوب الرسمية (RSS) — مفيش حساب ولا تسجيل دخول.</div>
+    </div>
+  </section>
+
+  <!-- المحفوظ -->
+  <section id="scr-saved" class="hide">
+    <div class="sec-h"><h2>محفوظاتي</h2><span class="cnt" id="savedCount"></span></div>
+    <div class="list" id="savedList"></div>
+    <div id="savedEmpty" class="empty">
+      <div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v17l-6-4-6 4z"/></svg></div>
+      <h3>مفيش حاجة محفوظة</h3>
+      <p>اضغط على النقط اللي جنب أي فيديو واختار «احفظه لبعدين».</p>
+    </div>
+  </section>
+
+  <!-- الإعدادات -->
+  <section id="scr-settings" class="hide">
+    <div class="sec-h"><h2>الإعدادات</h2></div>
+
+    <div class="card">
+      <div class="row">
+        <div><div class="lbl">تحديث تلقائي عند الفتح</div><div class="sub">بيسحب آخر فيديوهات القنوات المفعّلة</div></div>
+        <div class="sw on" id="swAuto" role="switch" aria-checked="true"></div>
+      </div>
+      <div class="row">
+        <div><div class="lbl">علّم المشاهد</div><div class="sub">الفيديو اللي فتحته يبان باهت</div></div>
+        <div class="sw on" id="swWatched" role="switch" aria-checked="true"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>البيانات</h3>
+      <div class="row">
+        <div><div class="lbl">فيديوهات محفوظة</div><div class="sub" id="stCache">—</div></div>
+        <button class="btn ghost" id="btnClearCache" style="height:38px;padding:0 12px;font-size:12.5px">مسح الكاش</button>
+      </div>
+      <div class="row">
+        <div><div class="lbl">محفوظاتي</div><div class="sub" id="stSaved">—</div></div>
+        <button class="btn ghost" id="btnClearSaved" style="height:38px;padding:0 12px;font-size:12.5px">مسح المحفوظ</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>عن التطبيق</h3>
+      <p>قناة بيجمع آخر فيديوهات القنوات اللي تهمك في مكان واحد، وبيشتغل من خلاصة يوتيوب الرسمية.</p>
+      <p style="margin-top:8px">مفيش حساب، مفيش إعلانات، مفيش تتبّع. المحتوى كله ملك أصحاب القنوات وبيتفتح من يوتيوب نفسه.</p>
+      <div class="src">المصدر: <b>الخلاصة الرسمية لكل قناة من يوتيوب</b> — بتتقرا مباشرة من غير حساب.</div>
+      <div class="src" style="border:0;padding-top:4px;margin-top:4px">الإصدار <b id="verTxt">١.٠</b></div>
+    </div>
+  </section>
+</div>
+
+<!-- nav -->
+<nav class="nav">
+  <button data-tab="new" class="on">
+    <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg>
+    <span>الجديد</span>
+  </button>
+  <button data-tab="channels">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.2"/><path d="M5.5 19c.6-3.2 3.2-5 6.5-5s5.9 1.8 6.5 5"/></svg>
+    <span>القنوات</span>
+  </button>
+  <button data-tab="saved">
+    <svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg>
+    <span>محفوظ</span>
+    <span class="pip hide" id="savedPip">0</span>
+  </button>
+  <button data-tab="settings">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+    <span>الإعدادات</span>
+  </button>
+</nav>
+
+<!-- player -->
+<div class="player" id="player">
+  <div class="pl-top">
+    <button class="iconbtn" id="plClose" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:12px;color:var(--muted2)">بيتشغّل من يوتيوب</div>
+    </div>
+  </div>
+  <div class="pl-frame"><div id="plFrameHolder"></div></div>
+  <div class="pl-body">
+    <div class="pl-t" id="plTitle">—</div>
+    <div class="pl-m" id="plMeta">—</div>
+    <div class="pl-acts">
+      <button class="pill" id="plSave">
+        <svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg>
+        <span>احفظه</span>
+      </button>
+      <button class="pill" id="plShare">
+        <svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M5 15v4h14v-4"/></svg>
+        <span>شارك</span>
+      </button>
+      <button class="pill" id="plOpen">
+        <svg viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-8 8"/><path d="M18 14v5H5V6h5"/></svg>
+        <span>افتح في يوتيوب</span>
+      </button>
+    </div>
+    <div class="pl-note">لو الفيديو مش راضي يشتغل هنا، اضغط «افتح في يوتيوب» وهيشتغل في تطبيق يوتيوب على طول.</div>
+  </div>
+</div>
+
+<div class="sheet" id="sheet"><div class="sheet-in" id="sheetIn"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+var SEED = {"fetched_at":1798576950246,"channels":[{"id":"UC5dfttydNOVPXRYc0q-g_Kg","name":"Raqami tv رقمي ","n":15},{"id":"UC3HsKtNL3RofoYU7Bi9UV-Q","name":"تقنية عربية - Arabic technology","n":15},{"id":"UC4hJegNmN0gKiJMgVk3icHg","name":"Arabhardware - عرب هاردوير","n":15},{"id":"UC7WSVd-BjfZLX1ra_gswJHQ","name":"أدهم الغامدي | تيك فويس","n":15},{"id":"UCp_KQf0IH1v_3P_djZ-2f7w","name":"أراجيك - AraGeek","n":15},{"id":"UC8_5CqXkZZkdnf_pah0YOww","name":"عالم الهواتف الذكية","n":15},{"id":"UCrV3NuojK5X_r2W1Wt7GrgA","name":"صناع المجد","n":15},{"id":"UCrrXrIvBT4nA2OUuxAH6eCw","name":"حكايات المجد","n":15}],"videos":[{"v":"-IeMmSRAYm4","t":"سفاح الجيزة: الرجل الذي عاش باسم رجل قتله","c":"UCrV3NuojK5X_r2W1Wt7GrgA","p":"2026-12-29T20:28:44+00:00","ch":"صناع المجد"},{"v":"UcPVG-kHa3s","t":"كيف تعرف لوحة المفاتيح أي زر ضغطته؟","c":"UCp_KQf0IH1v_3P_djZ-2f7w","p":"2026-12-29T19:40:56+00:00","ch":"أراجيك - AraGeek"},{"v":"YHb0WzdnvOI","t":"الملك نصه حجر — الجزء التالت | صناع المجد","c":"UCrV3NuojK5X_r2W1Wt7GrgA","p":"2026-12-29T19:09:09+00:00","ch":"صناع المجد"},{"v":"512uBF5IyiI","t":"السمك اللي قام من الطاسة — الجزء التاني | صناع المجد","c":"UCrV3NuojK5X_r2W1Wt7GrgA","p":"2026-12-29T18:59:15+00:00","ch":"صناع المجد"},{"v":"hmaoDbekkjE","t":"التاجر والعفريت — الجزء الرابع | حكايات المجد","c":"UCrrXrIvBT4nA2OUuxAH6eCw","p":"2026-12-29T18:52:50+00:00","ch":"حكايات المجد"},{"v":"eXBwRsQZXWw","t":"أفضل 10 ساعات ذكية في 2026 🔥 Apple Watch وSamsung وHuawei وPixel.. أيهم الأفضل؟","c":"UC5dfttydNOVPXRYc0q-g_Kg","p":"2026-12-29T18:21:51+00:00","ch":"Raqami tv رقمي "},{"v":"LIe633Uy5EM","t":"طريقة تركيب ستاند التلفزيون المتحرك North Bayou AVA1500-60-1P خطوة بخطوة","c":"UC3HsKtNL3RofoYU7Bi9UV-Q","p":"2026-12-29T14:07:18+00:00","ch":"تقنية عربية - Arabic technology"},{"v":"YK4mERo9HLA","t":"سيارة صينية تقود نفسها بالكامل! تقنية القيادة الذاتية Qiankun ADS تصل إلى مستوى جديد","c":"UC5dfttydNOVPXRYc0q-g_Kg","p":"2026-12-29T12:29:17+00:00","ch":"Raqami tv رقمي "},{"v":"TWxbsLvn5Xo","t":"ما هي تقنية NFC وكيف تعمل؟ شرح مبسط ","c":"UC8_5CqXkZZkdnf_pah0YOww","p":"2026-12-29T10:27:55+00:00","ch":"عالم الهواتف الذكية"},{"v":"zrjD-qlAW4s","t":"صدمة عالم الكمبيوتر في 2026!  هل انتهى عصر المعالجات التقليدية؟","c":"UC5dfttydNOVPXRYc0q-g_Kg","p":"2026-12-29T09:58:35+00:00","ch":"Raqami tv رقمي "},{"v":"79z9Ft3Q46I","t":"لماذا دفنوا الجارية حيّة؟ | قوت القلوب من ألف ليلة وليلة","c":"UCrV3NuojK5X_r2W1Wt7GrgA","p":"2026-12-29T08:11:52+00:00","ch":"صناع المجد"},{"v":"yWy7uPuOVg8","t":"كل من في هذه الدار أعور | الصعلوك الثالث #Shorts","c":"UCrrXrIvBT4nA2OUuxAH6eCw","p":"2026-12-29T07:55:10+00:00","ch":"حكايات المجد"},{"v":"0Qfu-65YHeo","t":"ركب البحر مع بحار من نحاس | الصعلوك الثالث #Shorts","c":"UCrrXrIvBT4nA2OUuxAH6eCw","p":"2026-12-29T07:54:05+00:00","ch":"حكايات المجد"},{"v":"tJRddnOmoqw","t":"أنا الذي جلبت القضاء لنفسي بيدي | الصعلوك الثالث #Shorts","c":"UCrrXrIvBT4nA2OUuxAH6eCw","p":"2026-12-29T07:52:59+00:00","ch":"حكايات المجد"},{"v":"SdIYj4f4rwc","t":"الصعلوك الثالث: الباب الذي فتحه فذهب بعينه | حكايات المجد","c":"UCrrXrIvBT4nA2OUuxAH6eCw","p":"2026-12-29T07:49:09+00:00","ch":"حكايات المجد"},{"v":"CCzbAMr7oTo","t":"٩ مدن فوق بعض… في تل واحد","c":"UCrV3NuojK5X_r2W1Wt7GrgA","p":"2026-12-29T07:15:47+00:00","ch":"صناع المجد"},{"v":"3mO7bFe06v8","t":"مدينة مليون واحد اختفت في الغابة","c":"UCrV3NuojK5X_r2W1Wt7GrgA","p":"2026-12-29T07:05:56+00:00","ch":"صناع المجد"},{"v":"iS8hSYTt_9U","t":"كيف تعرف أن هاتف شاومي يحتاج إلى تحديث؟ وكيف تقوم بتحديثه؟","c":"UC8_5CqXkZZkdnf_pah0YOww","p":"2026-12-29T00:14:58+00:00","ch":"عالم الهواتف الذكية"},{"v":"HkFJreOsRyM","t":"طريقة تركيب شريحتي SIM وكارت الميموري في هاتف Xiaomi Redmi A7 ","c":"UC8_5CqXkZZkdnf_pah0YOww","p":"2026-12-29T00:10:44+00:00","ch":"عالم الهواتف الذكية"},{"v":"3Bu0ZTemtbE","t":"طريقة تغيير اللغة في هاتف شاومي Redmi A7 خطوة بخطوة ","c":"UC8_5CqXkZZkdnf_pah0YOww","p":"2026-12-29T00:03:55+00:00","ch":"عالم الهواتف الذكية"},{"v":"fL47TXxliBU","t":"اعدادات لازم تفعلها في Magic 9 Pro Max","c":"UC7WSVd-BjfZLX1ra_gswJHQ","p":"2026-12-28T22:02:49+00:00","ch":"أدهم الغامدي | تيك فويس"},{"v":"-8Hk8Vu0MNM","t":"قلة نحاس… وجواها عفريت — الجزء الأول | صناع المجد","c":"UCrV3NuojK5X_r2W1Wt7GrgA","p":"2026-12-28T21:02:52+00:00","ch":"صناع المجد"},{"v":"GTX2g637I8Y","t":"الملك نصه حجر — الجزء التالت | حكايات المجد","c":"UCrrXrIvBT4nA2OUuxAH6eCw","p":"2026-12-28T20:53:24+00:00","ch":"حكايات المجد"},{"v":"QfWcUDtPyqk","t":"كيف يصنع هاتفك رمز التحقق كل 30 ثانية؟","c":"UCp_KQf0IH1v_3P_djZ-2f7w","p":"2026-12-28T19:42:46+00:00","ch":"أراجيك - AraGeek"},{"v":"kbhYtJ0sPjc","t":"نظرة على مواصفات هاتف Oppo Reno 17 F وهل يستحق الشراء ؟","c":"UC8_5CqXkZZkdnf_pah0YOww","p":"2026-12-28T18:29:34+00:00","ch":"عالم الهواتف الذكية"},{"v":"X3juJmns_sI","t":"HONOR Magic9 Pro Max.. عدسة احترافية تحول هاتفك إلى كاميرا سينمائية!","c":"UC5dfttydNOVPXRYc0q-g_Kg","p":"2026-12-28T18:00:40+00:00","ch":"Raqami tv رقمي "},{"v":"vdkQO7yZBEo","t":"بوابة بابل اللي لسه واقفة في متحف برلين","c":"UCrV3NuojK5X_r2W1Wt7GrgA","p":"2026-12-28T16:00:03+00:00","ch":"صناع المجد"},{"v":"lmCHjVoCrLs","t":"هل أمريكا قدرت توقف الذكاء الاصطناعي الصيني؟ 🇺🇸🇨🇳 | حقنة تقنية","c":"UC7WSVd-BjfZLX1ra_gswJHQ","p":"2026-12-28T14:00:07+00:00","ch":"أدهم الغامدي | تيك فويس"},{"v":"nlStrpTM0Cg","t":"كان صح في الفكرة… وغلط في الشكل | مدينة Z","c":"UCrV3NuojK5X_r2W1Wt7GrgA","p":"2026-12-28T13:46:34+00:00","ch":"صناع المجد"},{"v":"n3h-MtE_d4g","t":"مية واحد ماتوا وهما بيدوّروا على مدينة Z؟ | تصحيح","c":"UCrV3NuojK5X_r2W1Wt7GrgA","p":"2026-12-28T13:45:03+00:00","ch":"صناع المجد"},{"v":"z2CyaJz3px4","t":"آخر رسالة من فوسيت… وبعدها اختفى | مدينة Z","c":"UCrV3NuojK5X_r2W1Wt7GrgA","p":"2026-12-28T13:42:15+00:00","ch":"صناع المجد"},{"v":"Cqo4p5WAdqY","t":"مدينة Z: دخل الأمازون سنة ١٩٢٥… ومخرجش","c":"UCrV3NuojK5X_r2W1Wt7GrgA","p":"2026-12-28T13:22:45+00:00","ch":"صناع المجد"},{"v":"0zCP7wWBc3c","t":"فتح صندوق ومراجعة تلفزيون TCL 65P61L | شاشة 65 بوصة 4K بنظام Google TV","c":"UC3HsKtNL3RofoYU7Bi9UV-Q","p":"2026-12-28T12:47:12+00:00","ch":"تقنية عربية - Arabic technology"},{"v":"ZJ6mwG4k27E","t":"ماذا كان يبحث العالم في 2026؟ أكثر الأشياء التي تصدرت جوجل ! 🔥","c":"UC5dfttydNOVPXRYc0q-g_Kg","p":"2026-12-28T10:34:49+00:00","ch":"Raqami tv رقمي "},{"v":"-jbkLnDDwWk","t":"عُمان وزنجبار: حين حكم سلطانٌ ضفّتَي المحيط | فيلم وثائقي","c":"UCrV3NuojK5X_r2W1Wt7GrgA","p":"2026-12-28T08:00:11+00:00","ch":"صناع المجد"},{"v":"SOAXt_Wfbpw","t":"رسومات على الأرض عمرها ٢٠٠٠ سنة… مش بتتشاف غير من فوق","c":"UCrV3NuojK5X_r2W1Wt7GrgA","p":"2026-12-28T07:04:11+00:00","ch":"صناع المجد"},{"v":"v2nPgMSXaVk","t":"١٢٩ راجل دخلوا الجليد… ومفيش واحد رجع","c":"UCrV3NuojK5X_r2W1Wt7GrgA","p":"2026-12-28T07:01:37+00:00","ch":"صناع المجد"},{"v":"EGvRLAlayuQ","t":"كيفية إرسال موقعي الجغرافي الفعلي في Google Maps خطوة بخطوة ويتحدث تلقائياً عند تغيير مكانك؟","c":"UC8_5CqXkZZkdnf_pah0YOww","p":"2026-12-27T23:30:56+00:00","ch":"عالم الهواتف الذكية"},{"v":"rj9BBG2Sgbk","t":"أفضل معالج أداء مقابل السعر في 2026؟ | أستمثر ولا أرفض 🔵🔴","c":"UC4hJegNmN0gKiJMgVk3icHg","p":"2026-12-27T21:01:53+00:00","ch":"Arabhardware - عرب هاردوير"},{"v":"pdzQHujsSyA","t":"كيف تُطبع الرقائق الإلكترونية بالضوء؟","c":"UCp_KQf0IH1v_3P_djZ-2f7w","p":"2026-12-27T19:40:14+00:00","ch":"أراجيك - AraGeek"},{"v":"69q0gRCGxdk","t":"ما هو Muse في ماسنجر وواتساب؟ وما دوره وكيف يعمل ؟","c":"UC8_5CqXkZZkdnf_pah0YOww","p":"2026-12-27T18:13:58+00:00","ch":"عالم الهواتف الذكية"},{"v":"Qzdirxe_Y7E","t":"🔥 أهم أحداث التقنية في 2026، هل الذكاء الاصطناعي في الهواتف كذبة؟ والحلبة تكتمل!","c":"UC5dfttydNOVPXRYc0q-g_Kg","p":"2026-12-27T17:00:19+00:00","ch":"Raqami tv رقمي "},{"v":"KXmWsTPxPzk","t":"السمك اللي قام من الطاسة — الجزء التاني | حكايات المجد","c":"UCrrXrIvBT4nA2OUuxAH6eCw","p":"2026-12-27T16:00:34+00:00","ch":"حكايات المجد"},{"v":"ocXWhkMkqRc","t":"ابن عمي قال في المحكمة «أنا اللي زقيته»، وأنا بسكت","c":"UCrrXrIvBT4nA2OUuxAH6eCw","p":"2026-12-27T14:46:23+00:00","ch":"حكايات المجد"},{"v":"aoSINAjXlMo","t":"تصميم كربوني أنيق لأيقونات هاتف سامسونج.. طريقة التثبيت","c":"UC8_5CqXkZZkdnf_pah0YOww","p":"2026-12-27T13:38:06+00:00","ch":"عالم الهواتف الذكية"},{"v":"9gjzyOBHIds","t":"تيك توك مقلبكم وبيسحب بياناتكم 😱🤌🏻","c":"UC7WSVd-BjfZLX1ra_gswJHQ","p":"2026-12-27T11:39:08+00:00","ch":"أدهم الغامدي | تيك فويس"},{"v":"20ydHxPqLXI","t":"جعلت نفسها مجنونة حتى لا يقربها أحد | الفرس الطائر #Shorts","c":"UCrrXrIvBT4nA2OUuxAH6eCw","p":"2026-12-27T07:52:50+00:00","ch":"حكايات المجد"},{"v":"Xux2jsDvs9A","t":"جاءها في البستان وقال أنا رسول زوجك | الفرس الطائر #Shorts","c":"UCrrXrIvBT4nA2OUuxAH6eCw","p":"2026-12-27T07:51:14+00:00","ch":"حكايات المجد"},{"v":"RDs6fHiVWGE","t":"حصان من عاج وأبنوس يطير في السماء | الفرس الطائر #Shorts","c":"UCrrXrIvBT4nA2OUuxAH6eCw","p":"2026-12-27T07:49:28+00:00","ch":"حكايات المجد"},{"v":"JeOiWK-DKnc","t":"الفرس الطائر: حصان من عاج وأبنوس طار بابن الملك | حكايات المجد","c":"UCrrXrIvBT4nA2OUuxAH6eCw","p":"2026-12-27T07:45:16+00:00","ch":"حكايات المجد"},{"v":"nDvW0e8elcE","t":"كيفية تحويل أيقونات هاتف سامسونج إلى تصميم كربوني مميز باستخدام تطبيق Carbon UI و Good Lock؟","c":"UC8_5CqXkZZkdnf_pah0YOww","p":"2026-12-26T23:05:27+00:00","ch":"عالم الهواتف الذكية"},{"v":"e9MjGlX5x58","t":"كيف تسير سيارة الهيدروجين وتُخرج ماءً؟","c":"UCp_KQf0IH1v_3P_djZ-2f7w","p":"2026-12-26T19:41:59+00:00","ch":"أراجيك - AraGeek"},{"v":"3HIpuI4ONZA","t":"هاتف ببطارية 12000 مللي أمبير! تعرف على Oppo A7 Ultra 5G","c":"UC8_5CqXkZZkdnf_pah0YOww","p":"2026-12-26T18:10:02+00:00","ch":"عالم الهواتف الذكية"},{"v":"t3t2b97gOf0","t":"أفضل 10 هواتف اقتصادية لسنة 2026 🔥 هواتف قوية بسعر 150 إلى 250 دولار!","c":"UC5dfttydNOVPXRYc0q-g_Kg","p":"2026-12-26T17:28:07+00:00","ch":"Raqami tv رقمي "},{"v":"_GnUbB5ME60","t":"أغرب كارت شاشة ممكن تلاقيه دلوقتي 😳","c":"UC4hJegNmN0gKiJMgVk3icHg","p":"2026-12-26T16:07:30+00:00","ch":"Arabhardware - عرب هاردوير"},{"v":"TBW0GXRtfPE","t":"قلة نحاس… وجواها عفريت — الجزء الأول | حكايات المجد","c":"UCrrXrIvBT4nA2OUuxAH6eCw","p":"2026-12-26T16:00:04+00:00","ch":"حكايات المجد"},{"v":"oKGZl-5phqE","t":"كيف تجعل هاتف سامسونج يعزل الضوضاء أثناء المكالمات؟ بتفعيل خاصية التركيز على الصوت","c":"UC8_5CqXkZZkdnf_pah0YOww","p":"2026-12-26T14:46:58+00:00","ch":"عالم الهواتف الذكية"},{"v":"_IN8hpFN7u0","t":"لقيت أغرب كارت شاشه في السوق!! 😯","c":"UC4hJegNmN0gKiJMgVk3icHg","p":"2026-12-26T14:30:36+00:00","ch":"Arabhardware - عرب هاردوير"},{"v":"7V8sblW5Su0","t":"حليت لك مشكلة البرمجة بالذكاء الاصطناعي ✨","c":"UC7WSVd-BjfZLX1ra_gswJHQ","p":"2026-12-26T13:15:13+00:00","ch":"أدهم الغامدي | تيك فويس"},{"v":"bFATHjYq5fM","t":"الصندوق اتحرك في نص الليل | قوت القلوب #Shorts","c":"UCrrXrIvBT4nA2OUuxAH6eCw","p":"2026-12-25T22:50:38+00:00","ch":"حكايات المجد"},{"v":"c0ykplR1b0Q","t":"صندوق مقفول في السوق، ومحدش عارف فيه إيه #Shorts","c":"UCrrXrIvBT4nA2OUuxAH6eCw","p":"2026-12-25T22:50:09+00:00","ch":"حكايات المجد"},{"v":"js7zolQ3jVI","t":"لماذا تتغيّر جودة الفيديو وأنت تشاهده؟","c":"UCp_KQf0IH1v_3P_djZ-2f7w","p":"2026-12-25T19:42:16+00:00","ch":"أراجيك - AraGeek"},{"v":"B8NevIa-AB4","t":"مراجعة وفتح صندوق وضبط إعدادات راوتر Cudy LT300","c":"UC3HsKtNL3RofoYU7Bi9UV-Q","p":"2026-12-25T18:51:21+00:00","ch":"تقنية عربية - Arabic technology"},{"v":"Tf-kYWHYkN0","t":"أخذ لقطة شاشة بتمرير اليد على شاشة سامسونج","c":"UC8_5CqXkZZkdnf_pah0YOww","p":"2026-12-25T16:37:33+00:00","ch":"عالم الهواتف الذكية"},{"v":"BdzgXbHPtcI","t":"من يشحن أسرع؟ مقارنة سرعة الشحن بين Galaxy A27 و Galaxy A37","c":"UC8_5CqXkZZkdnf_pah0YOww","p":"2026-12-25T13:56:37+00:00","ch":"عالم الهواتف الذكية"},{"v":"cxvlByfD_U8","t":"سامسونج تقلد آيفون 18؟ 😱 تصميم جديد يثير الجدل!","c":"UC5dfttydNOVPXRYc0q-g_Kg","p":"2026-12-25T10:00:39+00:00","ch":"Raqami tv رقمي "},{"v":"CkSNHbaPpJA","t":"كيفية أخذ لقطة شاشة في هاتف سامسونج Galaxy بدون أزرار باستخدام راحة اليد","c":"UC8_5CqXkZZkdnf_pah0YOww","p":"2026-12-24T22:51:17+00:00","ch":"عالم الهواتف الذكية"},{"v":"2iN4dFmTzEI","t":"كيفية تفعيل نقطة الاتصال ومشاركة الإنترنت في سامسونج Galaxy A18 مع هواتف اخرى","c":"UC8_5CqXkZZkdnf_pah0YOww","p":"2026-12-24T22:41:22+00:00","ch":"عالم الهواتف الذكية"},{"v":"1AuVd3UFkfw","t":"كيف تحفظ ذاكرة RAM بياناتك؟","c":"UCp_KQf0IH1v_3P_djZ-2f7w","p":"2026-12-24T19:40:35+00:00","ch":"أراجيك - AraGeek"},{"v":"tE2iL4WhTzM","t":"صاحبك البي سي جيمر 😂","c":"UC4hJegNmN0gKiJMgVk3icHg","p":"2026-12-24T18:51:40+00:00","ch":"Arabhardware - عرب هاردوير"},{"v":"_Ji1Bw98vZY","t":"أفضل 10 هواتف متوسطة في 2026 🔥 | أقوى موبايلات بسعر 250 إلى 450 دولار","c":"UC5dfttydNOVPXRYc0q-g_Kg","p":"2026-12-24T18:15:14+00:00","ch":"Raqami tv رقمي "},{"v":"94YvQd0g1CM","t":"تشتري ايه من كروت الشاشة وسط أزمة الهاردوير الحالية 🤔 أرفض ولا أشتري؟","c":"UC4hJegNmN0gKiJMgVk3icHg","p":"2026-12-24T13:00:16+00:00","ch":"Arabhardware - عرب هاردوير"},{"v":"dvE1VHuEEUM","t":"كيف يرى جهاز الرنين المغناطيسي داخل جسمك؟","c":"UCp_KQf0IH1v_3P_djZ-2f7w","p":"2026-12-23T19:41:45+00:00","ch":"أراجيك - AraGeek"},{"v":"XYycBPF22Ew","t":"مراجعة Vivo V80 FE بعد التجربة 🔥 هل يستحق الشراء؟ مميزات وعيوب الهاتف","c":"UC5dfttydNOVPXRYc0q-g_Kg","p":"2026-12-23T17:05:30+00:00","ch":"Raqami tv رقمي "},{"v":"ERDnLuIuLZ8","t":"هل البيتكوين إلى صفر دولار؟ انهيار العملات الرقمية ومستقبل الكريبتو 🚨","c":"UC5dfttydNOVPXRYc0q-g_Kg","p":"2026-12-23T10:26:47+00:00","ch":"Raqami tv رقمي "},{"v":"MdIbAgPvXV4","t":"كيف يعمل البلوك تشين الذي يحمي البيتكوين؟","c":"UCp_KQf0IH1v_3P_djZ-2f7w","p":"2026-12-22T19:40:17+00:00","ch":"أراجيك - AraGeek"},{"v":"g8HtZO42uKY","t":"روبوتات بدل البشر؟! 🤖 ثورة الروبوتات في معرض جيتكس 2026 | PUDU GITEX","c":"UC5dfttydNOVPXRYc0q-g_Kg","p":"2026-12-22T18:00:36+00:00","ch":"Raqami tv رقمي "},{"v":"diQ47E6ODsw","t":"3 استخدامات اسطورية ل Muse ⚠️🔥","c":"UC7WSVd-BjfZLX1ra_gswJHQ","p":"2026-12-22T14:06:42+00:00","ch":"أدهم الغامدي | تيك فويس"},{"v":"ThGaaniwbu4","t":"موظفو المستقبل! روبوتات Pudu تدخل المتاجر وتغيّر شكل العمل إلى الأبد","c":"UC5dfttydNOVPXRYc0q-g_Kg","p":"2026-12-22T11:22:22+00:00","ch":"Raqami tv رقمي "},{"v":"ovtvT8nEwxw","t":"أفضل 10 هواتف رائدة في 2026 🔥 أقوى الهواتف الذكية لهذا العام!","c":"UC5dfttydNOVPXRYc0q-g_Kg","p":"2026-12-22T10:41:46+00:00","ch":"Raqami tv رقمي "},{"v":"78eCw0_wQU8","t":"كيف تخدع نظارة VR عينيك وتنقلك إلى عالم آخر؟","c":"UCp_KQf0IH1v_3P_djZ-2f7w","p":"2026-12-21T19:40:45+00:00","ch":"أراجيك - AraGeek"},{"v":"Q5KxQmbPD0Q","t":"الذكاء يكشف لنا وش كتب بوتين 😳😳🔥","c":"UC7WSVd-BjfZLX1ra_gswJHQ","p":"2026-12-21T19:10:21+00:00","ch":"أدهم الغامدي | تيك فويس"},{"v":"Mfd-ubVkDDM","t":"اعدادات وميزات لابد تفعلها في Magic 9 Pro Max","c":"UC7WSVd-BjfZLX1ra_gswJHQ","p":"2026-12-21T16:36:15+00:00","ch":"أدهم الغامدي | تيك فويس"},{"v":"aBkRz4ZQaL0","t":"🔥 هونر ماجيك 9 برو ماكس | 6 مميزات مذهلة قد تجعله من أقوى هواتف 2026!","c":"UC5dfttydNOVPXRYc0q-g_Kg","p":"2026-12-21T14:29:21+00:00","ch":"Raqami tv رقمي "},{"v":"gzQmHpfujwc","t":"وش بيسوي Muse في بياناتك ؟","c":"UC7WSVd-BjfZLX1ra_gswJHQ","p":"2026-12-21T13:09:44+00:00","ch":"أدهم الغامدي | تيك فويس"},{"v":"nz3_SiB9op8","t":"كيف يقرأ هاتفك النص داخل الصور؟","c":"UCp_KQf0IH1v_3P_djZ-2f7w","p":"2026-12-20T19:41:00+00:00","ch":"أراجيك - AraGeek"},{"v":"uG7VhWMeC0g","t":"أسوس Expertbook A7 بجودة عالية ✨","c":"UC7WSVd-BjfZLX1ra_gswJHQ","p":"2026-12-20T11:00:14+00:00","ch":"أدهم الغامدي | تيك فويس"},{"v":"sbQfRzuHOYc","t":"هل صدق Chatgpt يخليك تنسخ اي مفتاح؟ 🔑","c":"UC7WSVd-BjfZLX1ra_gswJHQ","p":"2026-12-19T19:52:27+00:00","ch":"أدهم الغامدي | تيك فويس"},{"v":"9_VqmrpgMPY","t":"كيف ترسم مكنسة الروبوت خريطة بيتك وحدها؟","c":"UCp_KQf0IH1v_3P_djZ-2f7w","p":"2026-12-19T19:39:36+00:00","ch":"أراجيك - AraGeek"},{"v":"Lw0hxnBdbFM","t":"كيف توقف الربط وتحذف Muse","c":"UC7WSVd-BjfZLX1ra_gswJHQ","p":"2026-12-19T15:36:52+00:00","ch":"أدهم الغامدي | تيك فويس"},{"v":"d-vSRnw5nwk","t":"كيف يعمل الترانزستور، المفتاح الخفي في هاتفك؟","c":"UCp_KQf0IH1v_3P_djZ-2f7w","p":"2026-12-18T19:39:40+00:00","ch":"أراجيك - AraGeek"},{"v":"o7mgLRbGFJw","t":"أهم حاجة الـ RGB 😄🔵","c":"UC4hJegNmN0gKiJMgVk3icHg","p":"2026-12-18T19:22:19+00:00","ch":"Arabhardware - عرب هاردوير"},{"v":"zP_JcaMx_sk","t":"Signature 27: جوال تصميمه مختلف من موتورولا !!","c":"UC7WSVd-BjfZLX1ra_gswJHQ","p":"2026-12-18T10:38:31+00:00","ch":"أدهم الغامدي | تيك فويس"},{"v":"2bAGHHcXXK4","t":"كيف يقرأ الماسح الباركود في لحظة؟","c":"UCp_KQf0IH1v_3P_djZ-2f7w","p":"2026-12-17T19:42:48+00:00","ch":"أراجيك - AraGeek"},{"v":"viECYXq8LOM","t":"هل الذكالي يقدر يحذف التغبيش من الصور والنصوص ؟","c":"UC7WSVd-BjfZLX1ra_gswJHQ","p":"2026-12-17T17:39:23+00:00","ch":"أدهم الغامدي | تيك فويس"},{"v":"CBFDJRCb8NI","t":"أقوى تطبيق ينتج فيديوهات الان 😳🔥","c":"UC7WSVd-BjfZLX1ra_gswJHQ","p":"2026-12-17T13:46:52+00:00","ch":"أدهم الغامدي | تيك فويس"},{"v":"1DLqb9kDvPY","t":"كيف يكتشف كاشف الدخان الحريق قبل أن تراه؟","c":"UCp_KQf0IH1v_3P_djZ-2f7w","p":"2026-12-16T19:39:15+00:00","ch":"أراجيك - AraGeek"},{"v":"G8XtihD6BGY","t":"فتح صندوق ومراجعة كاميرا Meetion CAM601 🎥 | تصوير 2K وتجربة جودة الصورة والميكروفون!","c":"UC3HsKtNL3RofoYU7Bi9UV-Q","p":"2026-12-16T19:22:13+00:00","ch":"تقنية عربية - Arabic technology"},{"v":"aPIBH3RQNEM","t":"السيارات الصينية بدأت تلقى حلول لمشاكل الناس ؟","c":"UC7WSVd-BjfZLX1ra_gswJHQ","p":"2026-12-16T17:35:35+00:00","ch":"أدهم الغامدي | تيك فويس"},{"v":"0Gc7UxqnVtQ","t":"كيف تتعلّم الآلة من أخطائها؟","c":"UCp_KQf0IH1v_3P_djZ-2f7w","p":"2026-12-15T19:40:12+00:00","ch":"أراجيك - AraGeek"},{"v":"TUUvLiBKygE","t":"قدرت أشغل الذكاء الاصطناعي من غير إنترنت ولا إشتراك؟ 🤔‼️أول تجربه لـ RTX Spark!","c":"UC4hJegNmN0gKiJMgVk3icHg","p":"2026-12-14T13:00:36+00:00","ch":"Arabhardware - عرب هاردوير"},{"v":"xv9hwQcKLQ0","t":"أفضل قطعة تسجيل وبث بدقة 4K للكونسول والبي سي AVerMedia Live Gamer EXTREME 3","c":"UC3HsKtNL3RofoYU7Bi9UV-Q","p":"2026-12-08T16:42:39+00:00","ch":"تقنية عربية - Arabic technology"},{"v":"Nof1xaTvXuc","t":"بطارية الراوتر العملاقة MAXMATE MBR 2003W 🔋 | طريقة التركيب و الاستخدام","c":"UC3HsKtNL3RofoYU7Bi9UV-Q","p":"2026-12-06T13:15:58+00:00","ch":"تقنية عربية - Arabic technology"},{"v":"dTTYSiV9jx4","t":"روكستار بتراقبك أثناء لعبك لـ #GTA6 🤫","c":"UC4hJegNmN0gKiJMgVk3icHg","p":"2026-12-03T16:21:17+00:00","ch":"Arabhardware - عرب هاردوير"},{"v":"mbkQ9ZETwUU","t":"طريقة وضع إطار اليوم الوطني السوري (عيد التحرير) في الصورة الشخصية في السوشيال ميديا","c":"UC3HsKtNL3RofoYU7Bi9UV-Q","p":"2026-12-02T19:35:39+00:00","ch":"تقنية عربية - Arabic technology"},{"v":"AgHV1z5l-nQ","t":"انقل صورة HDMI لمسافات طويلة بكابل الشبكة فقط! 🔌","c":"UC3HsKtNL3RofoYU7Bi9UV-Q","p":"2026-12-01T14:12:49+00:00","ch":"تقنية عربية - Arabic technology"},{"v":"8YH7jSupCiI","t":"ايه اللي بيندرج تحت مظلة الـ AI 🤔","c":"UC4hJegNmN0gKiJMgVk3icHg","p":"2026-11-29T17:29:54+00:00","ch":"Arabhardware - عرب هاردوير"},{"v":"aIDxwmBvg8M","t":"فيزيكس رهيبة 🤯","c":"UC4hJegNmN0gKiJMgVk3icHg","p":"2026-11-28T17:00:04+00:00","ch":"Arabhardware - عرب هاردوير"},{"v":"9tdgw7wtgKc","t":"كل حاجة بفلوس في GTA VI ؟ 😒","c":"UC4hJegNmN0gKiJMgVk3icHg","p":"2026-11-25T13:00:29+00:00","ch":"Arabhardware - عرب هاردوير"},{"v":"dl8GItsk9fw","t":"حولت موبايلي لجهاز Gaming Handheld 🤩","c":"UC4hJegNmN0gKiJMgVk3icHg","p":"2026-11-24T15:33:55+00:00","ch":"Arabhardware - عرب هاردوير"},{"v":"8BtJri7qZYk","t":"أغبي  NPC ممكن تشوفه 🙂","c":"UC4hJegNmN0gKiJMgVk3icHg","p":"2026-11-22T17:17:02+00:00","ch":"Arabhardware - عرب هاردوير"},{"v":"cfRGAa-tcOo","t":"ازاي تهرب من البوليس في GTA 6 🚨","c":"UC4hJegNmN0gKiJMgVk3icHg","p":"2026-11-19T15:00:21+00:00","ch":"Arabhardware - عرب هاردوير"},{"v":"UeKSpC6AV3g","t":"الوقت اللي ممكن تاخده في تجول خريطة #GTA6 🌴","c":"UC4hJegNmN0gKiJMgVk3icHg","p":"2026-11-19T12:57:08+00:00","ch":"Arabhardware - عرب هاردوير"},{"v":"F57sQbBkCjw","t":"طريقة الدخول إلى بيوس لابتوب GTBook G-Tab G14 وتعديل إعدادات الإقلاع","c":"UC3HsKtNL3RofoYU7Bi9UV-Q","p":"2026-11-13T18:55:02+00:00","ch":"تقنية عربية - Arabic technology"},{"v":"fEvgdwBqULg","t":"شرح إعدادات راوتر Netis NC21 بالكامل 🔥 تحويله إلى Range Extender و Access Point","c":"UC3HsKtNL3RofoYU7Bi9UV-Q","p":"2026-11-07T19:45:22+00:00","ch":"تقنية عربية - Arabic technology"},{"v":"T1zMNutNKE4","t":"حل نهائي: مشكلة عدم عمل بث الشاشة وانعكاس هاتف شاومي على التلفاز الذكي 📺","c":"UC3HsKtNL3RofoYU7Bi9UV-Q","p":"2026-10-28T19:35:11+00:00","ch":"تقنية عربية - Arabic technology"},{"v":"tX9UWefvN5c","t":"فتح صندوق راوتر Netis NC21 مواصفات وأداء مذهل بسعر اقتصادي 📡","c":"UC3HsKtNL3RofoYU7Bi9UV-Q","p":"2026-10-27T19:46:55+00:00","ch":"تقنية عربية - Arabic technology"},{"v":"5V5fsn6W23M","t":"ضبط اعدادات IPTV في راوتر TP-Link TD-W9960","c":"UC3HsKtNL3RofoYU7Bi9UV-Q","p":"2026-10-27T11:47:40+00:00","ch":"تقنية عربية - Arabic technology"},{"v":"QQLQJQFlj7Y","t":"طريقة تثبيت المكتبة الشاملة أحدث إصدار مع إضافة الكتب بكل سهولة 📚","c":"UC3HsKtNL3RofoYU7Bi9UV-Q","p":"2026-10-26T11:09:52+00:00","ch":"تقنية عربية - Arabic technology"},{"v":"Q2yALX4ss38","t":"حوّل هاتف شاومي إلى ريموت كنترول لأي تلفاز أو جهاز كهربائي! 📱🎮 | جربتها على TCL ونجحت! ✅","c":"UC3HsKtNL3RofoYU7Bi9UV-Q","p":"2026-10-24T18:51:08+00:00","ch":"تقنية عربية - Arabic technology"}]};
+
+var BRIDGE = (typeof MJD !== "undefined" && MJD) ? MJD : null;
+var LS = {
+  get:function(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+  set:function(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} },
+  del:function(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+var AR = "٠١٢٣٤٥٦٧٨٩";
+function ad(n){ return String(n).replace(/[0-9]/g,function(d){return AR[+d];}); }
+var MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+
+var S = {
+  channels: [],
+  videos: [],
+  cacheAt: 0,
+  tab: "new",
+  filter: "all",
+  q: "",
+  saved: LS.get("qanat.saved.v1", {}),
+  watched: LS.get("qanat.watched.v1", {}),
+  auto: LS.get("qanat.auto.v1", true),
+  markWatched: LS.get("qanat.mw.v1", true),
+  playing: null,
+  refreshing: false,
+  live: !!BRIDGE
+};
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function nowMs(){ return Date.now(); }
+
+function relTime(iso){
+  var t = typeof iso === "number" ? iso : Date.parse(iso);
+  if (!t) return "";
+  var diff = nowMs() - t;
+  if (diff < 0) diff = 0;
+  var m = Math.floor(diff/60000);
+  if (m < 1) return "دلوقتي";
+  if (m < 60) return "قبل " + (m===1?"دقيقة":m===2?"دقيقتين":m<=10?ad(m)+" دقايق":ad(m)+" دقيقة");
+  var h = Math.floor(m/60);
+  if (h < 24) return "قبل " + (h===1?"ساعة":h===2?"ساعتين":h<=10?ad(h)+" ساعات":ad(h)+" ساعة");
+  var d = Math.floor(h/24);
+  if (d === 1) return "امبارح";
+  if (d === 2) return "قبل يومين";
+  if (d < 7) return "قبل " + ad(d) + " أيام";
+  var dt = new Date(t);
+  var sameYear = dt.getFullYear() === new Date().getFullYear();
+  return ad(dt.getDate()) + " " + MONTHS[dt.getMonth()] + (sameYear ? "" : " " + ad(dt.getFullYear()));
+}
+function isFresh(iso){
+  var t = typeof iso === "number" ? iso : Date.parse(iso);
+  return t && (nowMs() - t) < 36*3600*1000;
+}
+function thumbOf(id){ return "https://i.ytimg.com/vi/" + id + "/mqdefault.jpg"; }
+function chanName(cid){
+  for (var i=0;i<S.channels.length;i++) if (S.channels[i].id===cid) return S.channels[i].name;
+  for (var j=0;j<SEED.channels.length;j++) if (SEED.channels[j].id===cid) return SEED.channels[j].name;
+  return "قناة";
+}
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("on"); }, 2200);
+}
+
+/* ---------- init data ---------- */
+function initChannels(){
+  var saved = LS.get("qanat.channels.v1", null);
+  if (saved && saved.length) { S.channels = saved; return; }
+  S.channels = SEED.channels.map(function(c){ return {id:c.id, name:c.name, on:true}; });
+  LS.set("qanat.channels.v1", S.channels);
+}
+function saveChannels(){ LS.set("qanat.channels.v1", S.channels); }
+
+function initVideos(){
+  var c = LS.get("qanat.cache.v1", null);
+  if (c && c.videos && c.videos.length) {
+    S.videos = c.videos; S.cacheAt = c.at || 0;
+  } else {
+    S.videos = SEED.videos.slice(); S.cacheAt = SEED.fetched_at;
+  }
+  // merge names from RSS titles
+  S.videos.forEach(function(v){ if (!v.ch) v.ch = chanName(v.c); });
+  sortVideos();
+}
+function sortVideos(){
+  S.videos.sort(function(a,b){ return (Date.parse(b.p)||0) - (Date.parse(a.p)||0); });
+}
+
+/* ---------- RSS ---------- */
+function parseRss(xml, cid, cname){
+  var out = [];
+  try{
+    var doc = new DOMParser().parseFromString(xml, "text/xml");
+    var entries = doc.getElementsByTagName("entry");
+    for (var i=0;i<entries.length;i++){
+      var e = entries[i];
+      var vid = e.getElementsByTagName("yt:videoId")[0];
+      var ti  = e.getElementsByTagName("title")[0];
+      var pu  = e.getElementsByTagName("published")[0];
+      if (!vid || !ti) continue;
+      out.push({ v: vid.textContent, t: ti.textContent, c: cid, ch: cname, p: pu ? pu.textContent : "" });
+    }
+    var chanTitle = doc.getElementsByTagName("title")[0];
+    if (chanTitle && chanTitle.textContent && chanTitle.textContent.length > 1) cname = chanTitle.textContent;
+  }catch(err){ return null; }
+  return {videos: out, name: cname};
+}
+
+var pending = 0, results = {};
+window.MJD_HTTP = function(id, ok, body){
+  pending--;
+  if (ok) results[id] = body; else results[id] = null;
+  if (pending <= 0) finishRefresh();
+};
+
+function refresh(manual){
+  if (S.refreshing) return;
+  if (!BRIDGE) {
+    if (manual) toast("نسخة الويب بتعرض آخر تحديث محفوظ. التحديث الحيّ في تطبيق الأندرويد.");
+    return;
+  }
+  var active = S.channels.filter(function(c){ return c.on; });
+  if (!active.length) { if (manual) toast("مفيش قنوات مفعّلة"); return; }
+  S.refreshing = true; pending = active.length; results = {};
+  $("btnRefresh").classList.add("busy");
+  setNet("بيحدّث…", false);
+  active.forEach(function(c){
+    try { BRIDGE.httpGet("rss:"+c.id, "https://www.youtube.com/feeds/videos.xml?channel_id="+c.id); }
+    catch(e){ pending--; }
+  });
+  setTimeout(function(){ if (S.refreshing){ pending = 0; finishRefresh(); } }, 20000);
+}
+
+function finishRefresh(){
+  if (!S.refreshing) return;
+  S.refreshing = false;
+  $("btnRefresh").classList.remove("busy");
+  var got = 0, fresh = [];
+  Object.keys(results).forEach(function(k){
+    var cid = k.replace("rss:","");
+    var body = results[k];
+    if (!body) return;
+    var ch = null;
+    for (var i=0;i<S.channels.length;i++) if (S.channels[i].id===cid) ch = S.channels[i];
+    var parsed = parseRss(body, cid, ch ? ch.name : "قناة");
+    if (!parsed || !parsed.videos.length) return;
+    got++;
+    if (ch && parsed.name && parsed.name !== ch.name) { ch.name = parsed.name; }
+    fresh = fresh.concat(parsed.videos);
+  });
+  if (got){
+    var byId = {};
+    S.videos.forEach(function(v){ byId[v.v] = v; });
+    fresh.forEach(function(v){ byId[v.v] = v; });
+    S.videos = Object.keys(byId).map(function(k){ return byId[k]; });
+    sortVideos();
+    if (S.videos.length > 400) S.videos = S.videos.slice(0,400);
+    S.cacheAt = nowMs();
+    LS.set("qanat.cache.v1", {at:S.cacheAt, videos:S.videos});
+    saveChannels();
+    renderAll();
+    setNet("متحدّث", true);
+    if (got < S.channels.filter(function(c){return c.on;}).length) toast("بعض القنوات مكتبتش — جرّب تاني بعد شوية");
+    else toast("اتحدّث: " + ad(got) + " قنوات");
+  } else {
+    setNet("مفيش نت — بتعرض المحفوظ", false);
+    if (S.videos.length) toast("مش قادر يجيب الجديد. بتعرض آخر تحديث محفوظ.");
+    renderAll();
+  }
+}
+
+/* ---------- render ---------- */
+function setNet(txt, live){
+  $("netTxt").textContent = txt;
+  $("netDot").className = "dot" + (live ? " live" : "");
+}
+function visibleVideos(){
+  var list = S.videos.filter(function(v){
+    var ch = null;
+    for (var i=0;i<S.channels.length;i++) if (S.channels[i].id===v.c) ch = S.channels[i];
+    if (ch && !ch.on) return false;
+    if (S.filter !== "all" && v.c !== S.filter) return false;
+    if (S.q && v.t.toLowerCase().indexOf(S.q.toLowerCase()) < 0) return false;
+    return true;
+  });
+  return list;
+}
+function renderHero(){
+  var list = visibleVideos();
+  if (!list.length){ $("heroSlot").innerHTML = ""; return; }
+  var v = list[0];
+  $("heroSlot").innerHTML =
+    '<div class="hero" data-id="'+esc(v.v)+'">'+
+      '<div class="hero-thumb"><img src="'+thumbOf(v.v)+'" alt="" onerror="this.style.opacity=0">'+
+        '<div class="hero-play"><i><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></i></div>'+
+      '</div>'+
+      '<div class="hero-body">'+
+        '<span class="hero-ch">'+esc(v.ch||chanName(v.c))+'</span>'+
+        '<div class="hero-t">'+esc(v.t)+'</div>'+
+        '<div class="hero-m">'+(isFresh(v.p)?'<span class="new">جديد</span>':'')+'<span>'+relTime(v.p)+'</span></div>'+
+      '</div>'+
+    '</div>';
+  $("heroSlot").querySelector(".hero").onclick = function(){ play(v); };
+}
+function renderChips(){
+  var counts = {};
+  S.videos.forEach(function(v){ if (S.channels.some(function(c){return c.id===v.c && c.on;})) counts[v.c]=(counts[v.c]||0)+1; });
+  var h = '<button class="chip'+(S.filter==="all"?" on":"")+'" data-c="all">الكل<span class="n">'+ad(S.videos.filter(function(v){return S.channels.some(function(c){return c.id===v.c&&c.on;});}).length)+'</span></button>';
+  S.channels.filter(function(c){return c.on;}).forEach(function(c){
+    h += '<button class="chip'+(S.filter===c.id?" on":"")+'" data-c="'+esc(c.id)+'">'+esc(c.name)+'<span class="n">'+ad(counts[c.id]||0)+'</span></button>';
+  });
+  $("chips").innerHTML = h;
+  Array.prototype.forEach.call($("chips").querySelectorAll(".chip"), function(b){
+    b.onclick = function(){ S.filter = b.getAttribute("data-c"); renderAll(); window.scrollTo({top:0,behavior:"smooth"}); };
+  });
+}
+function vrowHtml(v){
+  var w = S.markWatched && S.watched[v.v];
+  return '<button class="vrow'+(w?" watched":"")+'" data-id="'+esc(v.v)+'">'+
+    '<div class="th"><div class="ph"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></div>'+
+      '<img src="'+thumbOf(v.v)+'" alt="" loading="lazy" onerror="this.remove()">'+
+      (isFresh(v.p)?'<span class="badge">جديد</span>':'')+
+    '</div>'+
+    '<div class="info"><div class="tt">'+esc(v.t)+'</div>'+
+      '<div class="mt"><span class="ch">'+esc(v.ch||chanName(v.c))+'</span><span>·</span><span>'+relTime(v.p)+'</span></div>'+
+    '</div>'+
+    '<span class="kebab" data-more="'+esc(v.v)+'"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></span>'+
+  '</button>';
+}
+function bindRows(container){
+  Array.prototype.forEach.call(container.querySelectorAll(".vrow"), function(row){
+    row.onclick = function(ev){
+      var more = ev.target.closest ? ev.target.closest("[data-more]") : null;
+      var id = row.getAttribute("data-id");
+      if (more){ ev.stopPropagation(); openSheet(id); return; }
+      var v = findVideo(id); if (v) play(v);
+    };
+  });
+}
+function findVideo(id){ for (var i=0;i<S.videos.length;i++) if (S.videos[i].v===id) return S.videos[i]; return null; }
+
+function renderList(){
+  var list = visibleVideos();
+  $("listCount").textContent = ad(list.length) + " فيديو";
+  var rest = list.slice(1);
+  $("vlist").innerHTML = rest.map(vrowHtml).join("");
+  bindRows($("vlist"));
+  $("newEmpty").classList.toggle("hide", list.length > 0);
+  $("heroSlot").classList.toggle("hide", list.length === 0);
+}
+function renderChannels(){
+  $("chCount").textContent = ad(S.channels.length) + " قناة";
+  $("chlist").innerHTML = S.channels.map(function(c){
+    var n = S.videos.filter(function(v){ return v.c===c.id; }).length;
+    var nm=(c.name||"؟").trim(); var am=nm.match(/[\u0600-\u06FF]/); var initial = am ? am[0] : nm.charAt(0);
+    return '<div class="chcard" data-cid="'+esc(c.id)+'">'+
+      '<div class="av">'+esc(initial)+'</div>'+
+      '<div class="cb"><div class="cn">'+esc(c.name)+'</div><div class="cs">'+ad(n)+' فيديو في الكاش</div></div>'+
+      '<div class="sw'+(c.on?" on":"")+'" data-sw="'+esc(c.id)+'" role="switch" aria-checked="'+(c.on?"true":"false")+'"></div>'+
+    '</div>';
+  }).join("");
+  Array.prototype.forEach.call($("chlist").querySelectorAll("[data-sw]"), function(sw){
+    sw.onclick = function(ev){
+      ev.stopPropagation();
+      var id = sw.getAttribute("data-sw");
+      S.channels.forEach(function(c){ if (c.id===id) c.on = !c.on; });
+      saveChannels(); renderAll();
+    };
+  });
+  Array.prototype.forEach.call($("chlist").querySelectorAll(".chcard"), function(card){
+    card.onclick = function(){
+      S.filter = card.getAttribute("data-cid"); go("new"); renderAll();
+    };
+  });
+}
+function renderSaved(){
+  var ids = Object.keys(S.saved);
+  ids.sort(function(a,b){ return (S.saved[b].at||0) - (S.saved[a].at||0); });
+  $("savedCount").textContent = ad(ids.length) + " فيديو";
+  $("savedEmpty").classList.toggle("hide", ids.length > 0);
+  $("savedList").innerHTML = ids.map(function(id){
+    var v = S.saved[id];
+    return vrowHtml({v:id, t:v.t, c:v.c, ch:v.ch, p:v.p});
+  }).join("");
+  bindRows($("savedList"));
+  var pip = $("savedPip");
+  pip.textContent = ad(ids.length);
+  pip.classList.toggle("hide", ids.length === 0);
+}
+function renderSettings(){
+  $("swAuto").classList.toggle("on", !!S.auto);
+  $("swWatched").classList.toggle("on", !!S.markWatched);
+  $("stCache").textContent = ad(S.videos.length) + " فيديو · آخر تحديث " + (S.cacheAt ? relTime(S.cacheAt) : "—");
+  $("stSaved").textContent = ad(Object.keys(S.saved).length) + " فيديو";
+  $("updTxt").textContent = S.cacheAt ? "آخر تحديث " + relTime(S.cacheAt) : "";
+}
+function renderAll(){
+  renderChips(); renderHero(); renderList(); renderChannels(); renderSaved(); renderSettings();
+}
+
+/* ---------- player ---------- */
+function play(v){
+  S.playing = v;
+  var holder = $("plFrameHolder");
+  holder.innerHTML = '<iframe src="https://www.youtube.com/embed/'+encodeURIComponent(v.v)+
+    '?autoplay=1&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  $("plTitle").textContent = v.t;
+  $("plMeta").textContent = (v.ch || chanName(v.c)) + " · " + relTime(v.p);
+  var saved = !!S.saved[v.v];
+  var btn = $("plSave");
+  btn.classList.toggle("on", saved);
+  btn.querySelector("span").textContent = saved ? "محفوظ" : "احفظه";
+  $("player").classList.add("on");
+  if (S.markWatched){ S.watched[v.v] = nowMs(); LS.set("qanat.watched.v1", S.watched); renderList(); }
+}
+function closePlayer(){
+  $("player").classList.remove("on");
+  setTimeout(function(){ $("plFrameHolder").innerHTML = ""; }, 240);
+  S.playing = null;
+}
+function toggleSave(id){
+  if (S.saved[id]) { delete S.saved[id]; toast("اتشال من المحفوظ"); }
+  else {
+    var v = findVideo(id) || {v:id, t:"فيديو", c:"", ch:""};
+    S.saved[id] = {t:v.t, c:v.c, ch:v.ch, p:v.p, at:nowMs()};
+    toast("اتحفظ");
+  }
+  LS.set("qanat.saved.v1", S.saved);
+  renderSaved();
+  if (S.playing && S.playing.v === id){
+    var btn = $("plSave"); var on = !!S.saved[id];
+    btn.classList.toggle("on", on); btn.querySelector("span").textContent = on ? "محفوظ" : "احفظه";
+  }
+}
+
+/* ---------- sheet ---------- */
+function openSheet(id){
+  var v = findVideo(id) || S.saved[id] || {v:id,t:"",ch:""};
+  var isSaved = !!S.saved[id];
+  var url = "https://youtu.be/" + id;
+  var h = '<h3>'+esc(v.t || "خيارات")+'</h3>'+
+    '<button class="sheet-act" data-a="play"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg>شغّله هنا</button>'+
+    '<button class="sheet-act" data-a="save"><svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg>'+(isSaved?"شيله من المحفوظ":"احفظه لبعدين")+'</button>'+
+    '<button class="sheet-act" data-a="share"><svg viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M8 8l4-4 4 4"/><path d="M5 15v4h14v-4"/></svg>شارك اللينك</button>'+
+    '<button class="sheet-act" data-a="open"><svg viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-8 8"/><path d="M18 14v5H5V6h5"/></svg>افتح في يوتيوب</button>'+
+    (S.saved[id] ? '<button class="sheet-act danger" data-a="remove"><svg viewBox="0 0 24 24"><path d="M5 7h14"/><path d="M9 7V5h6v2"/><path d="M7 7l1 13h8l1-13"/></svg>امسحه من المحفوظ</button>' : '');
+  $("sheetIn").innerHTML = h;
+  $("sheet").classList.add("on");
+  Array.prototype.forEach.call($("sheetIn").querySelectorAll(".sheet-act"), function(b){
+    b.onclick = function(){
+      var a = b.getAttribute("data-a");
+      $("sheet").classList.remove("on");
+      if (a==="play"){ var vv = findVideo(id) || S.saved[id]; if (vv) play({v:id,t:vv.t,c:vv.c||"",ch:vv.ch||chanName(vv.c),p:vv.p}); }
+      else if (a==="save") toggleSave(id);
+      else if (a==="share") doShare(v.t + "\n" + url);
+      else if (a==="open") openExt(url);
+      else if (a==="remove") toggleSave(id);
+    };
+  });
+}
+$("sheet").onclick = function(e){ if (e.target === $("sheet")) $("sheet").classList.remove("on"); };
+
+function doShare(text){
+  if (BRIDGE && BRIDGE.share) { try { BRIDGE.share(text); return; } catch(e){} }
+  if (navigator.share) { navigator.share({text:text}).catch(function(){}); return; }
+  copyText(text);
+}
+function openExt(url){
+  if (BRIDGE && BRIDGE.open) { try { BRIDGE.open(url); return; } catch(e){} }
+  window.open(url, "_blank");
+}
+function copyText(t){
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t); toast("اتنسخ اللينك"); return; }
+  } catch(e){}
+  var ta = document.createElement("textarea");
+  ta.value = t; document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); toast("اتنسخ اللينك"); } catch(e){ toast("مش قادر ينسخ"); }
+  document.body.removeChild(ta);
+}
+
+/* ---------- nav ---------- */
+function go(tab){
+  S.tab = tab;
+  ["new","channels","saved","settings"].forEach(function(t){
+    $("scr-"+t).classList.toggle("hide", t !== tab);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".nav button"), function(b){
+    b.classList.toggle("on", b.getAttribute("data-tab") === tab);
+  });
+  window.scrollTo({top:0});
+}
+Array.prototype.forEach.call(document.querySelectorAll(".nav button"), function(b){
+  b.onclick = function(){ go(b.getAttribute("data-tab")); };
+});
+
+/* ---------- events ---------- */
+$("btnRefresh").onclick = function(){ refresh(true); };
+$("btnSearch").onclick = function(){
+  var w = $("searchWrap");
+  var showing = !w.classList.contains("hide");
+  w.classList.toggle("hide", showing);
+  if (!showing) setTimeout(function(){ $("searchInput").focus(); }, 60);
+  else { $("searchInput").value = ""; S.q = ""; renderAll(); }
+};
+$("searchInput").oninput = function(){ S.q = this.value.trim(); renderAll(); };
+$("btnClearSearch").onclick = function(){ $("searchInput").value=""; S.q=""; renderAll(); };
+$("plClose").onclick = closePlayer;
+$("plSave").onclick = function(){ if (S.playing) toggleSave(S.playing.v); };
+$("plShare").onclick = function(){ if (S.playing) doShare(S.playing.t + "\nhttps://youtu.be/" + S.playing.v); };
+$("plOpen").onclick = function(){ if (S.playing) openExt("https://youtu.be/" + S.playing.v); };
+
+$("swAuto").onclick = function(){ S.auto = !S.auto; LS.set("qanat.auto.v1", S.auto); renderSettings(); };
+$("swWatched").onclick = function(){ S.markWatched = !S.markWatched; LS.set("qanat.mw.v1", S.markWatched); renderSettings(); renderList(); };
+$("btnClearCache").onclick = function(){
+  LS.del("qanat.cache.v1"); S.videos = SEED.videos.slice(); S.cacheAt = SEED.fetched_at; renderAll(); toast("اتمسح الكاش");
+};
+$("btnClearSaved").onclick = function(){ S.saved = {}; LS.set("qanat.saved.v1", {}); renderSaved(); renderSettings(); toast("اتمسح المحفوظ"); };
+
+function extractChannelId(s){
+  s = (s||"").trim();
+  var m = s.match(/UC[A-Za-z0-9_-]{22}/);
+  if (m) return m[0];
+  return null;
+}
+$("btnAdd").onclick = function(){
+  var id = extractChannelId($("addInput").value);
+  if (!id){ toast("الصق لينك قناة أو ID بيبدأ بـ UC"); return; }
+  if (S.channels.some(function(c){ return c.id===id; })){ toast("القناة مضافة بالفعل"); return; }
+  S.channels.push({id:id, name:"قناة جديدة", on:true});
+  saveChannels(); $("addInput").value = "";
+  renderAll();
+  if (BRIDGE){
+    pending = 1; S.refreshing = true; results = {};
+    $("btnRefresh").classList.add("busy");
+    BRIDGE.httpGet("rss:"+id, "https://www.youtube.com/feeds/videos.xml?channel_id="+id);
+    setTimeout(function(){ if (S.refreshing){ pending = 0; finishRefresh(); } }, 20000);
+    toast("بنجيب فيديوهات القناة…");
+  } else {
+    toast("اتضافت — التحديث الحيّ في التطبيق");
+  }
+};
+
+/* ---------- back button ---------- */
+window.MJD_BACK = function(){
+  if ($("sheet").classList.contains("on")) { $("sheet").classList.remove("on"); return true; }
+  if ($("player").classList.contains("on")) { closePlayer(); return true; }
+  if (S.tab !== "new") { go("new"); return true; }
+  return false;
+};
+
+/* ---------- boot ---------- */
+(function boot(){
+  initChannels(); initVideos();
+  if (BRIDGE && BRIDGE.info){
+    try {
+      var inf = JSON.parse(BRIDGE.info());
+      if (inf.version) $("verTxt").textContent = ad(inf.version);
+    } catch(e){}
+  }
+  $("brandSub").textContent = S.live ? "آخر الفيديوهات من قنواتك" : "نسخة الويب — آخر تحديث محفوظ";
+  renderAll();
+  setNet(S.live ? "جاهز" : "نسخة ويب", S.live);
+  if (!S.live && !document.getElementById("webBanner")){
+    var b = document.createElement("div");
+    b.id = "webBanner"; b.className = "banner"; b.style.margin = "2px 0 8px";
+    b.innerHTML = '<span>ℹ️</span><span><b>نسخة الويب:</b> بتعرض آخر تحديث محفوظ من القنوات. التحديث اللحظي وفتح الفيديو جوه التطبيق في نسخة الأندرويد.</span>';
+    $("scr-new").insertBefore(b, $("scr-new").firstChild);
+  }
+  if (S.auto && S.live && (nowMs() - S.cacheAt > 15*60*1000)) refresh(false);
+})();
+</script>
+</body>
+</html>
