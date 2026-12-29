@@ -40,6 +40,11 @@
   background:rgba(5,10,24,.66);border:1px solid rgba(103,232,249,.3);color:#bfe9f5;margin-bottom:8px}
 .hero-news h2{font-size:18px;line-height:1.5;margin:0 0 6px;color:#f2f8ff}
 .hn-meta{font-size:11.5px;color:#a9c2d8;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.hero-news.noimg{border-color:rgba(255,255,255,.1)}
+.hero-news.noimg .scrim{background:linear-gradient(160deg,rgba(34,211,238,.16),rgba(124,58,237,.2) 60%,rgba(5,10,24,.9))}
+.hero-news.noimg img{display:none}
+.hero-news.noimg .hn-body{position:relative;padding-top:22px}
+.ncard.nothumb{padding:14px 13px}
 .ncard{display:flex;gap:11px;align-items:stretch;width:100%;text-align:start;padding:10px;border-radius:var(--r-md);
   background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);margin-bottom:9px;color:inherit;font:inherit;cursor:pointer}
 .ncard:active{transform:scale(.99);border-color:rgba(103,232,249,.3)}
@@ -118,7 +123,12 @@ function parseRSS(xml,cat,src){
   doc.querySelectorAll('item').forEach(it=>{
     const g=t=>{const e=it.querySelector(t); return e?e.textContent.trim():'';};
     const title=g('title'), link=g('link'); if(!title||!link) return;
-    out.push({title,link,pub:g('pubDate'),source:g('source')||src||'',cat});
+    let img='';
+    const mc=it.querySelector('content[url]')||it.querySelector('thumbnail[url]');
+    if(mc) img=mc.getAttribute('url')||'';
+    if(!img){ const en=it.querySelector('enclosure'); if(en&&/^image/i.test(en.getAttribute('type')||'')) img=en.getAttribute('url')||''; }
+    if(!img){ const de=it.querySelector('description'); if(de){ const m=de.textContent.match(/<img[^>]+src=["']([^"']+)["']/i); if(m) img=m[1]; } }
+    out.push({title,link,pub:g('pubDate'),source:g('source')||src||'',cat,img});
   });
   return out;
 }
@@ -141,10 +151,11 @@ function updLine(){
   return (d?'آخر تحديث '+t+' · ':'')+ar(ITEMS.length)+' خبر';
 }
 function row(it,i){
-  return `<button class="ncard" data-art="${i}">
-    <span class="nthumb"><img src="${catImg(it.cat)}" alt=""><span>${esc(it.cat||'عام')}</span></span>
+  const im=it.img?`<span class="nthumb"><img src="${esc(it.img)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>`:'';
+  return `<button class="ncard${it.img?'':' nothumb'}" data-art="${i}">
+    ${im}
     <span class="grow"><h3>${esc(it.title)}</h3>
-      <span class="nmeta"><span class="srcb">${esc(it.source||'مصدر')}</span><span>${relTime(it.pub)}</span>
+      <span class="nmeta"><span class="srcb">${esc(it.source||'مصدر')}</span><span>${esc(it.cat||'عام')}</span><span>${relTime(it.pub)}</span>
       ${isSaved(it)?'<span>· محفوظ</span>':''}</span></span></button>`;
 }
 function bindRows(el){ el.querySelectorAll('[data-art]').forEach(b=>b.onclick=()=>go('article/'+b.dataset.art)); }
@@ -156,11 +167,11 @@ views.home=(el)=>{
   const list=f==='الكل'?ITEMS:ITEMS.filter(i=>i.cat===f);
   const top=list[0], rest=list.slice(1,60);
   el.innerHTML=`
-  ${top?`<div class="hero-news reveal" data-hero="0">
-    <img src="${catImg(top.cat)}" alt="">
+  ${top?`<div class="hero-news${top.img?'':' noimg'} reveal" data-hero="0">
+    ${top.img?`<img src="${esc(top.img)}" alt="">`:''}
     <div class="scrim"></div>
     <div class="hn-body">
-      <span class="tag">${IC('news',12)} ${esc(top.cat||'عام')} · أهم خبر</span>
+      <span class="tag">${IC('news',12)} ${esc(top.cat||'عام')} · أحدث خبر</span>
       <h2>${esc(top.title)}</h2>
       <div class="hn-meta"><span class="srcb">${esc(top.source||'مصدر')}</span><span>${relTime(top.pub)}</span></div>
     </div></div>`:''}
@@ -191,7 +202,7 @@ views.article=(el,rest)=>{
   if(!it){ el.innerHTML=`<div class="empty soft"><div class="big">${IC('info',30)}</div>الخبر مش موجود<br><span class="tiny">يمكن القائمة اتحدّثت</span></div>`; return; }
   const sv=isSaved(it);
   el.innerHTML=`
-  <div class="art-band reveal"><img src="${catImg(it.cat)}" alt=""><div class="lbl">${esc(it.cat||'عام')}</div></div>
+  ${it.img?`<div class="art-band reveal"><img src="${esc(it.img)}" alt=""><div class="lbl">${esc(it.source||'')}</div></div>`:''}
   <div class="meta" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px">
     <span class="srcb">${esc(it.source||'مصدر')}</span><span class="chip">${relTime(it.pub)}</span></div>
   <h1 class="art-title">${esc(it.title)}</h1>
