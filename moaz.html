@@ -74,6 +74,13 @@
 .formrow input{width:100%}
 .del{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.3);color:#fca5a5;border-radius:10px;cursor:pointer}
 
+.empty.soft{position:relative;overflow:hidden;border-radius:var(--r-lg);padding:34px 18px;
+  background:radial-gradient(120% 90% at 20% 0%,rgba(34,211,238,.14),transparent 60%),
+             radial-gradient(120% 90% at 100% 100%,rgba(168,85,247,.16),transparent 62%),
+             linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.09)}
+.pcard.setup .pcard-img{height:210px}
+
 </style>
 </head>
 <body>
@@ -88,6 +95,7 @@ const P=()=>Object.assign({},DEF,store.get('profile',{}));
 const digits=n=>String(n||'').replace(/[^\d]/g,'');
 const filled=v=>!!String(v||'').trim();
 const saveP=o=>{store.set('profile',Object.assign(P(),o));syncBrand();};
+const ready=()=>{const s=store.get('profile',null);return !!(s&&(String(s.role||'').trim()||String(s.phone||'').trim()||String(s.city||'').trim()));};
 
 function syncBrand(){
   const p=P(); const nm=p.name||'معاذ سليم';
@@ -130,7 +138,7 @@ views.home=(el)=>{
     <div class="pcard-body">
       <div class="pavatar">${esc((p.name||'م').trim().charAt(0))}</div>
       <h1>${esc(p.name||'بطاقة رقمية')}</h1>
-      <p class="prole">${p.role?esc(p.role):'الصفة/المجال لسه مش متضاف — ضيفه من «تعديل»'}</p>
+      ${p.role?`<p class="prole">${esc(p.role)}</p>`:''}
       ${p.city?`<span class="pchip">${IC('pin',13)} ${esc(p.city)}</span>`:''}
     </div>
   </section>
@@ -181,7 +189,8 @@ views.links=(el)=>{
   ${L.length?L.map((l,i)=>`<button class="lk" data-lk="${i}">
       <span class="lk-ic">${IC('ext',17)}</span>
       <span class="grow"><b>${esc(l.label||'رابط')}</b><small>${esc(l.url)}</small></span>${IC('chev',16)}</button>`).join('')
-    :`<div class="empty"><div class="big">${IC('share',34)}</div>مفيش روابط بعد<br><span class="tiny">ضيف لينكاتك من «تعديل»</span></div>`}
+    :`<div class="empty soft"><div class="big">${IC('share',34)}</div>مفيش روابط بعد<br><span class="tiny">ضيف لينكاتك من «تعديل» — فيسبوك، واتساب، يوتيوب…</span>
+        <div style="margin-top:12px"><button class="btn sm" data-go="edit">${IC('plus',16)} ضيف رابط</button></div></div>`}
   </div>
   <button class="btn ghost block" data-go="edit">${IC('plus',17)} ضيف رابط</button>`;
   el.querySelectorAll('[data-lk]').forEach(b=>b.onclick=()=>openLink(+b.dataset.lk));
@@ -258,6 +267,37 @@ views.edit=(el)=>{
   draw();
 };
 
+views.setup=(el)=>{
+  const p=P();
+  el.innerHTML=`
+  <section class="pcard setup reveal">
+    <img class="pcard-img" src="${IMG.hero}" alt="">
+    <div class="pcard-scrim"></div>
+    <div class="pcard-body">
+      <div class="pavatar">${esc((p.name||'م').trim().charAt(0))}</div>
+      <h1>اعمل بطاقتك</h1>
+      <p class="prole">دقيقة واحدة — الاسم، المجال، ورقم واحد للتواصل. البطاقة بتتحفظ على جهازك.</p>
+    </div>
+  </section>
+  <div class="card">
+    <div class="field"><label>الاسم</label><div class="input-wrap"><input id="sName" value="${esc(p.name)}" placeholder="اسمك"></div></div>
+    <div class="field"><label>الصفة / المجال</label><div class="input-wrap"><input id="sRole" value="${esc(p.role)}" placeholder="مثال: مصمم جرافيك"></div></div>
+    <div class="field"><label>المدينة</label><div class="input-wrap"><input id="sCity" value="${esc(p.city)}" placeholder="طنطا"></div></div>
+    <div class="field"><label>موبايل</label><div class="input-wrap"><input id="sPhone" inputmode="tel" value="${esc(p.phone)}" placeholder="01xxxxxxxxx"></div></div>
+    <div class="field"><label>واتساب (لو مختلف)</label><div class="input-wrap"><input id="sWa" inputmode="tel" value="${esc(p.wa)}" placeholder="اختياري"></div></div>
+  </div>
+  <button class="btn block" id="mkCard">${IC('check',17)} اعمل البطاقة</button>
+  <div class="tiny" style="text-align:center;margin-top:10px">تقدر تضيف النبذة والروابط والإيميل بعدين من «تعديل».</div>`;
+  $('#mkCard').onclick=()=>{
+    const name=$('#sName').value.trim(), role=$('#sRole').value.trim(), city=$('#sCity').value.trim(),
+          phone=$('#sPhone').value.trim(), wa=$('#sWa').value.trim();
+    if(!name){ toast('اكتب الاسم الأول'); return; }
+    if(!role&&!phone){ toast('ضيف المجال أو رقم الموبايل'); return; }
+    saveP({name,role,city,phone,wa});
+    toast('بطاقتك جاهزة'); go('home');
+  };
+};
+
 /* ---- boot ---- */
 UI.shell({
   brand:{name:'معاذ سليم',sub:'بطاقة رقمية',mark:'م',go:'home'},
@@ -265,8 +305,8 @@ UI.shell({
   nav:[{go:'home',ic:'grid',label:'البطاقة'},{go:'about',ic:'users',label:'نبذة'},{go:'links',ic:'share',label:'روابط'},{go:'contact',ic:'phone',label:'تواصل'},{go:'edit',ic:'edit',label:'تعديل'}],
   boot:{name:'معاذ سليم',mark:'م'}
 });
-UI.start({views,def:'home',depths:{home:0,about:1,links:1,contact:1,edit:1},
-  subtitles:{home:'البطاقة',about:'نبذة',links:'روابطي',contact:'تواصل',edit:'تعديل'}});
+UI.start({views,def:ready()?'home':'setup',depths:{setup:0,home:0,about:1,links:1,contact:1,edit:1},
+  subtitles:{setup:'إعداد البطاقة',home:'البطاقة',about:'نبذة',links:'روابطي',contact:'تواصل',edit:'تعديل'}});
 syncBrand();
 
 </script>
