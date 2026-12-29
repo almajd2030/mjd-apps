@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<meta name="color-scheme" content="dark">
+<title>عربية محمود</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23070b14'/%3E%3Ccircle cx='13' cy='27' r='4' fill='%23a78bfa'/%3E%3Ccircle cx='27' cy='27' r='4' fill='%23a78bfa'/%3E%3Crect x='7' y='17' width='26' height='7' rx='3' fill='%2367e8f9'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#070b14; --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.075);
+  --line:rgba(120,200,255,.14); --line2:rgba(120,200,255,.28);
+  --cyan:#22d3ee; --cyan2:#67e8f9; --purple:#a78bfa;
+  --text:#e9f0f9; --muted:#93a6bf; --muted2:#6b7f99;
+  --ok:#34d399; --warn:#fbbf24; --bad:#f87171;
+  --nav:calc(66px + env(safe-area-inset-bottom));
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(90% 44% at 50% -8%, rgba(34,211,238,.12), rgba(7,11,20,0) 60%),
+    radial-gradient(80% 40% at 95% 104%, rgba(139,92,246,.14), rgba(7,11,20,0) 58%),
+    var(--bg);
+  color:var(--text);
+  font-family:"Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  font-size:16px; line-height:1.65; min-height:100vh;
+  padding-bottom:calc(var(--nav) + 14px); overflow-x:hidden;
+}
+h1,h2,h3,p,ul,li{margin:0;padding:0}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font-family:inherit}
+.hide{display:none !important}
+.wrap{max-width:620px;margin:0 auto;padding:0 14px}
+
+.top{position:sticky;top:0;z-index:30;padding:10px 0 8px;
+  background:linear-gradient(180deg,rgba(7,11,20,.96),rgba(7,11,20,.8) 70%,rgba(7,11,20,0));
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.top-in{display:flex;align-items:center;gap:10px}
+.mark{width:36px;height:36px;flex:0 0 36px;display:block;filter:drop-shadow(0 2px 8px rgba(34,211,238,.32))}
+.brand{flex:1;min-width:0}
+.brand b{display:block;font-size:19px;font-weight:800}
+.brand span{display:block;font-size:11.5px;color:var(--muted2);margin-top:-2px}
+.iconbtn{width:40px;height:40px;flex:0 0 40px;border-radius:13px;display:grid;place-items:center;
+  background:var(--panel);border:1px solid var(--line);color:var(--text)}
+.iconbtn:active{transform:scale(.96)}
+
+/* car hero */
+.carhero{border-radius:20px;padding:16px;border:1px solid var(--line);
+  background:linear-gradient(150deg,rgba(34,211,238,.10),rgba(139,92,246,.09) 60%,rgba(255,255,255,.03));
+  box-shadow:0 24px 50px -34px #000;position:relative;overflow:hidden}
+.carhero:after{content:"";position:absolute;left:-30px;bottom:-50px;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle,rgba(34,211,238,.22),transparent 70%)}
+.ch-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ch-name{font-size:17px;font-weight:800}
+.ch-sub{font-size:11.5px;color:var(--muted)}
+.ch-odo{margin-top:6px;display:flex;align-items:flex-end;gap:8px}
+.ch-odo b{font-size:34px;font-weight:800;line-height:1;letter-spacing:-1px;font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#eafcff,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ch-odo span{font-size:12px;color:var(--muted2);padding-bottom:3px}
+.ch-act{display:flex;gap:8px;margin-top:12px;position:relative;z-index:2}
+.btn{height:44px;padding:0 15px;border-radius:12px;font-size:13.5px;font-weight:700;
+  background:linear-gradient(180deg,rgba(34,211,238,.92),rgba(14,165,183,.95));color:#04222a;
+  box-shadow:0 12px 24px -16px rgba(34,211,238,.9);display:inline-flex;align-items:center;gap:7px;justify-content:center}
+.btn.ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--text);box-shadow:none}
+.btn.wide{width:100%}
+.btn:active{transform:scale(.98)}
+
+.sec-h{display:flex;align-items:center;justify-content:space-between;margin:16px 2px 8px}
+.sec-h h2{font-size:15px;font-weight:800}
+.sec-h .cnt{font-size:12px;color:var(--muted2)}
+
+/* status cards */
+.item{border-radius:16px;background:var(--panel);border:1px solid rgba(255,255,255,.055);
+  padding:12px 13px;margin-bottom:8px;display:flex;gap:11px;align-items:center}
+.item .ic{width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:grid;place-items:center;
+  background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.22);color:var(--cyan)}
+.item .ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.item .ib{flex:1;min-width:0}
+.item .in{font-size:14px;font-weight:700}
+.item .is{font-size:11.5px;color:var(--muted2);margin-top:2px}
+.item .iv{font-size:12.5px;font-weight:700;white-space:nowrap}
+.item.late .ic{background:rgba(248,113,113,.12);border-color:rgba(248,113,113,.3);color:var(--bad)}
+.item.late .iv{color:var(--bad)}
+.item.soon .ic{background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.3);color:var(--warn)}
+.item.soon .iv{color:var(--warn)}
+.item.ok .iv{color:var(--ok)}
+.item.new .iv{color:var(--muted2)}
+.item.new .bar i{background:rgba(147,166,191,.5)}
+.bar{height:5px;border-radius:4px;background:rgba(255,255,255,.08);margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--cyan),var(--purple))}
+.item.late .bar i{background:linear-gradient(90deg,#f87171,#fca5a5)}
+.item.soon .bar i{background:linear-gradient(90deg,#fbbf24,#fde68a)}
+
+.card{border-radius:18px;background:var(--panel);border:1px solid rgba(255,255,255,.055);padding:14px;margin-top:10px}
+.card h3{font-size:14px;font-weight:800;margin-bottom:6px}
+.card p{font-size:12.5px;color:var(--muted2);line-height:1.85}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0}
+.row+.row{border-top:1px solid rgba(255,255,255,.05)}
+.row .lbl{font-size:13.5px;font-weight:600}
+.row .sub{font-size:11.5px;color:var(--muted2);margin-top:1px}
+
+.field{display:flex;gap:8px;margin-top:10px}
+.field input,.field select,.field textarea{flex:1;min-width:0;height:46px;border-radius:13px;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--text);padding:0 13px;font-size:14px;outline:none}
+.field textarea{height:auto;padding:12px 13px;min-height:70px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(34,211,238,.55);box-shadow:0 0 0 3px rgba(34,211,238,.1)}
+.field input::placeholder{color:var(--muted2)}
+label.fl{display:block;font-size:12px;color:var(--muted2);margin:12px 2px 4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid2 .field{margin-top:0}
+
+.big{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.kpi{border-radius:16px;background:var(--panel);border:1px solid rgba(255,255,255,.055);padding:13px}
+.kpi b{display:block;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--cyan2)}
+.kpi span{display:block;font-size:11.5px;color:var(--muted2);margin-top:3px}
+
+.log{border-radius:14px;background:var(--panel);border:1px solid rgba(255,255,255,.05);padding:11px 12px;margin-bottom:7px}
+.log .lt{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.log .ln{font-size:13.5px;font-weight:700}
+.log .lm{font-size:11.5px;color:var(--muted2);margin-top:3px}
+.log .lc{font-size:13px;font-weight:700;color:var(--cyan2);white-space:nowrap}
+
+.empty{padding:28px 18px;text-align:center;border-radius:18px;background:var(--panel);
+  border:1px dashed rgba(120,200,255,.2);margin-top:10px}
+.empty .ic{width:50px;height:50px;margin:0 auto 10px;border-radius:16px;display:grid;place-items:center;
+  background:rgba(34,211,238,.09);border:1px solid rgba(34,211,238,.24);color:var(--cyan)}
+.empty h3{font-size:15px;font-weight:800;margin-bottom:5px}
+.empty p{font-size:12.5px;color:var(--muted2);line-height:1.8}
+
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;height:var(--nav);
+  padding:8px 8px calc(8px + env(safe-area-inset-bottom));
+  background:rgba(8,13,23,.95);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border-top:1px solid rgba(120,200,255,.12);display:flex;gap:2px}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  color:var(--muted2);font-size:10px;font-weight:700;border-radius:13px;position:relative}
+.nav button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nav button.on{color:var(--cyan)}
+.nav button.on:before{content:"";position:absolute;top:0;width:24px;height:3px;border-radius:0 0 4px 4px;
+  background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+
+.toast{position:fixed;left:50%;bottom:calc(var(--nav) + 18px);transform:translate(-50%,14px);
+  background:rgba(12,20,34,.97);border:1px solid var(--line2);color:var(--text);
+  padding:9px 16px;border-radius:12px;font-size:13px;font-weight:600;z-index:80;
+  opacity:0;pointer-events:none;transition:.2s;max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.sheet{position:fixed;inset:0;z-index:70;background:rgba(4,7,13,.62);display:none}
+.sheet.on{display:block}
+.sheet-in{position:absolute;left:0;right:0;bottom:0;background:#0b1322;border-radius:22px 22px 0 0;
+  border-top:1px solid var(--line2);padding:16px 16px calc(18px + env(safe-area-inset-bottom));
+  max-height:86vh;overflow-y:auto;animation:up .22s ease}
+@keyframes up{from{transform:translateY(20px);opacity:.6}to{transform:none;opacity:1}}
+.sheet-in h3{font-size:16px;font-weight:800;margin-bottom:4px}
+.sheet-in .sh-sub{font-size:12px;color:var(--muted2);margin-bottom:6px}
+.hint{font-size:11.5px;color:var(--muted2);line-height:1.85;margin-top:8px}
+.src{font-size:11px;color:var(--muted2);margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.06);line-height:1.9}
+.src b{color:var(--muted)}
+.chiprow{display:flex;gap:7px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.chiprow::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;height:34px;padding:0 12px;border-radius:999px;background:var(--panel);
+  border:1px solid var(--line);color:var(--muted);font-size:12.5px;font-weight:600;white-space:nowrap}
+.chip.on{background:rgba(34,211,238,.13);border-color:rgba(34,211,238,.45);color:#dffbff}
+.place{display:flex;gap:10px;align-items:center;padding:11px 12px;border-radius:14px;
+  background:var(--panel);border:1px solid rgba(255,255,255,.05);margin-bottom:7px;text-align:right;width:100%}
+.place .pi{width:34px;height:34px;flex:0 0 34px;border-radius:11px;display:grid;place-items:center;
+  background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.28);color:var(--purple);font-size:15px}
+.place .pb{flex:1;min-width:0}
+.place .pn{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.place .pd{font-size:11.5px;color:var(--muted2);margin-top:2px}
+.place .pk{font-size:12px;font-weight:700;color:var(--cyan2);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap top-in">
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+      <defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#0d1c30"/><stop offset="1" stop-color="#0a1424"/></linearGradient></defs>
+      <rect x="1" y="1" width="38" height="38" rx="12" fill="url(#mg)" stroke="rgba(120,200,255,.3)" stroke-width="1.2"/>
+      <rect x="7" y="16" width="26" height="8" rx="4" fill="none" stroke="#67e8f9" stroke-width="2"/>
+      <path d="M12 16c1.5-4 4.5-5 8-5s6.5 1 8 5" fill="none" stroke="#67e8f9" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="13" cy="27" r="3.4" fill="#a78bfa"/><circle cx="27" cy="27" r="3.4" fill="#a78bfa"/>
+    </svg>
+    <div class="brand">
+      <b>عربية محمود</b>
+      <span id="brandSub">صيانة وحسابات عربيتك</span>
+    </div>
+    <button class="iconbtn" id="btnAddQuick" aria-label="ضيف">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- الرئيسية -->
+  <section id="scr-home">
+    <div id="heroSlot"></div>
+    <div id="dueWrap"></div>
+    <div class="sec-h"><h2>الجاي</h2><span class="cnt" id="nextCnt"></span></div>
+    <div id="nextList"></div>
+    <div class="card">
+      <h3>أرقام سريعة</h3>
+      <div class="big" id="kpis"></div>
+    </div>
+  </section>
+
+  <!-- الصيانة -->
+  <section id="scr-maint" class="hide">
+    <div class="sec-h"><h2>جدول الصيانة</h2><span class="cnt" id="maintCnt"></span></div>
+    <div id="maintList"></div>
+    <div class="card">
+      <h3>السجل</h3>
+      <p>كل صيانة بتسجلها بتحدّث حالة البند وبتحسب استهلاكك.</p>
+      <div id="logList" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <!-- الحسابات -->
+  <section id="scr-money" class="hide">
+    <div class="sec-h"><h2>حسابات البنزين</h2><span class="cnt" id="fuelCnt"></span></div>
+    <div id="fuelKpis"></div>
+    <div id="fuelList"></div>
+    <div class="card">
+      <h3>إزاي بنحسب؟</h3>
+      <p>الاستهلاك = لترات ÷ المسافة × ١٠٠. تكلفة الكيلو = الفلوس ÷ المسافة. بنحسب المسافة من فرق العداد بين التعبئة واللي قبلها، فسجّل العداد مع كل تعبئة.</p>
+    </div>
+  </section>
+
+  <!-- القريب -->
+  <section id="scr-near" class="hide">
+    <div class="sec-h"><h2>قريب منك</h2><span class="cnt" id="nearCnt"></span></div>
+    <div class="chiprow" id="nearChips"></div>
+    <div id="nearList"></div>
+    <div class="src">البيانات من خرايط OpenStreetMap المفتوحة — مش كل المحطات مسجّلة عليها، والمسافة على الهوا مش على الطريق.</div>
+  </section>
+
+  <!-- الإعدادات -->
+  <section id="scr-set" class="hide">
+    <div class="sec-h"><h2>الإعدادات</h2></div>
+    <div id="setCar"></div>
+    <div class="card">
+      <h3>عداد العربية</h3>
+      <p>حدّث العداد كل ما تمشي مسافة كبيرة، عشان الحسابات تفضل صح.</p>
+      <div class="field">
+        <input id="odoInput" type="number" inputmode="numeric" placeholder="العداد الحالي بالكيلو">
+        <button class="btn" id="btnSaveOdo">حفظ</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>البيانات</h3>
+      <div class="row">
+        <div><div class="lbl">نسخة احتياطية</div><div class="sub">انسخ كل بياناتك كنص</div></div>
+        <button class="btn ghost" id="btnExport" style="height:38px;padding:0 12px;font-size:12.5px">نسخ</button>
+      </div>
+      <div class="row">
+        <div><div class="lbl">مسح كل البيانات</div><div class="sub">بيمسح العربية والصيانة والبنزين</div></div>
+        <button class="btn ghost" id="btnReset" style="height:38px;padding:0 12px;font-size:12.5px;color:#ffb4ae">مسح</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>عن التطبيق</h3>
+      <p>عربية محمود بيحسب لك المستحق من الصيانة على العداد والتاريخ، وبيسجل مصاريف البنزين، وبيوريك أقرب خدمات حواليك.</p>
+      <p style="margin-top:8px">كل الحسابات بتتم على تليفونك، مفيش سيرفر ومفيش حساب.</p>
+      <div class="src">مواعيد الصيانة الافتراضية إرشادية عامة للسوق المصري وممكن تختلف حسب الكتالوج ونوع الزيت والاستخدام — <b>كتالوج عربيتك هو المرجع</b>، وتقدر تعدّل كل بند بنفسك.</div>
+      <div class="src" style="border:0;padding-top:4px">الإصدار <b id="verTxt">١.٠</b></div>
+    </div>
+  </section>
+</div>
+
+<nav class="nav">
+  <button data-tab="home" class="on">
+    <svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v9H4z"/></svg><span>الرئيسية</span>
+  </button>
+  <button data-tab="maint">
+    <svg viewBox="0 0 24 24"><path d="M14.5 6.5a3.5 3.5 0 0 0 4.6 4.6L21 13l-8 8-1.9-1.9a3.5 3.5 0 0 1-4.6-4.6"/><path d="M3 6l3-3 3 3-3 3z"/></svg><span>الصيانة</span>
+  </button>
+  <button data-tab="money">
+    <svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-6M22 19H2"/></svg><span>الحسابات</span>
+  </button>
+  <button data-tab="near">
+    <svg viewBox="0 0 24 24"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>القريب</span>
+  </button>
+  <button data-tab="set">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span>الإعدادات</span>
+  </button>
+</nav>
+
+<div class="sheet" id="sheet"><div class="sheet-in" id="sheetIn"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+var BRIDGE = (typeof MJD !== "undefined" && MJD) ? MJD : null;
+var AR="٠١٢٣٤٥٦٧٨٩";
+function ad(n){ return String(n==null?"":n).replace(/[0-9]/g,function(d){return AR[+d];}); }
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function nf(n){ if(n==null||isNaN(n)) return "—"; var r=Math.round(n*10)/10; return ad(String(r).replace(/\.0$/,"")); }
+function money(n){ if(n==null||isNaN(n)) return "—"; return ad(Math.round(n).toLocaleString("en-US")); }
+var MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+function fmtDate(ts){ var d=new Date(ts); return ad(d.getDate())+" "+MONTHS[d.getMonth()]+" "+ad(d.getFullYear()); }
+function today(){ return Date.now(); }
+function daysBetween(a,b){ return Math.round((b-a)/86400000); }
+
+/* ---------- بنود الصيانة ---------- */
+var ITEMS = [
+  {id:"oil",     n:"زيت الموتور",        km:10000, mo:12, note:"زيت تخليقي — كل ١٠ آلاف كم أو سنة", icon:"oil"},
+  {id:"oilfilter",n:"فلتر الزيت",        km:10000, mo:12, note:"بيتغير مع الزيت", icon:"filter"},
+  {id:"airfilter",n:"فلتر الهوا",        km:20000, mo:24, note:"كل ٢٠ ألف كم", icon:"filter"},
+  {id:"acfilter", n:"فلتر التكييف",      km:15000, mo:12, note:"كل ١٥ ألف كم أو سنة", icon:"filter"},
+  {id:"plugs",    n:"البوجيهات",         km:30000, mo:36, note:"كل ٣٠ ألف كم", icon:"spark"},
+  {id:"brakes",   n:"تيل الفرامل",       km:30000, mo:24, note:"حسب الاستخدام — راجع الصوت والإحساس", icon:"brake"},
+  {id:"coolant",  n:"مية التبريد",       km:40000, mo:24, note:"كل ٤٠ ألف كم", icon:"drop"},
+  {id:"gearbox",  n:"زيت الفتيس",        km:60000, mo:48, note:"كل ٦٠ ألف كم", icon:"gear"},
+  {id:"timing",   n:"سير الكاتينة",      km:60000, mo:60, note:"لو عربيتك بسير — لو جنزير بيتفحص", icon:"belt"},
+  {id:"tires",    n:"الإطارات",          km:40000, mo:60, note:"أو ٥ سنين أيهما أقرب", icon:"tire"},
+  {id:"battery",  n:"البطارية",          km:0,     mo:48, note:"العمر الافتراضي ٣–٥ سنين", icon:"battery"},
+  {id:"fuelfilter",n:"فلتر البنزين",     km:30000, mo:36, note:"كل ٣٠ ألف كم", icon:"filter"},
+  {id:"brakefluid",n:"زيت الفرامل",      km:40000, mo:24, note:"كل ٤٠ ألف كم", icon:"drop"}
+];
+function itemById(id){ for(var i=0;i<ITEMS.length;i++) if(ITEMS[i].id===id) return ITEMS[i]; return null; }
+
+/* ---------- تخزين ---------- */
+var LS={
+  get:function(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+  set:function(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} },
+  del:function(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+var D = LS.get("arabia.v2", null) || {
+  car:null,           // {name, model, year, plate}
+  odo:0, odoAt:0,
+  odoLog:[],          // [{km, ts}]
+  services:[],        // [{id,item,km,ts,cost,note}]
+  fuel:[],            // [{id,km,ts,liters,price}]
+  intervals:{}        // overrides {itemId:{km,mo}}
+};
+function save(){ LS.set("arabia.v2", D); }
+
+function intervalOf(it){
+  var o = D.intervals[it.id] || {};
+  return { km: (o.km!=null?o.km:it.km), mo: (o.mo!=null?o.mo:it.mo) };
+}
+function lastService(itemId){
+  var best=null;
+  D.services.forEach(function(s){ if(s.item===itemId && (!best || s.km>best.km || (s.km===best.km && s.ts>best.ts))) best=s; });
+  return best;
+}
+function statusOf(it){
+  var iv=intervalOf(it), last=lastService(it.id);
+  if (!last){
+    return {it:it, last:null, kmLeft:iv.km, moLeft:iv.mo, pct:0, state:"new", kmDone:0};
+  }
+  var lastKm = last.km;
+  var lastTs = last ? last.ts : (D.odoAt || today());
+  var kmDone = Math.max(0, D.odo - lastKm);
+  var kmLeft = iv.km > 0 ? iv.km - kmDone : null;
+  var monthsDone = daysBetween(lastTs, today())/30.44;
+  var moLeft = iv.mo > 0 ? iv.mo - monthsDone : null;
+  var pctKm = (iv.km>0) ? Math.min(100, (kmDone/iv.km)*100) : 0;
+  var pctMo = (iv.mo>0) ? Math.min(100, (monthsDone/iv.mo)*100) : 0;
+  var pct = Math.max(pctKm, pctMo);
+  var state = "ok";
+  if ((kmLeft!=null && kmLeft<=0) || (moLeft!=null && moLeft<=0)) state="late";
+  else if ((kmLeft!=null && kmLeft<=1000) || (moLeft!=null && moLeft<=1)) state="soon";
+  return {it:it, last:last, kmLeft:kmLeft, moLeft:moLeft, pct:pct, state:state, kmDone:kmDone};
+}
+function allStatus(){ return ITEMS.map(statusOf); }
+function labelOf(s){
+  if (s.state==="new") return "مش مسجّل";
+  if (s.state==="late"){
+    if (s.kmLeft!=null && s.kmLeft<=0) return "متأخر "+nf(-s.kmLeft)+" كم";
+    return "متأخر "+nf(-s.moLeft)+" شهر";
+  }
+  if (s.kmLeft!=null && (s.moLeft==null || s.kmLeft/intervalOf(s.it).km <= s.moLeft/intervalOf(s.it).mo)) return "باقي "+nf(s.kmLeft)+" كم";
+  if (s.moLeft!=null) return "باقي "+nf(s.moLeft)+" شهر";
+  return "تمام";
+}
+function iconSvg(kind){
+  var m={
+    oil:'<path d="M12 3s5 6 5 9a5 5 0 0 1-10 0c0-3 5-9 5-9z"/>',
+    filter:'<path d="M4 6h16l-6 7v6l-4-2v-4z"/>',
+    spark:'<path d="M13 2L5 13h5l-1 9 8-11h-5z"/>',
+    brake:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',
+    drop:'<path d="M12 3s6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 6-10 6-10z"/>',
+    gear:'<circle cx="12" cy="12" r="3"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2M6.5 6.5l1.4 1.4M16.1 16.1l1.4 1.4M17.5 6.5l-1.4 1.4M7.9 16.1l-1.4 1.4"/>',
+    belt:'<circle cx="8" cy="9" r="3"/><circle cx="16" cy="15" r="3"/><path d="M10.5 10.5l3 3"/>',
+    tire:'<circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/>',
+    battery:'<rect x="3" y="8" width="18" height="10" rx="2"/><path d="M7 8V6h3v2M14 8V6h3v2"/>'
+  };
+  return '<svg viewBox="0 0 24 24">'+(m[kind]||m.oil)+'</svg>';
+}
+
+/* ---------- render ---------- */
+function toast(m){ var t=$("toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("on");},2200); }
+
+function renderHero(){
+  var h;
+  if (!D.car || !D.odo){
+    h = '<div class="carhero"><div class="ch-top"><div class="ch-name">ضيف عربيتك</div></div>'+
+      '<p style="font-size:12.5px;color:var(--muted);line-height:1.85">اكتب اسم العربية والعداد الحالي، والتطبيق هيحسب لك المستحق من الصيانة على طول.</p>'+
+      '<div class="ch-act"><button class="btn wide" id="btnStart">ابدأ — ضيف عربيتك</button></div></div>';
+    $("heroSlot").innerHTML = h;
+    $("btnStart").onclick = openCarSheet;
+    return;
+  }
+  var lastOdo = D.odoLog.length ? D.odoLog[D.odoLog.length-1] : {ts:D.odoAt};
+  h = '<div class="carhero">'+
+    '<div class="ch-top"><div style="flex:1"><div class="ch-name">'+esc(D.car.name)+'</div>'+
+      '<div class="ch-sub">'+esc([D.car.model, D.car.year?ad(D.car.year):"", D.car.plate].filter(Boolean).join(" · "))+'</div></div>'+
+      '<button class="btn ghost" id="btnEditCar" style="height:34px;padding:0 11px;font-size:12px">تعديل</button></div>'+
+    '<div class="ch-odo"><b>'+money(D.odo)+'</b><span>كم على العداد</span></div>'+
+    '<div class="ch-sub" style="margin-top:6px">آخر تحديث للعداد: '+fmtDate(lastOdo.ts||D.odoAt)+'</div>'+
+    '<div class="ch-act"><button class="btn" id="btnQuickService">ضيف صيانة</button>'+
+      '<button class="btn ghost" id="btnQuickFuel">سجل تعبئة</button></div></div>';
+  $("heroSlot").innerHTML = h;
+  $("btnEditCar").onclick = openCarSheet;
+  $("btnQuickService").onclick = function(){ openServiceSheet(null); };
+  $("btnQuickFuel").onclick = function(){ openFuelSheet(); };
+}
+function renderDue(){
+  var st = allStatus();
+  var late = st.filter(function(s){return s.state==="late";});
+  var soon = st.filter(function(s){return s.state==="soon";});
+  var fresh = st.filter(function(s){return s.state==="new";});
+  var h = "";
+  if (late.length){
+    h += '<div class="sec-h"><h2 style="color:#fca5a5">المستحق دلوقتي</h2><span class="cnt">'+ad(late.length)+' بند</span></div>';
+    h += late.map(itemHtml).join("");
+  } else if (soon.length){
+    h += '<div class="sec-h"><h2 style="color:#fde68a">قرب يستحق</h2><span class="cnt">'+ad(soon.length)+' بند</span></div>';
+    h += soon.map(itemHtml).join("");
+  } else if (D.car && D.odo){
+    h += '<div class="card" style="display:flex;gap:11px;align-items:center;margin-top:12px">'+
+      '<div style="width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:grid;place-items:center;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.3);color:#34d399">'+
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></div>'+
+      '<div><div style="font-size:14px;font-weight:800">كله تمام</div><div style="font-size:12px;color:var(--muted2)">مفيش حاجة مستحقة دلوقتي</div></div></div>';
+  }
+  if (fresh.length && D.car){
+    h += '<div class="card" style="margin-top:12px"><h3>بنود لسه مش مسجّلة</h3>'+
+      '<p>'+ad(fresh.length)+' بند من '+ad(ITEMS.length)+' لسه مفيش له سجل عندك — سجّل آخر مرة اتعمل فيها عشان الحساب يبقى صح، أو سيبها كده وابدأ من العداد الحالي.</p></div>';
+  }
+  $("dueWrap").innerHTML = h;
+}
+function itemHtml(s){
+  var iv=intervalOf(s.it);
+  return '<div class="item '+s.state+'">'+
+    '<div class="ic">'+iconSvg(s.it.icon)+'</div>'+
+    '<div class="ib"><div class="in">'+esc(s.it.n)+'</div>'+
+      '<div class="is">'+esc(s.last?("آخر مرة: "+money(s.last.km)+" كم · "+fmtDate(s.last.ts)):("كل "+money(iv.km)+" كم / "+ad(iv.mo)+" شهر"))+'</div>'+
+      '<div class="bar"><i style="width:'+Math.round(s.pct)+'%"></i></div></div>'+
+    '<div class="iv">'+labelOf(s)+'</div></div>';
+}
+function renderNext(){
+  var st = allStatus().filter(function(s){ return s.state==="ok"||s.state==="soon"; });
+  st.sort(function(a,b){
+    var pa = a.kmLeft!=null ? a.kmLeft : 999999;
+    var pb = b.kmLeft!=null ? b.kmLeft : 999999;
+    return pa-pb;
+  });
+  var top = st.slice(0,4);
+  $("nextCnt").textContent = ad(st.length)+" بند";
+  $("nextList").innerHTML = top.length ? top.map(itemHtml).join("") :
+    '<div class="empty"><h3>مفيش بيانات كفاية</h3><p>ضيف عربيتك والعداد الأول.</p></div>';
+}
+function renderKpis(){
+  var last = D.services.length ? D.services.slice().sort(function(a,b){return b.ts-a.ts;})[0] : null;
+  var monthCost = 0, now=new Date();
+  D.services.forEach(function(s){ var d=new Date(s.ts); if(d.getMonth()===now.getMonth() && d.getFullYear()===now.getFullYear()) monthCost += (s.cost||0); });
+  D.fuel.forEach(function(f){ var d=new Date(f.ts); if(d.getMonth()===now.getMonth() && d.getFullYear()===now.getFullYear()) monthCost += (f.price||0); });
+  var perKm = fuelPerKm();
+  $("kpis").innerHTML =
+    '<div class="kpi"><b>'+(last?money(last.km):"—")+'</b><span>آخر صيانة على العداد</span></div>'+
+    '<div class="kpi"><b>'+money(monthCost)+'</b><span>مصاريف الشهر (جنيه)</span></div>'+
+    '<div class="kpi"><b>'+(perKm?nf(perKm.costPerKm):"—")+'</b><span>تكلفة الكيلو (جنيه)</span></div>'+
+    '<div class="kpi"><b>'+(perKm?nf(perKm.l100):"—")+'</b><span>استهلاك لكل ١٠٠ كم (لتر)</span></div>';
+}
+function renderMaint(){
+  var st = allStatus();
+  st.sort(function(a,b){ return a.pct<b.pct?1:-1; });
+  $("maintCnt").textContent = ad(ITEMS.length)+" بند";
+  $("maintList").innerHTML = st.map(function(s){
+    var iv=intervalOf(s.it);
+    return '<div class="item '+s.state+'" data-item="'+s.it.id+'">'+
+      '<div class="ic">'+iconSvg(s.it.icon)+'</div>'+
+      '<div class="ib"><div class="in">'+esc(s.it.n)+'</div>'+
+        '<div class="is">كل '+money(iv.km)+' كم / '+ad(iv.mo)+' شهر — '+esc(s.it.note)+'</div></div>'+
+      '<div class="iv">'+labelOf(s)+'</div></div>';
+  }).join("");
+  Array.prototype.forEach.call($("maintList").querySelectorAll("[data-item]"), function(el){
+    el.onclick = function(){ openServiceSheet(el.getAttribute("data-item")); };
+  });
+  var logs = D.services.slice().sort(function(a,b){ return b.ts-a.ts; }).slice(0,12);
+  $("logList").innerHTML = logs.length ? logs.map(function(s){
+    var it=itemById(s.item);
+    return '<div class="log"><div class="lt"><div class="ln">'+esc(it?it.n:s.item)+'</div>'+
+      (s.cost?'<div class="lc">'+money(s.cost)+' ج</div>':'')+'</div>'+
+      '<div class="lm">'+money(s.km)+' كم · '+fmtDate(s.ts)+(s.note?' · '+esc(s.note):'')+'</div></div>';
+  }).join("") : '<div class="hint">لسه مفيش صيانات مسجّلة.</div>';
+}
+function fuelPerKm(){
+  if (D.fuel.length<2) return null;
+  var f = D.fuel.slice().sort(function(a,b){ return a.km-b.km; });
+  var first=f[0], last=f[f.length-1];
+  var km = last.km-first.km;
+  if (km<=0) return null;
+  var liters=0, cost=0;
+  for (var i=1;i<f.length;i++){ liters+=f[i].liters||0; cost+=f[i].price||0; }
+  return {l100: liters/km*100, costPerKm: cost/km, km:km};
+}
+function renderMoney(){
+  var p = fuelPerKm();
+  var totL=0,totC=0,kmSum=0;
+  D.fuel.forEach(function(f){ totL+=f.liters||0; totC+=f.price||0; });
+  $("fuelCnt").textContent = ad(D.fuel.length)+" تعبئة";
+  $("fuelKpis").innerHTML = '<div class="big">'+
+    '<div class="kpi"><b>'+(p?nf(p.l100):"—")+'</b><span>لتر لكل ١٠٠ كم</span></div>'+
+    '<div class="kpi"><b>'+(p?nf(p.costPerKm):"—")+'</b><span>جنيه لكل كيلو</span></div>'+
+    '<div class="kpi"><b>'+nf(totL)+'</b><span>إجمالي اللترات</span></div>'+
+    '<div class="kpi"><b>'+money(totC)+'</b><span>إجمالي البنزين (جنيه)</span></div>'+
+    '</div><div class="field"><button class="btn wide" id="btnAddFuel">سجل تعبئة جديدة</button></div>';
+  var btn=$("btnAddFuel"); if(btn) btn.onclick=openFuelSheet;
+  var list = D.fuel.slice().sort(function(a,b){ return b.ts-a.ts; }).slice(0,20);
+  $("fuelList").innerHTML = list.length ? list.map(function(f){
+    return '<div class="log"><div class="lt"><div class="ln">'+nf(f.liters)+' لتر</div>'+
+      '<div class="lc">'+money(f.price)+' ج</div></div>'+
+      '<div class="lm">'+money(f.km)+' كم · '+fmtDate(f.ts)+'</div></div>';
+  }).join("") : '<div class="empty"><h3>لسه مفيش تعبئات</h3><p>سجّل أول تعبئة بالعداد واللترات والسعر، والحسابات هتبدأ تظهر.</p></div>';
+}
+function renderSet(){
+  if (D.car){
+    $("setCar").innerHTML = '<div class="card"><h3>العربية</h3>'+
+      '<div class="row"><div><div class="lbl">'+esc(D.car.name)+'</div><div class="sub">'+esc([D.car.model,D.car.year?ad(D.car.year):"",D.car.plate].filter(Boolean).join(" · "))+'</div></div>'+
+      '<button class="btn ghost" id="btnEditCar2" style="height:36px;padding:0 12px;font-size:12.5px">تعديل</button></div></div>';
+    var b=$("btnEditCar2"); if(b) b.onclick=openCarSheet;
+  } else {
+    $("setCar").innerHTML = '<div class="card"><h3>العربية</h3><p>لسه مضفتش عربية.</p>'+
+      '<div class="field"><button class="btn wide" id="btnAddCar">ضيف عربيتك</button></div></div>';
+    var b2=$("btnAddCar"); if(b2) b2.onclick=openCarSheet;
+  }
+  $("odoInput").value = D.odo || "";
+}
+
+/* ---------- sheets ---------- */
+function openSheet(html){ $("sheetIn").innerHTML = html; $("sheet").classList.add("on"); }
+function closeSheet(){ $("sheet").classList.remove("on"); }
+$("sheet").onclick=function(e){ if(e.target===$("sheet")) closeSheet(); };
+
+function openCarSheet(){
+  var c = D.car || {name:"",model:"",year:"",plate:""};
+  openSheet('<h3>بيانات العربية</h3><div class="sh-sub">كلها تفضل على تليفونك</div>'+
+    '<label class="fl">اسم العربية</label><div class="field"><input id="fName" value="'+esc(c.name)+'" placeholder="مثلاً: عربية البيت"></div>'+
+    '<div class="grid2"><div><label class="fl">الماركة/الموديل</label><div class="field"><input id="fModel" value="'+esc(c.model)+'" placeholder="تويوتا كورولا"></div></div>'+
+    '<div><label class="fl">سنة الصنع</label><div class="field"><input id="fYear" type="number" inputmode="numeric" value="'+(c.year||"")+'" placeholder="2019"></div></div></div>'+
+    '<label class="fl">اللوحة (اختياري)</label><div class="field"><input id="fPlate" value="'+esc(c.plate)+'" placeholder="ط ن ق ١٢٣٤"></div>'+
+    '<label class="fl">العداد الحالي (كم)</label><div class="field"><input id="fOdo" type="number" inputmode="numeric" value="'+(D.odo||"")+'" placeholder="84000"></div>'+
+    '<div class="field" style="margin-top:14px"><button class="btn wide" id="fSave">حفظ</button></div>');
+  $("fSave").onclick=function(){
+    var name=$("fName").value.trim();
+    if(!name){ toast("اكتب اسم العربية"); return; }
+    D.car={name:name, model:$("fModel").value.trim(), year:$("fYear").value.trim(), plate:$("fPlate").value.trim()};
+    var odo=parseInt($("fOdo").value,10);
+    if(!isNaN(odo) && odo>0){ setOdo(odo); }
+    save(); closeSheet(); renderAll(); toast("اتحفظت");
+  };
+}
+function setOdo(km){
+  D.odo=km; D.odoAt=today();
+  if(!D.odoLog.length || D.odoLog[D.odoLog.length-1].km!==km) D.odoLog.push({km:km, ts:today()});
+  if(D.odoLog.length>200) D.odoLog=D.odoLog.slice(-200);
+  save();
+}
+function openServiceSheet(itemId){
+  var opts = ITEMS.map(function(it){ return '<option value="'+it.id+'"'+(itemId===it.id?" selected":"")+'>'+esc(it.n)+'</option>'; }).join("");
+  openSheet('<h3>ضيف صيانة</h3><div class="sh-sub">سجّل اللي عملته وبيتحدث على طول</div>'+
+    '<label class="fl">البند</label><div class="field"><select id="sItem">'+opts+'</select></div>'+
+    '<div class="grid2"><div><label class="fl">العداد (كم)</label><div class="field"><input id="sKm" type="number" inputmode="numeric" value="'+(D.odo||"")+'"></div></div>'+
+    '<div><label class="fl">التكلفة (جنيه)</label><div class="field"><input id="sCost" type="number" inputmode="numeric" placeholder="اختياري"></div></div></div>'+
+    '<label class="fl">ملاحظة</label><div class="field"><textarea id="sNote" placeholder="مثلاً: زيت ٥ آلاف وشيل فلتر (اختياري)"></textarea></div>'+
+    '<div class="field" style="margin-top:14px"><button class="btn wide" id="sSave">سجّل</button></div>'+
+    '<div class="hint">لو البند مش موجود في القايمة، اكتبه في الملاحظة وسجّله على أقرب بند.</div>');
+  $("sSave").onclick=function(){
+    var km=parseInt($("sKm").value,10);
+    if(isNaN(km)||km<0){ toast("اكتب العداد"); return; }
+    var cost=parseFloat($("sCost").value);
+    D.services.push({id:"s"+Date.now(), item:$("sItem").value, km:km, ts:today(),
+      cost:isNaN(cost)?0:cost, note:$("sNote").value.trim()});
+    if(km>D.odo) setOdo(km);
+    save(); closeSheet(); renderAll(); toast("اتسجلت");
+  };
+}
+function openFuelSheet(){
+  openSheet('<h3>سجل تعبئة</h3><div class="sh-sub">العداد واللترات والسعر</div>'+
+    '<div class="grid2"><div><label class="fl">العداد (كم)</label><div class="field"><input id="fKm" type="number" inputmode="numeric" value="'+(D.odo||"")+'"></div></div>'+
+    '<div><label class="fl">اللترات</label><div class="field"><input id="fL" type="number" inputmode="decimal" placeholder="35"></div></div></div>'+
+    '<label class="fl">السعر الإجمالي (جنيه)</label><div class="field"><input id="fP" type="number" inputmode="decimal" placeholder="450"></div></div>'+
+    '<div class="field" style="margin-top:14px"><button class="btn wide" id="fSaveFuel">سجّل</button></div>'+
+    '<div class="hint">لو مش فاكر العداد، سيبه زي ما هو — بس الحساب بيبقى أدق لما تكتبه.</div>');
+  $("fSaveFuel").onclick=function(){
+    var km=parseInt($("fKm").value,10), l=parseFloat($("fL").value), p=parseFloat($("fP").value);
+    if(isNaN(km)||isNaN(l)||l<=0){ toast("اكتب العداد واللترات"); return; }
+    D.fuel.push({id:"f"+Date.now(), km:km, liters:l, price:isNaN(p)?0:p, ts:today()});
+    if(km>D.odo) setOdo(km);
+    save(); closeSheet(); renderAll(); toast("اتسجلت");
+  };
+}
+
+/* ---------- أقرب خدمات (OpenStreetMap) ---------- */
+var NEAR=[{k:"fuel",n:"بنزين",q:'["amenity"="fuel"]'},{k:"repair",n:"صيانة",q:'["shop"="car_repair"]'},
+          {k:"tyres",n:"إطارات",q:'["shop"="tyres"]'},{k:"wash",n:"غسيل",q:'["amenity"="car_wash"]'},
+          {k:"parking",n:"جراج",q:'["amenity"="parking"]'}];
+var nearKind="fuel", nearData={}, nearBusy=false;
+function renderNearChips(){
+  $("nearChips").innerHTML = NEAR.map(function(n){
+    return '<button class="chip'+(nearKind===n.k?" on":"")+'" data-k="'+n.k+'">'+n.n+'</button>';
+  }).join("");
+  Array.prototype.forEach.call($("nearChips").querySelectorAll(".chip"), function(b){
+    b.onclick=function(){ nearKind=b.getAttribute("data-k"); renderNearChips(); loadNear(true); };
+  });
+}
+function haversine(a,b,c,d){
+  var R=6371, dLat=(c-a)*Math.PI/180, dLon=(d-b)*Math.PI/180;
+  var x=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(dLon/2)*Math.sin(dLon/2);
+  return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));
+}
+function loadNear(force){
+  if (nearBusy) return;
+  if (nearData[nearKind] && !force){ paintNear(); return; }
+  nearBusy=true;
+  $("nearList").innerHTML='<div class="empty"><h3>بندوّر حواليك…</h3><p>محتاجين إذن الموقع.</p></div>';
+  if (!navigator.geolocation){ nearBusy=false; $("nearList").innerHTML='<div class="empty"><h3>مفيش GPS</h3><p>الجهاز مش بيدعم تحديد الموقع.</p></div>'; return; }
+  navigator.geolocation.getCurrentPosition(function(pos){
+    var lat=pos.coords.latitude, lon=pos.coords.longitude;
+    var kind=null; NEAR.forEach(function(n){ if(n.k===nearKind) kind=n; });
+    var q='[out:json][timeout:20];(node(around:6000,'+lat+','+lon+')'+kind.q+';way(around:6000,'+lat+','+lon+')'+kind.q+';);out center 40;';
+    var url="https://overpass-api.de/api/interpreter?data="+encodeURIComponent(q);
+    var done=false;
+    function finish(ok, body){
+      if(done) return; done=true; nearBusy=false;
+      if(!ok){ $("nearList").innerHTML='<div class="empty"><h3>مش قادر يوصل للخرايط</h3><p>اتأكد من النت وجرّب تاني.</p></div>'; return; }
+      try{
+        var j=JSON.parse(body), els=j.elements||[], out=[];
+        els.forEach(function(e){
+          var la=e.lat||(e.center&&e.center.lat), lo=e.lon||(e.center&&e.center.lon);
+          if(la==null||lo==null) return;
+          var t=e.tags||{}, nm=t.name||t["name:ar"]||t.brand||"";
+          if(!nm) return;
+          out.push({n:nm, d:haversine(lat,lon,la,lo), la:la, lo:lo, brand:t.brand||""});
+        });
+        out.sort(function(a,b){ return a.d-b.d; });
+        nearData[nearKind]=out.slice(0,25);
+        paintNear();
+      }catch(err){
+        $("nearList").innerHTML='<div class="empty"><h3>البيانات مش واضحة</h3><p>جرّب تاني بعد شوية.</p></div>';
+      }
+    }
+    if (BRIDGE && BRIDGE.httpGet){
+      window.__nearCb=finish;
+      pendingNear=finish;
+      BRIDGE.httpGet("near", url);
+      setTimeout(function(){ finish(false); }, 22000);
+    } else {
+      fetch(url).then(function(r){ return r.text(); }).then(function(t){ finish(true,t); }).catch(function(){ finish(false); });
+    }
+  }, function(){
+    nearBusy=false;
+    $("nearList").innerHTML='<div class="empty"><h3>محتاجين إذن الموقع</h3><p>فعّل الموقع للتطبيق من إعدادات التليفون وجرّب تاني.</p></div>';
+  }, {enableHighAccuracy:true, timeout:15000, maximumAge:60000});
+}
+var pendingNear=null;
+window.MJD_HTTP=function(id, ok, body){ if(id==="near" && pendingNear){ pendingNear(ok, body); pendingNear=null; } };
+function paintNear(){
+  var arr=nearData[nearKind]||[];
+  $("nearCnt").textContent = ad(arr.length)+" مكان";
+  $("nearList").innerHTML = arr.length ? arr.map(function(p){
+    return '<button class="place" data-la="'+p.la+'" data-lo="'+p.lo+'"><div class="pi">◈</div>'+
+      '<div class="pb"><div class="pn">'+esc(p.n)+'</div><div class="pd">'+esc(p.brand||"")+'</div></div>'+
+      '<div class="pk">'+nf(p.d)+' كم</div></button>';
+  }).join("") : '<div class="empty"><h3>مفيش نتايج قريبة</h3><p>جرّب نوع تاني أو وسّع البحث.</p></div>';
+  Array.prototype.forEach.call($("nearList").querySelectorAll(".place"), function(b){
+    b.onclick=function(){
+      var la=b.getAttribute("data-la"), lo=b.getAttribute("data-lo");
+      var u="https://www.google.com/maps/search/?api=1&query="+la+","+lo;
+      if (BRIDGE && BRIDGE.open) BRIDGE.open(u); else window.open(u,"_blank");
+    };
+  });
+}
+
+/* ---------- nav ---------- */
+function go(t){
+  ["home","maint","money","near","set"].forEach(function(x){ $("scr-"+x).classList.toggle("hide", x!==t); });
+  Array.prototype.forEach.call(document.querySelectorAll(".nav button"), function(b){
+    b.classList.toggle("on", b.getAttribute("data-tab")===t);
+  });
+  window.scrollTo({top:0});
+  if (t==="near") loadNear(false);
+}
+Array.prototype.forEach.call(document.querySelectorAll(".nav button"), function(b){
+  b.onclick=function(){ go(b.getAttribute("data-tab")); };
+});
+
+function renderAll(){ renderHero(); renderDue(); renderNext(); renderKpis(); renderMaint(); renderMoney(); renderSet(); }
+
+$("btnAddQuick").onclick=function(){
+  openSheet('<h3>ضيف بسرعة</h3>'+
+    '<button class="place" id="q1" style="margin-top:10px"><div class="pi">✚</div><div class="pb"><div class="pn">صيانة</div><div class="pd">زيت، فلتر، فرامل…</div></div></button>'+
+    '<button class="place" id="q2"><div class="pi">⛽</div><div class="pb"><div class="pn">تعبئة بنزين</div><div class="pd">عداد + لترات + سعر</div></div></button>'+
+    '<button class="place" id="q3"><div class="pi">⚙</div><div class="pb"><div class="pn">تحديث العداد</div><div class="pd">عشان الحسابات تفضل صح</div></div></button>');
+  $("q1").onclick=function(){ closeSheet(); openServiceSheet(null); };
+  $("q2").onclick=function(){ closeSheet(); openFuelSheet(); };
+  $("q3").onclick=function(){ closeSheet(); go("set"); };
+};
+$("btnSaveOdo").onclick=function(){
+  var km=parseInt($("odoInput").value,10);
+  if(isNaN(km)||km<=0){ toast("اكتب رقم صحيح"); return; }
+  if(D.odo && km<D.odo){ if(!confirm("العداد أقل من اللي قبله. متأكد؟")) return; }
+  setOdo(km); renderAll(); toast("اتحدّث العداد");
+};
+$("btnExport").onclick=function(){
+  var txt="نسخة عربية محمود\n"+JSON.stringify(D);
+  if(BRIDGE&&BRIDGE.share){ BRIDGE.share(txt); return; }
+  try{ navigator.clipboard.writeText(txt); toast("اتنسخت"); }catch(e){ toast("مش قادر ينسخ"); }
+};
+$("btnReset").onclick=function(){
+  if(!confirm("ده هيمسح كل البيانات. متأكد؟")) return;
+  D={car:null,odo:0,odoAt:0,odoLog:[],services:[],fuel:[],intervals:{}};
+  save(); renderAll(); toast("اتمسح كله");
+};
+window.MJD_BACK=function(){
+  if($("sheet").classList.contains("on")){ closeSheet(); return true; }
+  var t=null;
+  Array.prototype.forEach.call(document.querySelectorAll(".nav button"),function(b){ if(b.classList.contains("on")) t=b.getAttribute("data-tab"); });
+  if(t && t!=="home"){ go("home"); return true; }
+  return false;
+};
+(function boot(){
+  if(BRIDGE&&BRIDGE.info){ try{ var i=JSON.parse(BRIDGE.info()); if(i.version) $("verTxt").textContent=ad(i.version); }catch(e){} }
+  $("brandSub").textContent = D.car ? (D.car.name) : "صيانة وحسابات عربيتك";
+  renderNearChips();
+  renderAll();
+})();
+</script>
+</body>
+</html>
