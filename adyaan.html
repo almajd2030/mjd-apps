@@ -129,8 +129,9 @@ body{
   background:radial-gradient(circle,rgba(217,177,103,.30),transparent 68%);filter:blur(2px)}
 .next .lbl{font-size:11px;color:var(--gold);letter-spacing:.06em}
 .next .nm{font-family:var(--ff-display);font-weight:800;font-size:19px;margin-top:1px}
-.next .cd{font-family:var(--ff-display);font-weight:800;font-size:22px;color:var(--gold-2);
+.next .cd{display:flex;align-items:baseline;gap:5px;font-family:var(--ff-display);font-weight:800;font-size:22px;color:var(--gold-2);
   font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.next .cd .pre{font-size:10.5px;font-weight:500;color:var(--gold);letter-spacing:.02em}
 .next .hm{font-size:12px;color:var(--dim);margin-top:1px}
 .mini-dial{width:62px;height:62px;flex:0 0 auto;position:relative;display:grid;place-items:center}
 .mini-dial svg{position:absolute;inset:0;transform:rotate(-90deg)}
@@ -538,7 +539,7 @@ views.home=(el)=>{
     <div class="grow">
       <div class="lbl">الصلاة القادمة · ${esc(PTIMES.city||'طنطا')}</div>
       <div class="nm">${nx.name} <span class="hm">${ar(nx.hm)}${nx.tomorrow?' · بكرة':''}</span></div>
-      <div class="cd" id="cd">${fmtLeft(nx.at-Date.now())}</div>
+      <div class="cd"><span class="pre">باقي</span><b id="cd">${fmtLeft(nx.at-Date.now())}</b></div>
     </div>
     ${IC('chev',18)}
   </div>`:''}
@@ -848,10 +849,10 @@ views.times=(el)=>{
     </svg>
     <div class="dial-c">
       <div>
-        <div class="k">الصلاة القادمة</div>
+        <div class="k">باقي على صلاة</div>
         <div class="n" id="nn">${nx?nx.name:'—'}</div>
         <div class="t" id="cc">${nx?fmtLeft(nx.at.getTime()-Date.now()):'—'}</div>
-        <div class="h" id="hh">${nx?ar(nx.hm)+(nx.tomorrow?' · بكرة':''):''}</div>
+        <div class="h" id="hh">${nx&&nx.tomorrow?'بكرة':''}</div>
       </div>
     </div>
   </div>
@@ -877,7 +878,7 @@ views.times=(el)=>{
       const hd=$('#hand'); if(hd) hd.setAttribute('transform',`rotate(${((cityMinutes()/1440)*360).toFixed(2)} 158 158)`);
       const cc=$('#cc'); if(cc) cc.textContent=fmtLeft(l.at.getTime()-Date.now());
       const nn=$('#nn'); if(nn&&nn.textContent!==l.name) nn.textContent=l.name;
-      const hh=$('#hh'); if(hh) hh.textContent=ar(l.hm)+(l.tomorrow?' · بكرة':'');
+      const hh=$('#hh'); if(hh) hh.textContent=l.tomorrow?'بكرة':'';
       prayerList().forEach((p,i)=>{ const e=$('#ph'+i); if(e) e.textContent=leftHuman(remainOf(p)); });
     };
     tick(); tm(tick,1000);
