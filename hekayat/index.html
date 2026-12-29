@@ -185,7 +185,7 @@ views.play = function(el, rest){
     });
     au.play().catch(function(){});
     setTimeout(function(){
-      var pp=$('#pp'); if(pp) pp.innerHTML = au.paused ? IC('play',24) : IC('pause',24);
+      var pp=$('#pp'); if(pp) pp.innerHTML = au.paused ? IC('play',24) : MJD_PAUSE;
     },150);
     $('#pp',el).addEventListener('click',function(){ if (au.paused) au.play(); else au.pause(); });
     $('#b15',el).addEventListener('click',function(){ au.currentTime = Math.max(0, au.currentTime-15); });
@@ -242,7 +242,8 @@ function bindAudio(){
     var tc = $('#tCur'); if (tc) tc.textContent = fmt(au.currentTime);
     POS[CUR.id] = au.currentTime; store.set("hekayat.pos2", POS);
   });
-  au.addEventListener("play", function(){ var b=$('#pp'); if (b) b.innerHTML = IC('pause',24); });
+  var MJD_PAUSE='<svg class="icn" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M9 5v14M15 5v14"/></svg>';
+au.addEventListener("play", function(){ var b=$('#pp'); if (b) b.innerHTML = MJD_PAUSE; });
   au.addEventListener("pause", function(){ var b=$('#pp'); if (b) b.innerHTML = IC('play',24); });
   au.addEventListener("ended", function(){ toast("خلصت الحكاية"); });
 }
