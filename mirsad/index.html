@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<meta name="color-scheme" content="dark">
+<title>المِرصاد</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23070b14'/%3E%3Ccircle cx='20' cy='20' r='9' fill='none' stroke='%2367e8f9' stroke-width='2'/%3E%3Ccircle cx='20' cy='20' r='2.6' fill='%2367e8f9'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#070b14; --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.075);
+  --line:rgba(120,200,255,.14); --line2:rgba(120,200,255,.28);
+  --cyan:#22d3ee; --cyan2:#67e8f9; --purple:#a78bfa;
+  --text:#e9f0f9; --muted:#93a6bf; --muted2:#6b7f99;
+  --ok:#34d399; --warn:#fbbf24; --bad:#f87171;
+  --nav:calc(66px + env(safe-area-inset-bottom));
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(90% 44% at 50% -8%, rgba(34,211,238,.12), rgba(7,11,20,0) 60%),
+    radial-gradient(80% 40% at 95% 104%, rgba(139,92,246,.14), rgba(7,11,20,0) 58%),
+    var(--bg);
+  color:var(--text);
+  font-family:"Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  font-size:16px; line-height:1.65; min-height:100vh;
+  padding-bottom:calc(var(--nav) + 14px); overflow-x:hidden;
+}
+h1,h2,h3,p,ul,li{margin:0;padding:0}
+button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea,select{font-family:inherit}
+.hide{display:none !important}
+.wrap{max-width:620px;margin:0 auto;padding:0 14px}
+.top{position:sticky;top:0;z-index:30;padding:10px 0 8px;
+  background:linear-gradient(180deg,rgba(7,11,20,.96),rgba(7,11,20,.8) 70%,rgba(7,11,20,0));
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.top-in{display:flex;align-items:center;gap:10px}
+.mark{width:36px;height:36px;flex:0 0 36px;display:block;filter:drop-shadow(0 2px 8px rgba(34,211,238,.32))}
+.brand{flex:1;min-width:0}
+.brand b{display:block;font-size:19px;font-weight:800}
+.brand span{display:block;font-size:11.5px;color:var(--muted2);margin-top:-2px}
+.iconbtn{width:40px;height:40px;flex:0 0 40px;border-radius:13px;display:grid;place-items:center;
+  background:var(--panel);border:1px solid var(--line);color:var(--text)}
+.card{border-radius:18px;background:var(--panel);border:1px solid rgba(255,255,255,.055);padding:14px;margin-top:10px}
+.card h3{font-size:14px;font-weight:800;margin-bottom:6px}
+.card p{font-size:12.5px;color:var(--muted2);line-height:1.85}
+.sec-h{display:flex;align-items:center;justify-content:space-between;margin:16px 2px 8px}
+.sec-h h2{font-size:15px;font-weight:800}
+.sec-h .cnt{font-size:12px;color:var(--muted2)}
+.btn{height:46px;padding:0 16px;border-radius:13px;font-size:14px;font-weight:700;
+  background:linear-gradient(180deg,rgba(34,211,238,.92),rgba(14,165,183,.95));color:#04222a;
+  box-shadow:0 12px 24px -16px rgba(34,211,238,.9);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--text);box-shadow:none}
+.btn.danger{background:rgba(248,113,113,.14);border:1px solid rgba(248,113,113,.4);color:#ffb4ae;box-shadow:none}
+.btn.wide{width:100%}
+.btn.sm{height:38px;padding:0 12px;font-size:12.5px;border-radius:11px}
+.btn:active{transform:scale(.98)}
+.field{margin-top:10px}
+.field input,.field textarea{width:100%;height:46px;border-radius:13px;background:rgba(255,255,255,.05);
+  border:1px solid var(--line);color:var(--text);padding:0 13px;font-size:14px;outline:none}
+.field textarea{height:auto;min-height:72px;padding:12px 13px;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:rgba(34,211,238,.55);box-shadow:0 0 0 3px rgba(34,211,238,.1)}
+.field input::placeholder,.field textarea::placeholder{color:var(--muted2)}
+label.fl{display:block;font-size:12px;color:var(--muted2);margin:12px 2px 2px}
+
+/* meters */
+.meter{border-radius:18px;background:var(--panel);border:1px solid rgba(255,255,255,.055);padding:13px;margin-bottom:9px}
+.meter .mh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.meter .mn{font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:7px}
+.meter .mn svg{width:17px;height:17px;fill:none;stroke:var(--cyan);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.meter .mv{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--cyan2)}
+.meter .mv small{font-size:11px;color:var(--muted2);font-weight:600;margin-right:3px}
+.meter canvas{width:100%;height:64px;display:block;border-radius:10px;background:rgba(0,0,0,.25)}
+.meter .ms{font-size:11px;color:var(--muted2);margin-top:6px;line-height:1.7}
+.level{height:10px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0 4px}
+.level i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#22d3ee,#a78bfa)}
+.peak{position:relative;height:14px}
+.peak i{position:absolute;top:0;width:2px;height:10px;background:#fbbf24;border-radius:2px}
+
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.marks{margin-top:10px}
+.mark-item{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border-radius:13px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.05);margin-bottom:6px}
+.mark-item .mt{font-size:11.5px;color:var(--cyan2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mark-item .mx{flex:1;font-size:13px;line-height:1.6}
+
+.session-hero{border-radius:20px;padding:15px;border:1px solid var(--line);
+  background:linear-gradient(150deg,rgba(34,211,238,.10),rgba(139,92,246,.09) 60%,rgba(255,255,255,.03))}
+.sh-row{display:flex;align-items:center;gap:9px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--cyan);
+  background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);border-radius:999px;padding:3px 9px}
+.pill.rec{color:#fca5a5;background:rgba(248,113,113,.12);border-color:rgba(248,113,113,.35)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--bad);animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.timer{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-1px;
+  background:linear-gradient(180deg,#eafcff,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.cam{border-radius:18px;overflow:hidden;position:relative;background:#000;border:1px solid var(--line);aspect-ratio:3/4}
+.cam video{width:100%;height:100%;object-fit:cover;display:block}
+.cam .off{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted2);font-size:13px;text-align:center;padding:20px}
+.cam .badge{position:absolute;top:10px;right:10px;font-size:11px;font-weight:700;color:#dffbff;
+  background:rgba(7,11,20,.7);border:1px solid var(--line2);border-radius:999px;padding:3px 9px}
+
+.log{border-radius:14px;background:var(--panel);border:1px solid rgba(255,255,255,.05);padding:11px 12px;margin-bottom:7px}
+.log .lt{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.log .ln{font-size:13.5px;font-weight:700}
+.log .lm{font-size:11.5px;color:var(--muted2);margin-top:3px}
+.log .lc{font-size:11.5px;color:var(--cyan2);font-weight:700}
+.empty{padding:26px 18px;text-align:center;border-radius:18px;background:var(--panel);
+  border:1px dashed rgba(120,200,255,.2);margin-top:10px}
+.empty h3{font-size:15px;font-weight:800;margin-bottom:5px}
+.empty p{font-size:12.5px;color:var(--muted2);line-height:1.8}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;height:var(--nav);
+  padding:8px 8px calc(8px + env(safe-area-inset-bottom));
+  background:rgba(8,13,23,.95);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border-top:1px solid rgba(120,200,255,.12);display:flex;gap:2px}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  color:var(--muted2);font-size:10px;font-weight:700;border-radius:13px;position:relative}
+.nav button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nav button.on{color:var(--cyan)}
+.nav button.on:before{content:"";position:absolute;top:0;width:24px;height:3px;border-radius:0 0 4px 4px;
+  background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav) + 18px);transform:translate(-50%,14px);
+  background:rgba(12,20,34,.97);border:1px solid var(--line2);color:var(--text);
+  padding:9px 16px;border-radius:12px;font-size:13px;font-weight:600;z-index:80;
+  opacity:0;pointer-events:none;transition:.2s;max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;z-index:70;background:rgba(4,7,13,.62);display:none}
+.sheet.on{display:block}
+.sheet-in{position:absolute;left:0;right:0;bottom:0;background:#0b1322;border-radius:22px 22px 0 0;
+  border-top:1px solid var(--line2);padding:16px 16px calc(18px + env(safe-area-inset-bottom));
+  max-height:86vh;overflow-y:auto}
+.sheet-in h3{font-size:16px;font-weight:800;margin-bottom:6px}
+.hint{font-size:11.5px;color:var(--muted2);line-height:1.85;margin-top:8px}
+.src{font-size:11px;color:var(--muted2);margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.06);line-height:1.9}
+.src b{color:var(--muted)}
+.fact{display:flex;gap:9px;padding:9px 0}
+.fact+.fact{border-top:1px solid rgba(255,255,255,.06)}
+.fact .fi{width:26px;height:26px;flex:0 0 26px;border-radius:9px;display:grid;place-items:center;
+  background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.22);color:var(--cyan);font-size:13px;font-weight:800}
+.fact .fb{flex:1;font-size:12.5px;color:var(--muted);line-height:1.8}
+.fact .fb b{color:var(--text)}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap top-in">
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+      <defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#0d1c30"/><stop offset="1" stop-color="#0a1424"/></linearGradient></defs>
+      <rect x="1" y="1" width="38" height="38" rx="12" fill="url(#mg)" stroke="rgba(120,200,255,.3)" stroke-width="1.2"/>
+      <circle cx="20" cy="20" r="9.5" fill="none" stroke="#67e8f9" stroke-width="2"/>
+      <circle cx="20" cy="20" r="3" fill="#67e8f9"/>
+      <path d="M20 5.5v4M20 30.5v4M5.5 20h4M30.5 20h4" stroke="#a78bfa" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <div class="brand">
+      <b>المِرصاد</b>
+      <span id="brandSub">قياس حقيقي لما حواليك</span>
+    </div>
+    <button class="iconbtn" id="btnTorchTop" aria-label="الفلاش">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L5 13h5l-1 9 8-11h-5z"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- البداية -->
+  <section id="scr-start">
+    <div class="session-hero">
+      <div class="sh-row"><div class="pill">جلسة جديدة</div><div style="flex:1"></div><span id="devBadge" style="font-size:11px;color:var(--muted2)"></span></div>
+      <div style="margin-top:10px;font-size:15.5px;font-weight:800">سجّل قياسات المكان بترتيب</div>
+      <p style="font-size:12.5px;color:var(--muted);line-height:1.85;margin-top:6px">
+        التطبيق بيقرا حساسات التليفون (صوت، مجال مغناطيسي، حركة، إضاءة) وبيخليك تحط علامات وتعليقات في نفس اللحظة، وبعدين يطلعلك تقرير مرتّب.
+      </p>
+    </div>
+    <div class="card">
+      <h3>بيانات الجلسة</h3>
+      <label class="fl">المكان</label>
+      <div class="field" style="margin-top:2px"><input id="sPlace" placeholder="مثلاً: أوضة النوم — الدور التاني"></div>
+      <label class="fl">بندوّر على إيه؟</label>
+      <div class="field" style="margin-top:2px"><input id="sSubject" placeholder="مثلاً: صوت غريب بالليل"></div>
+      <label class="fl">ملاحظات قبل البدء</label>
+      <div class="field" style="margin-top:2px"><textarea id="sNotes" placeholder="حالة المكان، مصادر كهرباء قريبة، إضاءة…"></textarea></div>
+      <div class="field" style="margin-top:14px"><button class="btn wide" id="btnStart">ابدأ الجلسة</button></div>
+      <div class="hint">القراءات بتتسجل على تليفونك بس، ومفيش رفع لأي سيرفر.</div>
+    </div>
+    <div class="card">
+      <h3>قبل ما تبدأ — اعرف الأداة بتقيس إيه</h3>
+      <p>المِرصاد بيقيس حساسات التليفون بدقة، ومش بيدّعي إنه بيكشف «أرواح». كل رقم في التقرير له تفسير فيزيائي معروف، ولو حد قالك غير كده اسأله يقيس معاك.</p>
+      <div class="field" style="margin-top:10px"><button class="btn ghost wide" id="btnAbout">عن الأداة بالتفصيل</button></div>
+    </div>
+  </section>
+
+  <!-- أثناء الجلسة -->
+  <section id="scr-live" class="hide">
+    <div class="session-hero" style="margin-top:2px">
+      <div class="sh-row">
+        <div class="pill rec"><span class="dot"></span>جارية</div>
+        <div style="flex:1"></div>
+        <div class="timer" id="tmr">٠٠:٠٠</div>
+      </div>
+      <div style="font-size:13px;color:var(--muted);margin-top:6px" id="liveMeta">—</div>
+    </div>
+
+    <div class="meter">
+      <div class="mh"><div class="mn"><svg viewBox="0 0 24 24"><path d="M12 3v11a3 3 0 0 0 6 0V6"/><path d="M6 11a6 6 0 0 0 12 0"/><path d="M12 21v-3"/></svg>الصوت</div>
+        <div class="mv"><span id="dbVal">—</span><small>ديسيبل</small></div></div>
+      <div class="level"><i id="lvlBar"></i></div>
+      <div class="peak"><i id="pkMark" style="right:0"></i></div>
+      <canvas id="wave" width="600" height="128"></canvas>
+      <div class="ms">أعلى قراءة: <b id="pkVal">—</b> ديسيبل · بيقيس الصوت اللي الميكروفون بيسمعه فعلًا</div>
+    </div>
+
+    <div class="meter">
+      <div class="mh"><div class="mn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>المجال المغناطيسي</div>
+        <div class="mv"><span id="magVal">—</span><small>ميكروتسلا</small></div></div>
+      <canvas id="magChart" width="600" height="128"></canvas>
+      <div class="ms">المعدل الطبيعي في الهوا حوالي ٢٥–٦٥ ميكروتسلا. أي معدن أو كهرباء قريبة بتغيّر القراءة.</div>
+    </div>
+
+    <div class="meter">
+      <div class="mh"><div class="mn"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>الحركة</div>
+        <div class="mv"><span id="accVal">—</span><small>م/ث²</small></div></div>
+      <canvas id="accChart" width="600" height="128"></canvas>
+      <div class="ms">الساكن بيقرا حوالي ٩.٨ (عجلة الجذب). أي اهتزاز في الطاولة أو الأرضية بيبان هنا.</div>
+    </div>
+
+    <div class="meter">
+      <div class="mh"><div class="mn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>الإضاءة</div>
+        <div class="mv"><span id="luxVal">—</span><small>لوكس</small></div></div>
+      <div class="ms">حساس الإضاءة — بيفرّق بين الضلمة التامة والنور الضعيف.</div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="btnMark">علامة</button>
+      <button class="btn ghost" id="btnCam">الكاميرا</button>
+      <button class="btn ghost" id="btnSnapQuick">صورة سريعة</button>
+      <button class="btn ghost" id="btnVib">اهتزاز تجربة</button>
+    </div>
+
+    <div class="marks">
+      <div class="sec-h"><h2>العلامات</h2><span class="cnt" id="markCnt">٠</span></div>
+      <div id="markList"></div>
+    </div>
+
+    <div class="field" style="margin-top:12px"><button class="btn danger wide" id="btnEnd">أنهِ الجلسة واحفظ التقرير</button></div>
+  </section>
+
+  <!-- الكاميرا -->
+  <section id="scr-cam" class="hide">
+    <div class="sec-h"><h2>الكاميرا</h2><span class="cnt" id="camState">مقفولة</span></div>
+    <div class="cam">
+      <video id="vid" playsinline muted></video>
+      <div class="off" id="camOff">الكاميرا مش شغالة — دوس «شغّل الكاميرا»</div>
+      <div class="badge hide" id="camBadge">بث مباشر</div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="btnCamOn">شغّل الكاميرا</button>
+      <button class="btn ghost" id="btnTorch">الفلاش</button>
+      <button class="btn ghost" id="btnShoot">صورة</button>
+      <button class="btn ghost" id="btnCamOff">اقفل</button>
+    </div>
+    <div class="card">
+      <h3>الفلاش كإضاءة</h3>
+      <p>لمبة الفلاش بتشتغل من هنا. لو التليفون مش بيدعم التحكم في الفلاش، الزرار هيفضل مقفول.</p>
+    </div>
+  </section>
+
+  <!-- السجل -->
+  <section id="scr-log" class="hide">
+    <div class="sec-h"><h2>الجلسات</h2><span class="cnt" id="sesCnt">٠</span></div>
+    <div id="sesList"></div>
+    <div class="card">
+      <h3>تصدير</h3>
+      <p>بيطلعلك تقرير نصّي بكل جلسة وعلاماتها وقراءاتها — تقدر تبعته واتساب أو تحفظه.</p>
+      <div class="field"><button class="btn ghost wide" id="btnExportAll">صدّر كل الجلسات</button></div>
+    </div>
+  </section>
+
+  <!-- عن الأداة -->
+  <section id="scr-about" class="hide">
+    <div class="sec-h"><h2>عن الأداة</h2></div>
+    <div class="card">
+      <h3>اللي بتقيسه فعلًا</h3>
+      <div class="fact"><div class="fi">١</div><div class="fb"><b>الصوت:</b> الميكروفون بيحوّل الصوت لضغط، والتطبيق بيحسب مستوى الديسيبل النسبي (مش معاير مطلق) ورسم الموجة.</div></div>
+      <div class="fact"><div class="fi">٢</div><div class="fb"><b>المجال المغناطيسي:</b> حساس الهول بقرا شدة المجال بالميكروتسلا. الأرض حواليها مجال طبيعي ٢٥–٦٥، والحديد والمواتير والأسلاك بترفع القراءة.</div></div>
+      <div class="fact"><div class="fi">٣</div><div class="fb"><b>الحركة:</b> مقياس التسارع بيقرا ٩.٨ م/ث² وهو ساكن (الجذب). أي اهتزاز بيزوّد القراءة.</div></div>
+      <div class="fact"><div class="fi">٤</div><div class="fb"><b>الإضاءة:</b> حساس الضوء بيقرا باللوكس — مفيد تقارن بين مكان ومكان.</div></div>
+    </div>
+    <div class="card">
+      <h3>اللي مش بتقيسه</h3>
+      <p>مفيش في التليفون حساس بيكشف «أشباح» أو «طاقة روحية». لو التطبيق قالك «القراءة عالية» فهي عالية في المجال المغناطيسي أو الصوت — وده ممكن يكون موتور تلاجة أو أسلاك أو صوت الشارع.</p>
+      <p style="margin-top:8px">أي أداة بتقولك غير كده بتبيعلك إحساس، مش قياس.</p>
+    </div>
+    <div class="card">
+      <h3>ليه الأداة دي موجودة</h3>
+      <p>عشان لو حد قال «المكان فيه حاجة»، تقدر تروح وتقيس وتطلع ورقة فيها أرقام ووقت ومكان، وتشوف الفرق بين الطبيعي واللي محتاج تفسير. القياس بيحميك من الكلام المرسل.</p>
+      <div class="src">القراءات دي استرشادية للاستخدام الشخصي — مش معايرة معمليًا ومش بديل عن جهاز قياس احترافي.</div>
+      <div class="src" style="border:0;padding-top:4px">الإصدار <b id="verTxt">١.٠</b></div>
+    </div>
+  </section>
+</div>
+
+<nav class="nav">
+  <button data-tab="start" class="on">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg><span>البداية</span>
+  </button>
+  <button data-tab="live">
+    <svg viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><span>الجلسة</span>
+  </button>
+  <button data-tab="cam">
+    <svg viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3"/></svg><span>الكاميرا</span>
+  </button>
+  <button data-tab="log">
+    <svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>السجل</span>
+  </button>
+  <button data-tab="about">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/></svg><span>عن الأداة</span>
+  </button>
+</nav>
+
+<div class="sheet" id="sheet"><div class="sheet-in" id="sheetIn"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+var BRIDGE = (typeof MJD !== "undefined" && MJD) ? MJD : null;
+var AR="٠١٢٣٤٥٦٧٨٩";
+function ad(n){ return String(n==null?"":n).replace(/[0-9]/g,function(d){return AR[+d];}); }
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function nf(n,d){ if(n==null||isNaN(n)) return "—"; var p=Math.pow(10,d==null?1:d); return ad(String(Math.round(n*p)/p)); }
+var MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+function fmtTime(ts){ var d=new Date(ts); return ad(String(d.getHours()).padStart(2,"0"))+":"+ad(String(d.getMinutes()).padStart(2,"0")); }
+function fmtFull(ts){ var d=new Date(ts); return ad(d.getDate())+" "+MONTHS[d.getMonth()]+" · "+fmtTime(ts); }
+function dur(ms){ var s=Math.floor(ms/1000); var m=Math.floor(s/60); s=s%60;
+  return ad(String(m).padStart(2,"0"))+":"+ad(String(s).padStart(2,"0")); }
+
+var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},
+        set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+var DB = LS.get("mirsad.v2", {sessions:[]});
+function save(){ LS.set("mirsad.v2", DB); }
+
+var S = {
+  on:false, startedAt:0, timer:null,
+  place:"", subject:"", notes:"",
+  marks:[], readings:{mag:[],acc:[],lux:[]},
+  peakDb:0, lastMag:null, lastAcc:null, lastLux:null,
+  audioCtx:null, analyser:null, micStream:null, rafId:null,
+  camStream:null, torch:false, lastShot:null
+};
+
+function toast(m){ var t=$("toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("on");},2200); }
+
+/* ---------- graph helpers ---------- */
+function pushSeries(arr, v, max){ arr.push(v); if(arr.length>max) arr.shift(); }
+function drawLine(canvas, data, min, max, color){
+  var c=canvas.getContext("2d"), w=canvas.width, h=canvas.height;
+  c.clearRect(0,0,w,h);
+  c.strokeStyle="rgba(255,255,255,.06)"; c.lineWidth=1;
+  for(var i=1;i<4;i++){ var y=h*i/4; c.beginPath(); c.moveTo(0,y); c.lineTo(w,y); c.stroke(); }
+  if(data.length<2) return;
+  var span=max-min||1;
+  c.beginPath();
+  for(var j=0;j<data.length;j++){
+    var x=w-(j/(data.length-1))*w;
+    var y=h-((data[j]-min)/span)*h;
+    if(y<0)y=0; if(y>h)y=h;
+    if(j===0) c.moveTo(x,y); else c.lineTo(x,y);
+  }
+  c.strokeStyle=color; c.lineWidth=2.4; c.lineJoin="round"; c.stroke();
+  c.lineTo(w,h); c.lineTo(w-((data.length-1)/(data.length-1))*w,h); c.closePath();
+  var g=c.createLinearGradient(0,0,0,h);
+  g.addColorStop(0,color.replace("rgb","rgba").replace(")",",.25)"));
+  g.addColorStop(1,"rgba(0,0,0,0)");
+  c.fillStyle=g; c.fill();
+}
+
+/* ---------- sensors ---------- */
+window.MJD_SENSOR = function(o){
+  if(!S.on) return;
+  if(o.mag!=null && o.mag>=0){ S.lastMag=o.mag; pushSeries(S.readings.mag, o.mag, 120); $("magVal").textContent=nf(o.mag,1); }
+  if(o.acc!=null && o.acc>=0){ S.lastAcc=o.acc; pushSeries(S.readings.acc, o.acc, 120); $("accVal").textContent=nf(o.acc,2); }
+  if(o.lux!=null && o.lux>=0){ S.lastLux=o.lux; pushSeries(S.readings.lux, o.lux, 120); $("luxVal").textContent=ad(o.lux); }
+  drawLine($("magChart"), S.readings.mag, 0, 120, "rgb(167,139,250)");
+  drawLine($("accChart"), S.readings.acc, 0, 30, "rgb(34,211,238)");
+};
+
+/* ---------- audio ---------- */
+function startAudio(){
+  if(S.audioCtx) return;
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC){ toast("المتصفح مش بيدعم تحليل الصوت"); return; }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    S.micStream=stream;
+    S.audioCtx=new AC();
+    var src=S.audioCtx.createMediaStreamSource(stream);
+    S.analyser=S.audioCtx.createAnalyser();
+    S.analyser.fftSize=1024;
+    src.connect(S.analyser);
+    loopAudio();
+  }).catch(function(){ toast("محتاجين إذن الميكروفون"); });
+}
+function loopAudio(){
+  if(!S.analyser) return;
+  var buf=new Uint8Array(S.analyser.fftSize);
+  var cv=$("wave"), c=cv.getContext("2d"), w=cv.width, h=cv.height;
+  function frame(){
+    if(!S.on){ return; }
+    S.analyser.getByteTimeDomainData(buf);
+    var sum=0;
+    c.clearRect(0,0,w,h);
+    c.beginPath();
+    for(var i=0;i<buf.length;i++){
+      var v=(buf[i]-128)/128; sum+=v*v;
+      var x=(i/buf.length)*w, y=h/2 - v*h*0.45;
+      if(i===0) c.moveTo(x,y); else c.lineTo(x,y);
+    }
+    c.strokeStyle="rgb(34,211,238)"; c.lineWidth=2; c.stroke();
+    var rms=Math.sqrt(sum/buf.length);
+    var db=Math.max(0, Math.min(96, 20*Math.log10(rms||0.00001)+96));
+    if(db>S.peakDb){ S.peakDb=db; $("pkVal").textContent=ad(Math.round(db)); $("pkMark").style.right=(db/96*100)+"%"; }
+    $("dbVal").textContent=ad(Math.round(db));
+    $("lvlBar").style.width=Math.min(100,db)+"%";
+    S.rafId=requestAnimationFrame(frame);
+  }
+  frame();
+}
+
+/* ---------- session ---------- */
+function startSession(){
+  S.place=$("sPlace").value.trim();
+  S.subject=$("sSubject").value.trim();
+  S.notes=$("sNotes").value.trim();
+  if(!S.place){ toast("اكتب المكان الأول"); $("sPlace").focus(); return; }
+  S.on=true; S.startedAt=Date.now(); S.marks=[]; S.peakDb=0;
+  S.readings={mag:[],acc:[],lux:[]};
+  $("liveMeta").textContent = S.place + (S.subject? " · "+S.subject : "");
+  $("markList").innerHTML=""; $("markCnt").textContent="٠";
+  $("pkVal").textContent="—"; $("pkMark").style.right="0";
+  go("live");
+  if(BRIDGE&&BRIDGE.startSensors) BRIDGE.startSensors();
+  startAudio();
+  clearInterval(S.timer);
+  S.timer=setInterval(function(){ $("tmr").textContent=dur(Date.now()-S.startedAt); }, 500);
+  if(BRIDGE&&BRIDGE.vibrate) BRIDGE.vibrate(40);
+}
+function addMark(){
+  if(!S.on){ toast("ابدأ جلسة الأول"); return; }
+  var t=Date.now()-S.startedAt;
+  S.marks.push({t:t, ts:Date.now(), db:S.peakDb?Math.round(20*Math.log10(Math.pow(10,(S.peakDb-96)/20))):null,
+    mag:S.lastMag, acc:S.lastAcc, lux:S.lastLux, note:""});
+  paintMarks();
+  if(BRIDGE&&BRIDGE.vibrate) BRIDGE.vibrate(30);
+  toast("اتحطت علامة");
+}
+function paintMarks(){
+  $("markCnt").textContent=ad(S.marks.length);
+  $("markList").innerHTML = S.marks.length ? S.marks.map(function(m,i){
+    return '<div class="mark-item"><div class="mt">'+dur(m.t)+'</div>'+
+      '<div class="mx">'+(m.mag!=null?("مجال "+nf(m.mag,1)+" µT"):"")+
+      (m.acc!=null?(" · حركة "+nf(m.acc,2)):"")+
+      (m.lux!=null?(" · "+ad(Math.round(m.lux))+" لوكس"):"")+
+      (m.note?(" · "+esc(m.note)):"")+'</div></div>';
+  }).join("") : '<div class="hint">دوس «علامة» في أي لحظة عايز تسجلها في التقرير.</div>';
+}
+function endSession(){
+  if(!S.on) return;
+  var item = {id:"x"+Date.now(), place:S.place, subject:S.subject, notes:S.notes,
+    start:S.startedAt, end:Date.now(), marks:S.marks.slice(),
+    peakDb:Math.round(S.peakDb), magAvg:avg(S.readings.mag), accAvg:avg(S.readings.acc), luxAvg:avg(S.readings.lux)};
+  DB.sessions.unshift(item); save();
+  S.on=false; clearInterval(S.timer);
+  if(S.audioCtx){ try{ S.audioCtx.close(); }catch(e){} S.audioCtx=null; S.analyser=null; }
+  if(S.micStream){ S.micStream.getTracks().forEach(function(t){ t.stop(); }); S.micStream=null; }
+  if(BRIDGE&&BRIDGE.stopSensors) BRIDGE.stopSensors();
+  renderLog(); go("log"); toast("اتحفظت الجلسة");
+}
+function avg(a){ if(!a.length) return null; var s=0; for(var i=0;i<a.length;i++) s+=a[i]; return Math.round(s/a.length*10)/10; }
+
+/* ---------- camera ---------- */
+function camOn(){
+  if(!navigator.mediaDevices){ toast("الكاميرا مش متاحة"); return; }
+  navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}).then(function(st){
+    S.camStream=st;
+    var v=$("vid"); v.srcObject=st; v.play();
+    $("camOff").classList.add("hide"); $("camBadge").classList.remove("hide"); $("camState").textContent="شغالة";
+  }).catch(function(){ $("camOff").textContent="محتاجين إذن الكاميرا من إعدادات التليفون"; });
+}
+function camOff(){
+  if(S.camStream){ S.camStream.getTracks().forEach(function(t){t.stop();}); S.camStream=null; }
+  $("camOff").classList.remove("hide"); $("camBadge").classList.add("hide"); $("camState").textContent="مقفولة";
+}
+function shoot(){
+  var v=$("vid");
+  if(!S.camStream){ toast("شغّل الكاميرا الأول"); return; }
+  var cv=document.createElement("canvas");
+  cv.width=v.videoWidth||720; cv.height=v.videoHeight||1280;
+  cv.getContext("2d").drawImage(v,0,0,cv.width,cv.height);
+  var url=cv.toDataURL("image/jpeg",0.85);
+  openSheet('<h3>الصورة</h3><img src="'+url+'" style="width:100%;border-radius:14px;margin-top:8px" alt="">'+
+    '<div class="hint">'+fmtFull(Date.now())+(S.on?(" · جلسة: "+esc(S.place)):"")+'</div>'+
+    '<div class="field"><button class="btn wide" id="shSave">احفظ / شارك</button></div>');
+  $("shSave").onclick=function(){
+    if(BRIDGE&&BRIDGE.share){
+      try{
+        var b64=url.split(",")[1];
+        BRIDGE.share("صورة من المِرصاد — "+fmtFull(Date.now())+"\n"+b64.slice(0,0));
+        toast("اتفتحت المشاركة");
+      }catch(e){ toast("مش قادر يشارك"); }
+    } else {
+      var a=document.createElement("a"); a.href=url; a.download="mirsad.jpg"; a.click();
+    }
+  };
+}
+function toggleTorch(){
+  if(!BRIDGE||!BRIDGE.torch){ toast("الفلاش مش متاح هنا"); return; }
+  S.torch=!S.torch; BRIDGE.torch(S.torch);
+  toast(S.torch? "الفلاش شغال":"الفلاش قفل");
+}
+
+/* ---------- log ---------- */
+function renderLog(){
+  $("sesCnt").textContent = ad(DB.sessions.length)+" جلسة";
+  $("sesList").innerHTML = DB.sessions.length ? DB.sessions.map(function(s){
+    return '<div class="log" data-id="'+s.id+'">'+
+      '<div class="lt"><div class="ln">'+esc(s.place)+'</div><div class="lc">'+dur(s.end-s.start)+'</div></div>'+
+      '<div class="lm">'+fmtFull(s.start)+' · '+ad(s.marks.length)+' علامة'+(s.subject?(" · "+esc(s.subject)):"")+'</div></div>';
+  }).join("") : '<div class="empty"><h3>مفيش جلسات</h3><p>أول جلسة هتظهر هنا بتقريرها.</p></div>';
+  Array.prototype.forEach.call($("sesList").querySelectorAll(".log"), function(el){
+    el.onclick=function(){ showSession(el.getAttribute("data-id")); };
+  });
+}
+function showSession(id){
+  var s=null; DB.sessions.forEach(function(x){ if(x.id===id) s=x; });
+  if(!s) return;
+  var h='<h3>'+esc(s.place)+'</h3>'+
+    '<div class="hint">'+fmtFull(s.start)+' · المدة '+dur(s.end-s.start)+(s.subject?(' · '+esc(s.subject)):'')+'</div>'+
+    (s.notes?('<div class="hint">ملاحظات: '+esc(s.notes)+'</div>'):'')+
+    '<div class="fact" style="margin-top:10px"><div class="fi">♪</div><div class="fb"><b>أعلى صوت:</b> '+ad(s.peakDb||0)+' ديسيبل</div></div>'+
+    '<div class="fact"><div class="fi">◉</div><div class="fb"><b>متوسط المجال:</b> '+(s.magAvg!=null?nf(s.magAvg,1)+' ميكروتسلا':'—')+'</div></div>'+
+    '<div class="fact"><div class="fi">≈</div><div class="fb"><b>متوسط الحركة:</b> '+(s.accAvg!=null?nf(s.accAvg,2):'—')+'</div></div>'+
+    '<div class="fact"><div class="fi">☀</div><div class="fb"><b>متوسط الإضاءة:</b> '+(s.luxAvg!=null?ad(Math.round(s.luxAvg))+' لوكس':'—')+'</div></div>';
+  if(s.marks.length){
+    h+='<div class="sec-h"><h2>العلامات</h2></div>';
+    h+=s.marks.map(function(m){ return '<div class="mark-item"><div class="mt">'+dur(m.t)+'</div><div class="mx">'+
+      (m.mag!=null?("مجال "+nf(m.mag,1)):"")+(m.acc!=null?(" · حركة "+nf(m.acc,2)):"")+(m.lux!=null?(" · "+ad(Math.round(m.lux))+" لوكس"):"")+'</div></div>'; }).join("");
+  }
+  h+='<div class="field"><button class="btn wide" id="shShare">شارك التقرير</button></div>';
+  openSheet(h);
+  $("shShare").onclick=function(){ shareSession(s); };
+}
+function sessionText(s){
+  var t="تقرير المِرصاد\nالمكان: "+s.place+"\n"+(s.subject?("البند: "+s.subject+"\n"):"")+
+    "الوقت: "+fmtFull(s.start)+"\nالمدة: "+dur(s.end-s.start)+"\n"+
+    "أعلى صوت: "+(s.peakDb||0)+" dB\nمتوسط المجال: "+(s.magAvg!=null?s.magAvg:"—")+" µT\n"+
+    "متوسط الحركة: "+(s.accAvg!=null?s.accAvg:"—")+" m/s²\n"+
+    "متوسط الإضاءة: "+(s.luxAvg!=null?s.luxAvg:"—")+" lux\n";
+  if(s.notes) t+="ملاحظات: "+s.notes+"\n";
+  if(s.marks.length){
+    t+="\nالعلامات:\n";
+    s.marks.forEach(function(m,i){ t+=(i+1)+") "+dur(m.t)+(m.mag!=null?(" — مجال "+m.mag+" µT"):"")+(m.lux!=null?(" — "+m.lux+" lux"):"")+"\n"; });
+  }
+  return t;
+}
+function shareSession(s){
+  var t=sessionText(s);
+  if(BRIDGE&&BRIDGE.share){ BRIDGE.share(t); return; }
+  try{ navigator.clipboard.writeText(t); toast("اتنسخ التقرير"); }catch(e){ toast("مش قادر ينسخ"); }
+}
+
+/* ---------- nav/sheet ---------- */
+function openSheet(h){ $("sheetIn").innerHTML=h; $("sheet").classList.add("on"); }
+function closeSheet(){ $("sheet").classList.remove("on"); }
+$("sheet").onclick=function(e){ if(e.target===$("sheet")) closeSheet(); };
+function go(t){
+  ["start","live","cam","log","about"].forEach(function(x){ $("scr-"+x).classList.toggle("hide", x!==t); });
+  Array.prototype.forEach.call(document.querySelectorAll(".nav button"), function(b){
+    b.classList.toggle("on", b.getAttribute("data-tab")===t);
+  });
+  window.scrollTo({top:0});
+}
+Array.prototype.forEach.call(document.querySelectorAll(".nav button"), function(b){
+  b.onclick=function(){ go(b.getAttribute("data-tab")); };
+});
+
+$("btnStart").onclick=startSession;
+$("btnMark").onclick=addMark;
+$("btnEnd").onclick=endSession;
+$("btnCam").onclick=function(){ go("cam"); };
+$("btnAbout").onclick=function(){ go("about"); };
+$("btnVib").onclick=function(){ if(BRIDGE&&BRIDGE.vibrate) BRIDGE.vibrate(120); else if(navigator.vibrate) navigator.vibrate(120); else toast("مفيش اهتزاز في المتصفح"); };
+$("btnCamOn").onclick=camOn;
+$("btnCamOff").onclick=camOff;
+$("btnShoot").onclick=shoot;
+$("btnSnapQuick").onclick=function(){ go("cam"); setTimeout(camOn,150); };
+$("btnTorch").onclick=toggleTorch;
+$("btnTorchTop").onclick=toggleTorch;
+$("btnExportAll").onclick=function(){
+  if(!DB.sessions.length){ toast("مفيش جلسات"); return; }
+  var t=DB.sessions.map(sessionText).join("\n—————————\n\n");
+  if(BRIDGE&&BRIDGE.share){ BRIDGE.share(t); return; }
+  try{ navigator.clipboard.writeText(t); toast("اتنسخ"); }catch(e){ toast("مش قادر ينسخ"); }
+};
+window.MJD_BACK=function(){
+  if($("sheet").classList.contains("on")){ closeSheet(); return true; }
+  var cur=null;
+  Array.prototype.forEach.call(document.querySelectorAll(".nav button"),function(b){ if(b.classList.contains("on")) cur=b.getAttribute("data-tab"); });
+  if(cur && cur!=="start"){ go("start"); return true; }
+  return false;
+};
+(function boot(){
+  if(BRIDGE&&BRIDGE.info){
+    try{
+      var i=JSON.parse(BRIDGE.info());
+      if(i.version) $("verTxt").textContent=ad(i.version);
+      var miss=[]; if(i.hasMag===false) miss.push("بوصلة"); if(i.hasAcc===false) miss.push("حركة"); if(i.hasLight===false) miss.push("إضاءة");
+      $("devBadge").textContent = miss.length ? ("مش متاح: "+miss.join(" / ")) : "الحساسات متاحة";
+    }catch(e){}
+  } else {
+    $("devBadge").textContent = "نسخة المتصفح";
+  }
+  renderLog();
+  drawLine($("magChart"), [], 0, 120, "rgb(167,139,250)");
+  drawLine($("accChart"), [], 0, 30, "rgb(34,211,238)");
+})();
+</script>
+</body>
+</html>
