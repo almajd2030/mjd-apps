@@ -181,7 +181,7 @@ p{margin:0 0 10px}
 .divider{height:1px;margin:16px 0;background:linear-gradient(90deg,transparent,rgba(103,232,249,.22),transparent)}
 
 /* ---------- buttons ---------- */
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;white-space:nowrap;
   padding:15px 18px;border-radius:16px;font-family:var(--ff-display);font-weight:700;font-size:15px;
   color:#04121b;background:linear-gradient(140deg,#67e8f9,var(--cyan) 42%,var(--cyan-3));
   box-shadow:0 12px 28px -12px rgba(34,211,238,.75),inset 0 1px 0 rgba(255,255,255,.4);
@@ -212,6 +212,8 @@ p{margin:0 0 10px}
 .chip.g{background:rgba(52,211,153,.11);border-color:rgba(52,211,153,.28);color:#a5f3d8}
 .chip.mut{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:var(--dim)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8px,#000 calc(100% - 8px),transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 8px,#000 calc(100% - 8px),transparent);
   -webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
 .chips .chip{cursor:pointer;flex:0 0 auto}
@@ -236,7 +238,7 @@ p{margin:0 0 10px}
 .hero .lead{margin:0;max-width:34ch;color:#d5e6f7}
 .hero .badges{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}
 .hero-cta{display:flex;gap:9px;margin-top:17px}
-.hero-cta .btn{flex:1}
+.hero-cta .btn{flex:1;font-size:13.8px;padding:14px 8px}
 .hero-figure{position:absolute;inset-inline-end:-16px;top:-8px;width:150px;height:150px;opacity:.5;
   pointer-events:none;z-index:0}
 
@@ -276,6 +278,9 @@ p{margin:0 0 10px}
 .sec-ic{width:46px;height:46px;flex:0 0 auto;border-radius:15px;display:grid;place-items:center;color:var(--cyan-2);
   background:linear-gradient(150deg,rgba(34,211,238,.2),rgba(124,58,237,.26));
   border:1px solid rgba(103,232,249,.24);box-shadow:0 0 22px -10px rgba(34,211,238,.9)}
+.sec-head{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.sec-head h3{margin:0}
+.sec .go{flex:0 0 auto}
 .sec h3{margin:1px 0 3px}
 .sec p{margin:0;font-size:12.6px;color:var(--dim);line-height:1.75;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -349,7 +354,8 @@ p{margin:0 0 10px}
   border-color:transparent;box-shadow:0 0 16px -4px rgba(34,211,238,.9);transform:scale(1.06)}
 .step.done .dot{color:var(--cyan-2);background:rgba(34,211,238,.16);border-color:rgba(103,232,249,.4)}
 .step.on .bar i,.step.done .bar i{width:100%}
-.step .lbl{font-size:10.5px;color:var(--dim-2);display:none}
+.step .lbl{font-size:9.6px;color:var(--dim-2);white-space:nowrap}
+.step.on .lbl{color:var(--cyan-2)}
 
 /* ---------- misc blocks ---------- */
 .tip{display:flex;gap:11px;padding:13px;border-radius:14px;margin-bottom:9px;font-size:13.2px;line-height:1.85;
@@ -401,11 +407,11 @@ p{margin:0 0 10px}
   background:linear-gradient(150deg,rgba(34,211,238,.12),rgba(124,58,237,.16));aspect-ratio:1/1;
   display:flex;flex-direction:column;justify-content:flex-end;padding:12px}
 .gal .g.wide{grid-column:span 2;aspect-ratio:2/1}
-.gal .g svg{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.gal .g svg{position:absolute;top:0;inset-inline:0;width:100%;height:74%;opacity:.92}
 .gal .g .cap{position:relative;z-index:1;font-family:var(--ff-display);font-size:12.4px;font-weight:700;
   text-shadow:0 2px 12px rgba(0,0,0,.7)}
 .gal .g .sub{position:relative;z-index:1;font-size:10px;color:var(--dim)}
-.gal .g::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(3,8,20,.82));
+.gal .g::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 46%,rgba(3,8,20,.9));
   z-index:0}
 
 /* ---------- testimonials ---------- */
@@ -635,7 +641,7 @@ const P={
  book:'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z',
  calc:'M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8 7h8M8 12h2M12 12h2M16 12h.01M8 16h2M12 16h2',
  bulb:'M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z',
- chev:'M15 18l-6-6 6-6',
+ chev:'M15 18l-6-6 6-6', chevR:'M9 6l6 6-6 6',
  pin:'M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
  mail:'M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM2.5 6.5 12 13l9.5-6.5',
  chat:'M21 11.5a8.4 8.4 0 0 1-9 8.4 8.7 8.7 0 0 1-3.9-.9L3 21l1.9-4.7A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z',
@@ -976,11 +982,10 @@ views.home=(el)=>{
     ${SECTIONS.map(s=>`<article class="sec" data-go="section/${s.id}">
       <div class="sec-ic">${IC(s.ic,22)}</div>
       <div class="grow">
-        <h3>${s.name}</h3>
+        <div class="sec-head"><h3>${s.name}</h3><span class="go">${IC('chev',16)}</span></div>
         <p>${s.tag}</p>
         <div class="meta"><span class="chip mut">${s.topics.length?ar(s.topics.length)+' موضوعات':'تفاصيل من الإدارة'}</span></div>
       </div>
-      <span class="go">${IC('chev',18)}</span>
     </article>`).join('')}
   </div>
 
@@ -1053,7 +1058,7 @@ window.openMaps=()=>{ const c=cfg();
 /* ============ sections + section detail ============ */
 views.sections=(el)=>{
   el.innerHTML=`
-  <div class="back" data-go="home" style="display:inline-flex;align-items:center;gap:6px;color:var(--cyan-2);font-size:12.6px;margin:2px 0 10px">${IC('chev',15)} رجوع</div>
+  <div class="back" data-go="home" style="display:inline-flex;align-items:center;gap:6px;color:var(--cyan-2);font-size:12.6px;margin:2px 0 10px">${IC('chevR',15)} رجوع</div>
   <h1 style="font-size:24px">أقسام المركز</h1>
   <p class="lead" style="margin-top:6px">${ar(SECTIONS.length)} أقسام، كل قسم فيه موضوعاته وهدفه واضح. اضغط على أي قسم تشوف تفاصيله وخطوات التسجيل.</p>
 
@@ -1061,14 +1066,13 @@ views.sections=(el)=>{
     ${SECTIONS.map(s=>`<article class="sec" data-go="section/${s.id}">
       <div class="sec-ic">${IC(s.ic,22)}</div>
       <div class="grow">
-        <h3>${s.name}</h3>
+        <div class="sec-head"><h3>${s.name}</h3><span class="go">${IC('chev',16)}</span></div>
         <p>${s.desc}</p>
         <div class="meta">
           <span class="chip mut">${s.tag}</span>
           ${s.topics.length?`<span class="chip">${ar(s.topics.length)} موضوعات</span>`:''}
         </div>
       </div>
-      <span class="go">${IC('chev',18)}</span>
     </article>`).join('')}
   </div>
 
@@ -1089,7 +1093,7 @@ views.section=(el,rest)=>{
   }
   const others=SECTIONS.filter(x=>x.id!==s.id);
   el.innerHTML=`
-  <div class="back" data-go="sections" style="display:inline-flex;align-items:center;gap:6px;color:var(--cyan-2);font-size:12.6px;margin:2px 0 10px">${IC('chev',15)} كل الأقسام</div>
+  <div class="back" data-go="sections" style="display:inline-flex;align-items:center;gap:6px;color:var(--cyan-2);font-size:12.6px;margin:2px 0 10px">${IC('chevR',15)} كل الأقسام</div>
 
   <section class="hero" style="padding:20px 17px">
     <div class="row" style="align-items:flex-start">
@@ -1138,7 +1142,7 @@ views.section=(el,rest)=>{
 /* ============ trainee voices ============ */
 views.voices=(el)=>{
   el.innerHTML=`
-  <div class="back" data-go="home" style="display:inline-flex;align-items:center;gap:6px;color:var(--cyan-2);font-size:12.6px;margin:2px 0 10px">${IC('chev',15)} رجوع</div>
+  <div class="back" data-go="home" style="display:inline-flex;align-items:center;gap:6px;color:var(--cyan-2);font-size:12.6px;margin:2px 0 10px">${IC('chevR',15)} رجوع</div>
   <h1 style="font-size:24px">آراء المتدربين</h1>
   <p class="lead" style="margin-top:6px">الآراء هنا بتيجي من المتدربين نفسهم، وبتتنشر بموافقتهم ومن إدارة المركز. مفيش رأي مكتوب من عندنا.</p>
 
@@ -1228,7 +1232,7 @@ views.glossary=(el)=>{
   const dayIdx=Math.floor(Date.now()/864e5)%all.length;
   const day=all[dayIdx];
   el.innerHTML=`
-  <div class="back" data-go="tools" style="display:inline-flex;align-items:center;gap:6px;color:var(--cyan-2);font-size:12.6px;margin:2px 0 10px">${IC('chev',15)} أدوات</div>
+  <div class="back" data-go="tools" style="display:inline-flex;align-items:center;gap:6px;color:var(--cyan-2);font-size:12.6px;margin:2px 0 10px">${IC('chevR',15)} أدوات</div>
   <h1 style="font-size:24px">قاموس المصطلحات</h1>
   <p class="lead" style="margin-top:6px">${ar(all.length)} مصطلح تمريضي وطبي، إنجليزي ↔ عربي. ابحث بالعربي أو بالإنجليزي.</p>
 
@@ -1274,7 +1278,7 @@ views.glossary=(el)=>{
     const slice=r.slice(shown,shown+PAGE);
     const frag=document.createElement('div');
     frag.innerHTML=slice.map((x,i)=>`<div class="term" style="animation:rise .32s var(--e-out) both;animation-delay:${Math.min(i,10)*22}ms">
-      <b>${hl(x.en)}</b><span>${hl(x.ar)}</span><span class="term-idx">${ar(shown+i+1)}</span></div>`).join('');
+      <span class="term-idx">${ar(shown+i+1)}</span><b>${hl(x.en)}</b><span>${hl(x.ar)}</span></div>`).join('');
     Array.from(frag.children).forEach(c=>list.appendChild(c));
     shown+=slice.length;
     if(shown<r.length){
@@ -1309,7 +1313,7 @@ views.glossary=(el)=>{
 views.gpa=(el)=>{
   const rows=store.get('gpa',[{n:'',g:'',h:''},{n:'',g:'',h:''},{n:'',g:'',h:''}]);
   el.innerHTML=`
-  <div class="back" data-go="tools" style="display:inline-flex;align-items:center;gap:6px;color:var(--cyan-2);font-size:12.6px;margin:2px 0 10px">${IC('chev',15)} أدوات</div>
+  <div class="back" data-go="tools" style="display:inline-flex;align-items:center;gap:6px;color:var(--cyan-2);font-size:12.6px;margin:2px 0 10px">${IC('chevR',15)} أدوات</div>
   <h1 style="font-size:24px">حاسبة المعدل التراكمي</h1>
   <p class="lead" style="margin-top:6px">اكتب اسم المادة، الدرجة من ١٠٠، وعدد الساعات المعتمدة. النتيجة متوسط مرجّح بالساعات.</p>
 
@@ -1380,7 +1384,7 @@ views.gpa=(el)=>{
 /* ============ tips ============ */
 views.tips=(el)=>{
   el.innerHTML=`
-  <div class="back" data-go="tools" style="display:inline-flex;align-items:center;gap:6px;color:var(--cyan-2);font-size:12.6px;margin:2px 0 10px">${IC('chev',15)} أدوات</div>
+  <div class="back" data-go="tools" style="display:inline-flex;align-items:center;gap:6px;color:var(--cyan-2);font-size:12.6px;margin:2px 0 10px">${IC('chevR',15)} أدوات</div>
   <h1 style="font-size:24px">دليل المتدرب</h1>
   <p class="lead" style="margin-top:6px">${ar(TIPS.length)} نصائح عملية بتفرق فعلاً في الدراسة والتدريب والمقابلة.</p>
   <div class="stack stagger" style="margin-top:14px">
@@ -1394,7 +1398,7 @@ views.tips=(el)=>{
 /* ============ faq ============ */
 views.faq=(el)=>{
   el.innerHTML=`
-  <div class="back" data-go="tools" style="display:inline-flex;align-items:center;gap:6px;color:var(--cyan-2);font-size:12.6px;margin:2px 0 10px">${IC('chev',15)} أدوات</div>
+  <div class="back" data-go="tools" style="display:inline-flex;align-items:center;gap:6px;color:var(--cyan-2);font-size:12.6px;margin:2px 0 10px">${IC('chevR',15)} أدوات</div>
   <h1 style="font-size:24px">أسئلة متكررة</h1>
   <p class="lead" style="margin-top:6px">الأسئلة اللي بتتكرر عن التسجيل والمواعيد والرسوم. الإجابة الرسمية بتيجي من إدارة المركز.</p>
   <div class="stack stagger" style="margin-top:14px">
@@ -1423,13 +1427,13 @@ views.register=(el)=>{
 
   const stepsHtml=()=>`<div class="steps">
     ${[1,2,3].map(n=>`<div class="step ${st.step===n?'on':st.step>n?'done':''}">
-      <span class="dot">${st.step>n?'✓':ar(n)}</span><span class="bar"><i></i></span></div>`).join('')}
+      <span class="dot">${st.step>n?'✓':ar(n)}</span><span class="lbl">${['البيانات','القسم','المراجعة'][n-1]}</span><span class="bar"><i></i></span></div>`).join('')}
   </div>`;
 
   const paint=()=>{
     if(st.step===1){
       el.innerHTML=`
-      <div class="back" data-go="home" style="display:inline-flex;align-items:center;gap:6px;color:var(--cyan-2);font-size:12.6px;margin:2px 0 10px">${IC('chev',15)} رجوع</div>
+      <div class="back" data-go="home" style="display:inline-flex;align-items:center;gap:6px;color:var(--cyan-2);font-size:12.6px;margin:2px 0 10px">${IC('chevR',15)} رجوع</div>
       <h1 style="font-size:24px">تسجيل طلب التحاق</h1>
       <p class="lead" style="margin-top:6px">٣ خطوات بسيطة، وفي الآخر بيطلع لك رسالة جاهزة تبعتها للمركز.</p>
       ${stepsHtml()}
@@ -1460,7 +1464,7 @@ views.register=(el)=>{
     }
     else if(st.step===2){
       el.innerHTML=`
-      <div class="back" id="b2" style="display:inline-flex;align-items:center;gap:6px;color:var(--cyan-2);font-size:12.6px;margin:2px 0 10px">${IC('chev',15)} رجوع</div>
+      <div class="back" id="b2" style="display:inline-flex;align-items:center;gap:6px;color:var(--cyan-2);font-size:12.6px;margin:2px 0 10px">${IC('chevR',15)} رجوع</div>
       <h1 style="font-size:24px">اختار القسم</h1>
       <p class="lead" style="margin-top:6px">اضغط على القسم اللي يناسبك. تقدر تقرا تفاصيل أي قسم قبل ما تختار.</p>
       ${stepsHtml()}
@@ -1486,7 +1490,7 @@ views.register=(el)=>{
         (st.note?`\nملاحظات: ${st.note}`:'')+`\n(رسالة من تطبيق مركز المجد)`;
       const c=cfg(), w=waNum(c.whatsapp||c.phone);
       el.innerHTML=`
-      <div class="back" id="b3" style="display:inline-flex;align-items:center;gap:6px;color:var(--cyan-2);font-size:12.6px;margin:2px 0 10px">${IC('chev',15)} رجوع</div>
+      <div class="back" id="b3" style="display:inline-flex;align-items:center;gap:6px;color:var(--cyan-2);font-size:12.6px;margin:2px 0 10px">${IC('chevR',15)} رجوع</div>
       <h1 style="font-size:24px">راجع طلبك</h1>
       <p class="lead" style="margin-top:6px">دي الرسالة اللي هتبعتها للمركز. راجعها قبل ما تبعتها.</p>
       ${stepsHtml()}
@@ -1525,7 +1529,7 @@ views.register=(el)=>{
 views.contact=(el)=>{
   const c=cfg(), w=waNum(c.whatsapp||c.phone), ph=waNum(c.phone);
   el.innerHTML=`
-  <div class="back" data-go="home" style="display:inline-flex;align-items:center;gap:6px;color:var(--cyan-2);font-size:12.6px;margin:2px 0 10px">${IC('chev',15)} رجوع</div>
+  <div class="back" data-go="home" style="display:inline-flex;align-items:center;gap:6px;color:var(--cyan-2);font-size:12.6px;margin:2px 0 10px">${IC('chevR',15)} رجوع</div>
   <h1 style="font-size:24px">تواصل مع المركز</h1>
   <p class="lead" style="margin-top:6px">أي سؤال عن المواعيد أو الرسوم أو الشهادة — الإدارة هي اللي بترد عليك.</p>
 
