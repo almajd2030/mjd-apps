@@ -56,7 +56,7 @@
 .vrow .tt{font-family:var(--ff-display);font-weight:700;font-size:14px;line-height:1.5;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .vrow .mt{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:11px;color:var(--dim-2);flex-wrap:wrap}
-.vrow .mt b{color:var(--dim);font-weight:500}
+.vrow .mt b{color:var(--dim);font-weight:500;unicode-bidi:plaintext;direction:auto;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vrow.watched .tt{color:var(--dim-2)}
 .vrow .kb{width:26px;flex:0 0 26px;display:grid;place-items:center;color:var(--dim-2);align-self:center}
 .chrow{display:flex;align-items:center;gap:11px;padding:12px;border-radius:15px;margin-bottom:8px;
@@ -65,14 +65,24 @@
   font-family:var(--ff-display);font-weight:800;font-size:16px;color:#dffbff;
   background:linear-gradient(150deg,rgba(34,211,238,.22),rgba(168,85,247,.22));border:1px solid var(--line2,rgba(103,232,249,.28))}
 .chrow .cb{flex:1;min-width:0}
-.chrow .cn{font-family:var(--ff-display);font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chrow .cs{font-size:11px;color:var(--dim-2);margin-top:2px}
+.chrow .cn{font-family:var(--ff-display);font-weight:700;font-size:14px;line-height:1.45;white-space:normal;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  unicode-bidi:plaintext;direction:auto;text-align:start;word-break:break-word}
+.chrow .cs{font-size:11px;color:var(--dim-2);margin-top:3px}
 .sw{width:44px;height:26px;flex:0 0 44px;border-radius:999px;background:rgba(255,255,255,.1);
   border:1px solid rgba(255,255,255,.14);position:relative;transition:background var(--t)}
 .sw::after{content:"";position:absolute;top:2.5px;inset-inline-start:2.5px;width:19px;height:19px;border-radius:50%;
   background:#c9d6e6;transition:transform var(--t) var(--e-out),background var(--t)}
 .sw.on{background:rgba(34,211,238,.35);border-color:rgba(34,211,238,.6)}
 .sw.on::after{transform:translateX(-17px);background:var(--cyan-2)}
+.watch-stage{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--line);
+  background:#08101f;box-shadow:var(--sh-2)}
+.watch-stage img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9}
+.watch-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,10,24,.15),rgba(5,10,24,.75))}
+.stage-play{position:absolute;inset:0;margin:auto;width:66px;height:66px;border-radius:50%;z-index:3;
+  display:grid;place-items:center;background:rgba(5,10,24,.55);border:1px solid rgba(103,232,249,.55);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:var(--glow-c);color:#eafcff}
+.stage-note{position:absolute;inset-inline:0;bottom:10px;text-align:center;z-index:3;font-size:11px;color:var(--dim)}
 .watch-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;
   border:1px solid var(--line);background:#000;box-shadow:var(--sh-2)}
 .watch-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -220,7 +230,7 @@ function rowHtml(v){
       (isFresh(v.p)?'<span class="nb">جديد</span>':'')+
     '</div>'+
     '<div class="ib"><div class="tt">'+esc(v.t)+'</div>'+
-      '<div class="mt"><b>'+esc(v.ch||chanName(v.c))+'</b><span>·</span><span>'+arTime(v.p)+'</span></div>'+
+      '<div class="mt"><b dir="auto">'+esc(v.ch||chanName(v.c))+'</b><span>·</span><span>'+arTime(v.p)+'</span></div>'+
     '</div>'+
     '<span class="kb" data-more="'+esc(v.v)+'">'+IC('layers',15)+'</span></button>';
 }
@@ -306,7 +316,7 @@ views.home = function(el){
   h += '<div class="chips" id="chips">'+
     '<button class="chip'+(S.filter==="all"?" g":"")+'" data-c="all">الكل</button>'+
     activeCh.map(function(c){
-      return '<button class="chip'+(S.filter===c.id?" g":"")+'" data-c="'+esc(c.id)+'">'+esc(c.name)+'</button>';
+      return '<button class="chip'+(S.filter===c.id?" g":"")+'" data-c="'+esc(c.id)+'" dir="auto">'+esc(c.name)+'</button>';
     }).join('')+'</div>';
   h += '<div class="sect-h">آخر اللي نزل <small>'+ar(list.length)+' فيديو</small></div>';
   h += '<div class="list stagger">'+list.slice(1,31).map(rowHtml).join('')+'</div>';
@@ -329,19 +339,28 @@ views.watch = function(el, rest){
   var isSaved = !!S.saved[id];
   if (S.markWatched){ S.watched[id]=Date.now(); store.set("qanat.watched.v2", S.watched); }
   el.innerHTML = '<button class="chip mut" data-go="home" style="margin-bottom:12px">'+IC('chevR',14)+' رجوع للقائمة</button>'+
-    '<div class="watch-frame"><iframe src="https://www.youtube.com/embed/'+encodeURIComponent(id)+
-      '?autoplay=1&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>'+
-    '<div class="watch-t">'+esc(v.t)+'</div>'+
-    '<div class="mt" style="font-size:12px;color:var(--dim-2)">'+esc(v.ch||chanName(v.c))+' · '+arTime(v.p)+'</div>'+
-    '<div class="pillrow">'+
-      '<button class="btn ghost sm" style="width:auto" id="wSave">'+IC('mark',16)+' '+(isSaved?'محفوظ':'احفظه')+'</button>'+
-      '<button class="btn ghost sm" style="width:auto" id="wShare">'+IC('share',16)+' شارك</button>'+
-      '<button class="btn ghost sm" style="width:auto" id="wOpen">'+IC('ext',16)+' افتح في يوتيوب</button>'+
+    '<div id="stage" class="watch-stage">'+
+      '<img src="https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/hqdefault.jpg" alt="">'+
+      '<button class="stage-play" id="wPlay">'+IC('play',26)+'</button>'+
+      '<span class="stage-note">افتحه في يوتيوب — أضمن طريقة</span>'+
     '</div>'+
-    '<div class="mini-note">لو المشغل مفتحش (بعض القنوات بتقفل التضمين)، دوس «افتح في يوتيوب» وهيشتغل في تطبيق يوتيوب.</div>';
+    '<div class="watch-t" dir="auto">'+esc(v.t)+'</div>'+
+    '<div class="mt" style="font-size:12px;color:var(--dim-2)"><span dir="auto">'+esc(v.ch||chanName(v.c))+'</span> · '+arTime(v.p)+'</div>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">'+
+      '<button class="btn" style="width:auto;flex:1 1 auto" id="wOpen">'+IC('play',17)+' شغّل في يوتيوب</button>'+
+      '<button class="btn ghost" style="width:auto" id="wHere">'+IC('play',16)+' شغّله هنا</button>'+
+      '<button class="btn ghost" style="width:auto" id="wSave">'+IC('mark',16)+' '+(isSaved?'محفوظ':'احفظ')+'</button>'+
+      '<button class="btn ghost" style="width:auto" id="wShare">'+IC('share',16)+' شارك</button>'+
+    '</div>'+
+    '<div class="mini-note">لو مفيش يوتيوب على التليفون، «شغّله هنا» بيشغّله جوه التطبيق. بعض القنوات بتقفل التضمين فممكن ميعملش.</div>';
+  $('#wPlay',el).addEventListener('click',function(){ openExt(url); });
+  $('#wOpen',el).addEventListener('click',function(){ openExt(url); });
+  $('#wHere',el).addEventListener('click',function(){
+    $('#stage',el).innerHTML = '<div class="watch-frame" style="border:0"><iframe src="https://www.youtube.com/embed/'+encodeURIComponent(id)+
+      '?autoplay=1&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+  });
   $('#wSave',el).addEventListener('click',function(){ toggleSave(id); });
   $('#wShare',el).addEventListener('click',function(){ shareIt({title:v.t,text:v.t+"\n"+url,url:url}); });
-  $('#wOpen',el).addEventListener('click',function(){ openExt(url); });
 };
 
 views.search = function(el){
@@ -372,7 +391,7 @@ views.channels = function(el){
       var nm=(c.name||'؟').trim(); var am=nm.match(/[\u0600-\u06FF]/); var initial = am?am[0]:nm.charAt(0);
       return '<div class="chrow" data-cid="'+esc(c.id)+'">'+
         '<div class="av">'+esc(initial)+'</div>'+
-        '<div class="cb"><div class="cn">'+esc(c.name)+'</div><div class="cs">'+ar(n)+' فيديو محفوظ في الكاش</div></div>'+
+        '<div class="cb"><div class="cn" dir="auto">'+esc(c.name)+'</div><div class="cs">'+ar(n)+' فيديو في الكاش</div></div>'+
         '<div class="sw'+(c.on?' on':'')+'" data-sw="'+esc(c.id)+'"></div></div>';
     }).join('')+'</div>'+
     '<div class="card" style="margin-top:14px"><b style="font-family:var(--ff-display);font-size:15px">ضيف قناة</b>'+
