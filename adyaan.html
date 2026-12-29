@@ -518,43 +518,6 @@ views.home=(el)=>{
     </div>
   </section>
 
-
-
-
-  ${nx?`<div class="next" data-go="times" role="button" tabindex="0">
-    <span class="glow" aria-hidden="true"></span>
-    <div class="mini-dial">${miniRing(pct)}<b>${IC('clock',15)}</b></div>
-    <div class="grow">
-      <div class="lbl">الصلاة القادمة · ${esc(PTIMES.city||'طنطا')}</div>
-      <div class="nm">${nx.name} <span class="hm">${ar(nx.hm)}${nx.tomorrow?' · بكرة':''}</span></div>
-      <div class="cd" id="cd">${fmtLeft(nx.at-Date.now())}</div>
-    </div>
-    ${IC('chev',18)}
-  </div>`:''}
-
-  <div class="stat2 stagger">
-    <div><b>${ar(QURAN.surahs.length)}</b><span>سورة</span></div>
-    <div><b>${ar(AYAHS_TOTAL)}</b><span>آية</span></div>
-    <div><b>${ar(ADH_TOTAL)}</b><span>ذكر ودعاء</span></div>
-  </div>
-
-  ${nx?`<div class="next" data-go="times" role="button" tabindex="0">
-    <span class="glow" aria-hidden="true"></span>
-    <div class="mini-dial">${miniRing(pct)}<b>${IC('clock',15)}</b></div>
-    <div class="grow">
-      <div class="lbl">الصلاة القادمة · ${esc(PTIMES.city||'طنطا')}</div>
-      <div class="nm">${nx.name} <span class="hm">${ar(nx.hm)}${nx.tomorrow?' · بكرة':''}</span></div>
-      <div class="cd" id="cd">${fmtLeft(nx.at-Date.now())}</div>
-    </div>
-    ${IC('chev',18)}
-  </div>`:''}
-
-  <div class="stat2 stagger">
-    <div><b>${ar(QURAN.surahs.length)}</b><span>سورة</span></div>
-    <div><b>${ar(AYAHS_TOTAL)}</b><span>آية</span></div>
-    <div><b>${ar(ADH_TOTAL)}</b><span>ذكر ودعاء</span></div>
-  </div>
-
   <h2 class="sect-h">المميز <small>اسحب لتشوف الكل</small></h2>
   <div class="rail" id="rail">
     <div class="rc" data-go="quran"><img src="${im('quran')}" alt=""><div class="cap"><b>القرآن والتفسير</b><span>${ar(QURAN.surahs.length)} سورة · تفسير الميسر</span></div></div>
@@ -564,6 +527,29 @@ views.home=(el)=>{
     <div class="rc" data-go="religions"><img src="${im('ceiling')}" alt=""><div class="cap"><b>الأديان</b><span>تعريف مرجعي مختصر</span></div></div>
   </div>
   <div class="dots" id="dots"></div>
+
+
+
+
+
+  ${nx?`<div class="next" data-go="times" role="button" tabindex="0">
+    <span class="glow" aria-hidden="true"></span>
+    <div class="mini-dial">${miniRing(pct)}<b>${IC('clock',15)}</b></div>
+    <div class="grow">
+      <div class="lbl">الصلاة القادمة · ${esc(PTIMES.city||'طنطا')}</div>
+      <div class="nm">${nx.name} <span class="hm">${ar(nx.hm)}${nx.tomorrow?' · بكرة':''}</span></div>
+      <div class="cd" id="cd">${fmtLeft(nx.at-Date.now())}</div>
+    </div>
+    ${IC('chev',18)}
+  </div>`:''}
+
+  <div class="stat2 stagger">
+    <div><b>${ar(QURAN.surahs.length)}</b><span>سورة</span></div>
+    <div><b>${ar(AYAHS_TOTAL)}</b><span>آية</span></div>
+    <div><b>${ar(ADH_TOTAL)}</b><span>ذكر ودعاء</span></div>
+  </div>
+
+
 
   ${lr?`<h2 class="sect-h">آخر قراءة</h2>
   <div class="card tap" data-go="surah/${lr.s}"><div class="row">
