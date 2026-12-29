@@ -83,6 +83,9 @@
 .name-field input:focus{border-color:rgba(34,211,238,.55);box-shadow:0 0 0 3px rgba(34,211,238,.12)}
 .who{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);margin-top:10px}
 .who b{color:var(--cyan-2);font-weight:700}
+.numb{width:26px;height:26px;border-radius:9px;flex:none;display:grid;place-items:center;font-size:12.5px;font-weight:700;
+  color:#dffbff;background:rgba(34,211,238,.16);border:1px solid rgba(34,211,238,.34)}
+.hero-w.dim::after{background:linear-gradient(180deg,rgba(6,10,20,.62) 0%,rgba(6,10,20,.5) 40%,rgba(6,10,20,.97) 100%)}
 </style>
 </head>
 <body>
@@ -326,17 +329,18 @@ views.chat=function(el){
 
 views.about=function(el){
   el.innerHTML =
-    '<div class="hero-w reveal" style="min-height:150px"><img src="img/mount.jpg" alt="">'+
+    '<div class="hero-w dim reveal" style="min-height:150px"><img src="img/mount.jpg" alt="">'+
       '<div class="hb"><span class="eyebrow">عن التطبيق</span><h1>وصلة</h1>'+
       '<p>شات بين تليفونين على البلوتوث مباشرة.</p></div></div>'+
     '<div class="card reveal"><b style="font-family:var(--ff-display)">إيه ده؟</b>'+
       '<p class="lead-sm" style="margin-top:8px">وصلة بيفتح قناة كلام مباشرة بين تليفونين على البلوتوث: من غير إنترنت، ولا سيرفر، ولا حساب، ولا إعلانات. الرسايل بتعدّي من جهازك لجهاز صاحبك في نطاق حوالي ١٠ متر.</p></div>'+
     '<div class="card reveal"><b style="font-family:var(--ff-display)">إزاي تشغّل محادثة</b>'+
-      '<div class="steps" style="margin-top:10px">'+
-        '<div class="step"><span>١</span><div>افتح البلوتوث في التليفونين.</div></div>'+
-        '<div class="step"><span>٢</span><div>في جهاز دوس «استنى حد يتصل».</div></div>'+
-        '<div class="step"><span>٣</span><div>في الجهاز التاني اختار صاحبك من «أجهزة متزاوجة» أو ابحث عنه في «أجهزة قريبة».</div></div>'+
-        '<div class="step"><span>٤</span><div>اكتب وابعت — الرسايل بتظهر عند التاني على طول.</div></div>'+
+      '<div class="list" style="margin-top:10px">'+
+        [['١','افتح البلوتوث في التليفونين.'],['٢','في جهاز دوس «استنى حد يتصل».'],
+         ['٣','في الجهاز التاني اختار صاحبك من «أجهزة متزاوجة» أو ابحث عنه في «أجهزة قريبة».'],
+         ['٤','اكتب وابعت — الرسايل بتظهر عند التاني على طول.']].map(function(x){
+           return '<div class="li" style="align-items:flex-start"><span class="numb">'+x[0]+'</span><div class="grow" style="line-height:1.85">'+x[1]+'</div></div>';
+         }).join('')+
       '</div></div>'+
     '<div class="card reveal"><b style="font-family:var(--ff-display)">الخصوصية</b>'+
       '<p class="lead-sm" style="margin-top:8px">الرسايل بتتخزن على تليفونك بس. مفيش أي حاجة بتطلع على النت، ومفيش تسجيل دخول.</p>'+
